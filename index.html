@@ -45,7 +45,9 @@ async function ask(q){
   const o=await extractor('query: '+q,{pooling:'mean',normalize:true});const qv=o.data;
   const sem=new Float32Array(N);let mn=9,mx=-9;
   for(let i=0;i<N;i++){let s=0;for(let j=0;j<D;j++)s+=qv[j]*(V[i*D+j]/127);sem[i]=s;mn=Math.min(mn,s);mx=Math.max(mx,s)}
-  const qthemes=Object.entries(DATA.themes).filter(([t,ws])=>ws.some(w=>q.includes(w))).map(([t])=>t);
+  const norm=s=>s.replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  const qwords=new Set(norm(q).split(/[^\u0600-\u06FF]+/).filter(Boolean).flatMap(w=>[w,w.replace(/^(وال|فال|بال|كال|ال|و|ف|ب|ل)/,''),w.replace(/(ها|هم|ني|نا|ه|ي)$/,'')]));
+  const qthemes=Object.entries(DATA.themes).filter(([t,ws])=>ws.some(w=>qwords.has(norm(w)))).map(([t])=>t);
   const expand=qthemes.flatMap(t=>DATA.themes[t]).join(' ');
   const lx=lex(q+' '+expand);
   const hy=[...sem].map((s,i)=>{const th=qthemes.length?DATA.chunks[i].themes.filter(t=>qthemes.includes(t)).length/qthemes.length:0;
@@ -55,7 +57,7 @@ async function ask(q){
    const dup=top.some(([,j])=>{let d=0;for(let k=0;k<D;k++)d+=(V[i*D+k]/127)*(V[j*D+k]/127);return d>0.93});
    if(!dup)top.push([s,i])}
   $('status').textContent='قال الرافعي:';
-  $('out').innerHTML=top.map(([s,i])=>{const c=DATA.chunks[i];return `<div class="card"><p>«${c.text}»</p><div class="src"><span>${c.book} — «${c.chapter}»</span><button class="copy" data-t="${encodeURIComponent(c.text+'\n— مصطفى صادق الرافعي، أوراق الورد')}">نسخ</button></div></div>`}).join('');
+  $('out').innerHTML=top.map(([s,i])=>{const c=DATA.chunks[i];return `<div class="card"><p>«${c.text}»</p><div class="src"><span>${c.book} — «${c.chapter}»</span><button class="copy" data-t="${encodeURIComponent(c.text+'\n— مصطفى صادق الرافعي، '+c.book)}">نسخ</button></div></div>`}).join('');
   document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(decodeURIComponent(b.dataset.t));b.textContent='نُسخ ✓'});
  }catch(e){$('status').textContent='حدث خطأ في التحميل، تأكد من الاتصال وحاول مجددًا.'}
  $('go').disabled=false;
