@@ -35,6 +35,8 @@ const docs=DATA.chunks.map(c=>new Set(words(c.text)));const df={};
 docs.forEach(d=>d.forEach(w=>df[w]=(df[w]||0)+1));
 function lex(q){const sc=new Float32Array(N);for(const w of words(q)){const idf=Math.log((N+1)/((df[w]||0)+1))+1;docs.forEach((d,i)=>{if(d.has(w))sc[i]+=idf})}const m=Math.max(...sc,1);return sc.map(x=>x/m)}
 let extractor=null;
+const PROXY_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
+async function llm(prompt){if(!PROXY_URL)return '';try{const r=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const d=await r.json();return d.text||''}catch{return ''}}
 async function ask(q){
  if(!q.trim())return;$('go').disabled=true;$('out').innerHTML='';
  try{
@@ -42,7 +44,8 @@ async function ask(q){
    const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
    extractor=await pipeline('feature-extraction','Xenova/multilingual-e5-small',{dtype:'q8'});}
   $('status').textContent='الرافعي يقلّب صفحات كتبه...';
-  const para=Object.entries(DATA.para||{}).filter(([k])=>norm(q).includes(norm(k))).map(([,v])=>v).join(' ');
+  let para=Object.entries(DATA.para||{}).filter(([k])=>norm(q).includes(norm(k))).map(([,v])=>v).join(' ');
+  const explained=await llm('اشرح معنى هذا النص بأسلوب مبسط واضح في سطر أو سطرين، واذكر أفكاره الأساسية فقط دون تعليق إضافي:\n'+q);if(explained)para=explained+' '+para;
   const o=await extractor('query: '+q+' '+para,{pooling:'mean',normalize:true});const qv=o.data;
   const sem=new Float32Array(N);let mn=9,mx=-9;
   for(let i=0;i<N;i++){let s=0;for(let j=0;j<D;j++)s+=qv[j]*(V[i*D+j]/127);sem[i]=s;mn=Math.min(mn,s);mx=Math.max(mx,s)}
@@ -53,8 +56,12 @@ async function ask(q){
   const lx=lex(q+' '+para+' '+expand);
   const hy=[...sem].map((s,i)=>{const th=qthemes.length?DATA.chunks[i].themes.filter(t=>qthemes.includes(t)).length/qthemes.length:0;
    return 0.3*((s-mn)/(mx-mn))+0.5*lx[i]+0.2*th});
-  const ranked=hy.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,40);const top=[];
-  for(const [s,i] of ranked){if(top.length>=5)break;
+  const ranked=hy.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).slice(0,40);let top=[];
+  if(PROXY_URL){const listing=ranked.map(([,i],n)=>`${n+1}. [${DATA.chunks[i].book} — ${DATA.chunks[i].chapter}] ${DATA.chunks[i].text.slice(0,220)}`).join('\n');
+   const pick=await llm('نص الزائر: '+q+'\nشرح معناه: '+para+'\n\nفيما يلي اقتباسات مرشحة من كتب مصطفى صادق الرافعي. اختر أنسب خمسة اقتباسات ترد على الزائر وكأن الرافعي يعلق على كلامه بدقة، ورتبها من الأنسب. أجب بأرقام الاقتباسات فقط مفصولة بفواصل.\n\n'+listing);
+   const nums=(pick.match(/\d+/g)||[]).slice(0,5).map(x=>parseInt(x)-1).filter(n=>n>=0&&n<ranked.length);
+   if(nums.length)top=nums.map(n=>ranked[n]);}
+  for(const [s,i] of ranked){if(top.length>=5)break;if(top.some(([,j])=>j===i))continue;
    const dup=top.some(([,j])=>{let d=0;for(let k=0;k<D;k++)d+=(V[i*D+k]/127)*(V[j*D+k]/127);return d>0.93});
    if(!dup)top.push([s,i])}
   $('status').textContent='قال الرافعي:';
