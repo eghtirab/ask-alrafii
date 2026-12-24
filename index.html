@@ -49,7 +49,6 @@ async function ask(q){
   const o=await extractor('query: '+q+' '+para,{pooling:'mean',normalize:true});const qv=o.data;
   const sem=new Float32Array(N);let mn=9,mx=-9;
   for(let i=0;i<N;i++){let s=0;for(let j=0;j<D;j++)s+=qv[j]*(V[i*D+j]/127);sem[i]=s;mn=Math.min(mn,s);mx=Math.max(mx,s)}
-  const norm=s=>s.replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
   const qwords=new Set(norm(q).split(/[^\u0600-\u06FF]+/).filter(Boolean).flatMap(w=>[w,w.replace(/^(وال|فال|بال|كال|ال|و|ف|ب|ل)/,''),w.replace(/(ها|هم|ني|نا|ه|ي)$/,'')]));
   const qthemes=Object.entries(DATA.themes).filter(([t,ws])=>ws.some(w=>qwords.has(norm(w)))).map(([t])=>t);
   const expand=qthemes.flatMap(t=>DATA.themes[t]).join(' ');
