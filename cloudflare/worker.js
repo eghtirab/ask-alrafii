@@ -173,7 +173,8 @@ export async function ask(env, query, candidates, ip = 'anon') {
   if (pool.length > 12 && env.AI && strong.length) {
     try {
       const cf = layers.find(([n]) => n === 'cloudflare')[1](env);
-      const short = parsePick(await cf(query, pool, 10), pool, 10);
+      const short = parsePick(await Promise.race([cf(query, pool, 10),
+        new Promise((_, rej) => setTimeout(() => rej(Error('cf-shortlist-timeout')), 6000))]), pool, 10);
       if (short) {
         const kept = short.ids.map(id => pool.find(c => c.id === id)).filter(Boolean);
         for (const s of seedPicks.slice(0, 4)) if (!kept.some(c => c.id === s.id)) kept.push(s);

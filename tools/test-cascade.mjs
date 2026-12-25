@@ -59,4 +59,11 @@ globalThis.fetch = async url => {
 };
 const r8 = await ask({ LESSONS, GEMINI_KEY: 'x' }, 'نص عن الشوق والانتظار الطويل', cands, '5.6.7.9');
 assert.equal(r8.ok, true); assert.equal(r8.source, 'gemma'); assert.deepEqual(r8.ids, [103, 104, 105]);
+// slow CF shortlist is timeboxed: strong layer still answers from top-10
+const slowAI = { run: () => new Promise(r => setTimeout(() => r({ response: '{"best":[1,2,3]}' }), 9000)) };
+globalThis.fetch = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"meaning":"معنى","best":[1,2,3],"why":"قريب"}' }] } }] }) });
+const t0 = Date.now();
+const r9 = await ask({ AI: slowAI, LESSONS, GEMINI_KEY: 'x' }, 'نص جديد عن الرضا والقناعة والطمأنينة', cands, '5.6.7.10');
+assert.equal(r9.ok, true); assert.equal(r9.source, 'gemini');
+assert.ok(Date.now() - t0 < 8500, 'shortlist timeboxed, not 9s+');
 console.log('test-cascade PASS');

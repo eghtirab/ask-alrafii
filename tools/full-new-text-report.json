@@ -1,7 +1,7 @@
 {
   "method": "Deterministic exact-word excerpts of novel source ranges without mapped prior-ID passage; not a test of paraphrases or general semantic comprehension.",
   "queries": 21,
-  "hit1": 20,
+  "hit1": 19,
   "hit5": 21,
   "records": [
     {
@@ -93,7 +93,7 @@
       "id": 6826,
       "chapter": "الرسالة الثالثة",
       "query": "هزَّ صقالَها من ثَغْرها؛ من منبعِ النور الذي",
-      "rank": 1
+      "rank": 3
     },
     {
       "book": "رسائل الأحزان",

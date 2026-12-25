@@ -42,20 +42,27 @@ worker.onmessage=({data:m})=>{
 worker.onerror=()=>{status('تعذر تشغيل محرك البحث. أعد تحميل الصفحة.');setBusy(true)};
 const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
 async function cascade(id,query,candidates){
+ const note=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').prepend(note);
  try{
   const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
-  const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(45000)});
-  const d=await r.json();
-  if(id!==current||!d.ok||!Array.isArray(d.ids)||!d.ids.length)return;
+  let d=null;
+  for(let attempt=0;attempt<2&&!d;attempt++){
+   try{
+    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(60000)});
+    d=await r.json();
+   }catch(e){if(attempt===1)throw e}
+  }
+  if(id!==current)return;
+  if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent='تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.';return}
   // lesson-memory quotations the local top-30 missed arrive verbatim in extra
   for(const p of d.extra||[])if(!rows.has(p.id))rows.set(p.id,{id:p.id,chunk:{book:p.book,chapter:p.chapter,text:p.text}});
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length)return;
-  render(ids);
+  note.remove();render(ids);
   const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
   if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
- }catch{/* local results already shown */}
+ }catch{if(id===current)note.textContent='تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.'}
 }
 function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
