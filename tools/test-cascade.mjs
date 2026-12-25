@@ -59,13 +59,16 @@ globalThis.fetch = async url => {
 };
 const r8 = await ask({ LESSONS, GEMINI_KEY: 'x' }, 'نص عن الشوق والانتظار الطويل', cands, '5.6.7.9');
 assert.equal(r8.ok, true); assert.equal(r8.source, 'gemma'); assert.deepEqual(r8.ids, [103, 104, 105]);
-// slow CF shortlist is timeboxed: strong layer still answers from top-10
-const slowAI = { run: () => new Promise(r => setTimeout(() => r({ response: '{"best":[1,2,3]}' }), 9000)) };
+// no CF shortlist when a strong layer exists: CF must not be called at
+// all (it added up to 6s; phone connections dropped on new questions)
+let cfCalls = 0;
+const slowAI = { run: () => { cfCalls++; return new Promise(r => setTimeout(() => r({ response: '{"best":[1,2,3]}' }), 9000)); } };
 globalThis.fetch = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"meaning":"معنى","best":[1,2,3],"why":"قريب"}' }] } }] }) });
 const t0 = Date.now();
 const r9 = await ask({ AI: slowAI, LESSONS, GEMINI_KEY: 'x' }, 'نص جديد عن الرضا والقناعة والطمأنينة', cands, '5.6.7.10');
 assert.equal(r9.ok, true); assert.equal(r9.source, 'gemini');
-assert.ok(Date.now() - t0 < 8500, 'shortlist timeboxed, not 9s+');
+assert.equal(cfCalls, 0, 'cloudflare shortlist skipped when strong layer exists');
+assert.ok(Date.now() - t0 < 2000, 'no shortlist latency');
 // rate limit: exact + near-duplicate memory bypass it; counter only
 // increments on actual hosted calls; cap is 60/day
 const day = new Date().toISOString().slice(0, 10);

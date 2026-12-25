@@ -174,29 +174,23 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
     if (rateUsed >= RATE_LIMIT)
       return memoryAnswer(similar, localIds, rotateSeed, RATE_ANSWER_SIM) || { ok: false, reason: 'rate-limit' };
   }
-  // seed pool: previous answers' quotations join even if local top-30
+  // seed pool: previous answers' quotations join even if local top-20
   // missed them — this raises the candidate ceiling itself.
   const seedPicks = [];
   for (const l of similar) for (const p of l.picks || [])
     if (!localIds.has(p.id) && !seedPicks.some(s => s.id === p.id) && seedPicks.length < 12) seedPicks.push(p);
-  let pool = [...cands, ...seedPicks];
+  // No Cloudflare shortlist step: it added up to 6s before the strong
+  // model and phone connections dropped during the long wait (diag
+  // 2026-12-25: memory answers ~0.2s fine, new questions ~12s failed).
+  // Strong layers take the pool directly (prompt truncates each
+  // candidate to 280 chars); CF remains a standalone layer when no
+  // strong layer exists. Pool capped at 30, lesson seeds protected.
+  let pool = [...cands.slice(0, Math.max(0, 30 - seedPicks.length)), ...seedPicks];
   const strong = layers.filter(([n, f]) => n !== 'cloudflare' && f(env));
   const willCallHosted = Boolean(env.AI || strong.length);
   if (!willCallHosted)
     return memoryAnswer(similar, localIds, rotateSeed) || { ok: false, reason: 'all-layers-failed', errors: [] };
   if (rateKey) await env.LESSONS.put(rateKey, String(rateUsed + 1), { expirationTtl: 90000 });
-  if (pool.length > 12 && env.AI && strong.length) {
-    try {
-      const cf = layers.find(([n]) => n === 'cloudflare')[1](env);
-      const short = parsePick(await Promise.race([cf(query, pool, 10),
-        new Promise((_, rej) => setTimeout(() => rej(Error('cf-shortlist-timeout')), 6000))]), pool, 10);
-      if (short) {
-        const kept = short.ids.map(id => pool.find(c => c.id === id)).filter(Boolean);
-        for (const s of seedPicks.slice(0, 4)) if (!kept.some(c => c.id === s.id)) kept.push(s);
-        pool = kept;
-      }
-    } catch { pool = [...cands.slice(0, 10), ...seedPicks.slice(0, 4)]; }
-  } else if (pool.length > 12 && !env.AI) pool = [...cands.slice(0, 10), ...seedPicks.slice(0, 4)];
   const shownIds = new Set(similar.flatMap(l => l.ids || []));
   const shown = pool.map((c, i) => shownIds.has(c.id) ? i + 1 : 0).filter(Boolean);
   const errors = [];

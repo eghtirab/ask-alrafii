@@ -2,8 +2,9 @@
 
 Layers, in order, each skipped if its secret/binding is absent:
 Gemini `gemini-3.5-flash-lite` → Groq `qwen/qwen3.8-27b` →
-Cloudflare Workers AI `@cf/google/gemma-4-26b-a4b-it` (also shortlists
-30 local candidates → 10 before a strong layer) →
+Gemma `gemma-4-31b-it` overflow → Cloudflare Workers AI
+`@cf/google/gemma-4-26b-a4b-it` (standalone layer only; no shortlist
+step — it added up to 6s and phone connections dropped, 2026-12-25) →
 OpenRouter `google/gemma-4-31b-it:free`. If all fail the page keeps its
 local v5.2 results. 60 hosted questions/day/visitor cap during Ibrahim's
 testing phase — lower to 30 or less when published to people (his order
@@ -18,7 +19,7 @@ source layer, timestamp) — clusters accumulate, nothing is overwritten.
 Identical repeat answers instantly with no quota. A similar question
 with quota seeds the strong model with previous answers and instructs
 it to expand beyond them; previous quotations also join the candidate
-pool even if the local top-30 missed them (returned to the page in
+pool even if the local top-20 missed them (returned to the page in
 `extra`). With quota exhausted, the answer merges similar lessons:
 union ranked by similarity/frequency, diversified across chapters,
 rotated, never one previous trio verbatim when the union offers more.

@@ -48,7 +48,7 @@ const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم
 async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  try{
-  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
+  const pool=candidates.slice(0,20).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
   let d=null;
   for(let attempt=0;attempt<3&&!d;attempt++){
    try{
@@ -71,7 +71,7 @@ async function cascade(id,query,candidates){
   }
   if(id!==current)return;
   if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent=cascadeFailText(d);return}
-  // lesson-memory quotations the local top-30 missed arrive verbatim in extra
+  // lesson-memory quotations the local top-20 missed arrive verbatim in extra
   for(const p of d.extra||[])if(!rows.has(p.id))rows.set(p.id,{id:p.id,chunk:{book:p.book,chapter:p.chapter,text:p.text}});
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length){note.textContent=cascadeFailText(d);return}
   cascadeNote=null;note.remove();render(ids);
