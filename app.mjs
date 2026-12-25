@@ -12,6 +12,7 @@ function formatBreakdown(b,score){
  const pen=p.total>0?` • عقوبات: -${p.total} (نفي ${p.negation}، أدوار ${p.roleFlip}، جدل ${p.polemic}، فخ لفظي ${p.keywordTrap})`:'';
  return `الدرجة ${score.toFixed(3)} — قضية: ${b.proposition} | علاقة: ${b.relation} | موقف ونفي: ${b.stanceNegation} | أدوار: ${b.roles} | استعارة: ${b.metaphor} | نوع الرد: ${b.responseFit} | اكتمال: ${b.completeness} | لفظ مسقوف: ${b.lexicalCapped}${pen}`;
 }
+function waitingNote(){return el('div','nearby waiting','الرافعي يقلّب أوراقه…')}
 function render(ids){
  selection=ids;$('out').replaceChildren();if(cascadeNote)$('out').append(cascadeNote);quotePanels=new Map();chapterPanels=new Map();seen=[...new Set([...seen,...ids])].slice(-50);
  if(!ids.length){status('لم نجد اقتباسًا مناسبًا بما يكفي. جرّب إعادة صياغة السؤال.');return}
@@ -46,7 +47,7 @@ const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
 try{const u=new URL(location.href),t=u.searchParams.get('owner');if(t){localStorage.setItem('rafii-owner',t);u.searchParams.delete('owner');history.replaceState(null,'',u)}}catch{}
 const cascadeFailText=d=>debugMode?({'rate-limit':'بلغتَ حدّ أسئلة اليوم؛ هذه نتائج البحث في المؤلفات.','all-layers-failed':'هذه نتائج البحث في المؤلفات.','bad-request':'هذه نتائج البحث في المؤلفات.'}[d?.reason]||'هذه نتائج البحث في المؤلفات.'):'هذه نتائج البحث في المؤلفات.';
 async function cascade(id,query,candidates){
- const note=cascadeNote||el('div','nearby','جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
+ const note=cascadeNote||waitingNote();cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  // Visible diagnostics (2026-12-25): device failure note must carry
  // status/attempts/bytes/owner so one screenshot settles the cause.
  let diagAttempts=0,diagBytes=0,diagOwner=false;
@@ -141,7 +142,7 @@ async function cascade(id,query,candidates){
   };
   let d=await postJob();
   if(d&&d.pending&&d.job){
-   note.textContent='جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً';
+   /* keep flipping-pages animation while polling */
    let r=await pollJob(d.job,90000);
    if(r===null)return;
    if(r.pending){
@@ -166,7 +167,7 @@ async function cascade(id,query,candidates){
   $('meta').textContent='من كتب الرافعي';
  }catch(e){if(id===current)note.textContent=debugMode?('تعذّر الاتصال؛ هذه نتائج البحث في المؤلفات. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'):'هذه نتائج البحث في المؤلفات.'}
 }
-function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
+function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=waitingNote();$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
  try{const reg=await navigator.serviceWorker.register('./service-worker.js');reg.update().catch(()=>{});

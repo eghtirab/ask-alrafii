@@ -57,6 +57,8 @@ background:linear-gradient(120deg,#9a742e,#e9cb7d 34%,#fff3cf 52%,#d9ae5a 70%,#9
 .edition{font-size:12.5px;color:#dcc691}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .copy,.context{background:rgba(233,203,125,.09);border:1px solid rgba(233,203,125,.45);color:var(--gold);border-radius:999px;font-size:13.5px;font-weight:400;padding:5px 15px;line-height:1.7}
+.waiting{text-align:center;color:var(--gold);font-size:17px;background:linear-gradient(90deg,#c9a44c,#f3ead2,#c9a44c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 2.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
 .nearby{border:1px solid rgba(45,212,191,.3);background:linear-gradient(160deg,rgba(45,212,191,.09),rgba(45,212,191,.03));border-radius:16px;margin:16px 0;padding:16px 20px;color:#d9efe9;font-size:15.5px;line-height:2;overflow-wrap:break-word}
 .nearby p{font-size:16px;line-height:2;margin:8px 0}
 .nearby .current{color:var(--paper);border-right:2px solid var(--gold);padding-right:12px}
@@ -77,4 +79,4 @@ background:linear-gradient(120deg,#9a742e,#e9cb7d 34%,#fff3cf 52%,#d9ae5a 70%,#9
 <div class="ornament-divider" aria-hidden="true"><span>◆ ✦ ◆</span></div>
 <div id="status" class="status" aria-live="polite">جارٍ تهيئة المكتبة…</div><div id="meta" class="meta"></div><section id="out" aria-label="الاقتباسات"></section>
 <footer class="footer">النصوص من كتب مصطفى صادق الرافعي، مع مرجع الكتاب والفصل.<span id="offline-status" hidden></span></footer>
-</main><script type="module" src="./app.mjs?v=624"></script></body></html>
+</main><script type="module" src="./app.mjs?v=625"></script></body></html>
