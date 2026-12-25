@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تشخيص الاتصال</title><style>body{font-family:system-ui;background:#071522;color:#f3e9d2;margin:0;padding:20px;font-size:20px;line-height:1.7}button{font-size:24px;padding:16px 32px;border-radius:14px;border:0;background:#d9b45b;color:#071522;font-weight:700;width:100%}pre{white-space:pre-wrap;word-break:break-word;background:#0d2438;border:1px solid #d9b45b55;border-radius:12px;padding:14px;font-size:16px;direction:ltr;text-align:left}</style></head><body><h1>تشخيص الاتصال بالنماذج</h1><button id="b">اختبر الاتصال</button><pre id="out">اضغط الزر…</pre><script>
+const URL_='https://ask-rafii-proxy.eghtirab.workers.dev/';
+const out=document.getElementById('out');
+const log=s=>{out.textContent+=s+'\n'};
+const dummy=[1,2,3].map(i=>({id:i,book:'كتاب',chapter:'فصل',text:'نص تجريبي '+i}));
+function xhr(method,body){return new Promise(res=>{const t0=Date.now(),x=new XMLHttpRequest();x.open(method,URL_);x.timeout=30000;if(body)x.setRequestHeader('Content-Type','text/plain');x.onload=()=>res('status='+x.status+' ms='+(Date.now()-t0)+' body='+String(x.responseText).slice(0,300));x.onerror=()=>res('onerror ms='+(Date.now()-t0)+' status='+x.status);x.ontimeout=()=>res('ontimeout ms='+(Date.now()-t0));try{x.send(body||null)}catch(e){res('throw '+e.name+': '+e.message)}})}
+document.getElementById('b').onclick=async()=>{
+ out.textContent='';log('UA: '+navigator.userAgent);log('--- 1) XHR GET');
+ log(await xhr('GET'));
+ log('--- 2) XHR POST');
+ log(await xhr('POST',JSON.stringify({query:'سلام لا يعقبه التفات',candidates:dummy})));
+ log('--- 3) fetch POST');
+ const t0=Date.now();
+ try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query:'سلام لا يعقبه التفات',candidates:dummy})});log('ok='+r.ok+' status='+r.status+' ms='+(Date.now()-t0)+' body='+(await r.text()).slice(0,300))}
+ catch(e){log('fetch error '+e.name+': '+e.message+' ms='+(Date.now()-t0))}
+ log('--- انتهى');
+};
+</script></body></html>
