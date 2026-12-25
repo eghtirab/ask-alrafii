@@ -250,9 +250,9 @@ export default {
       const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
       if (!owner) return json({ ok: false }, 403);
       const day = new Date().toISOString().slice(0, 10);
-      const total = env.LESSONS ? Number(await env.LESSONS.get('visits:total') || 0) : 0;
-      const today = env.LESSONS ? Number(await env.LESSONS.get('visits:' + day) || 0) : 0;
-      return json({ ok: true, total, today });
+      const get = async k => env.LESSONS ? Number(await env.LESSONS.get(k) || 0) : 0;
+      return json({ ok: true, total: await get('visits:total'), today: await get('visits:' + day),
+        ightirab: { total: await get('visits-ightirab:total'), today: await get('visits-ightirab:' + day) } });
     }
     if (req.method === 'GET' && url.searchParams.get('job')) {
       const id = url.searchParams.get('job');
@@ -268,10 +268,11 @@ export default {
       const owner = Boolean(env.OWNER_TOKEN) && (body.owner === env.OWNER_TOKEN || req.headers.get('x-owner-token') === env.OWNER_TOKEN);
       if (owner || !env.LESSONS) return json({ ok: true, counted: false });
       const day = new Date().toISOString().slice(0, 10);
-      const total = Number(await env.LESSONS.get('visits:total') || 0) + 1;
-      const today = Number(await env.LESSONS.get('visits:' + day) || 0) + 1;
-      await env.LESSONS.put('visits:total', String(total));
-      await env.LESSONS.put('visits:' + day, String(today), { expirationTtl: 172800 });
+      const prefix = body.site === 'ightirab' ? 'visits-ightirab:' : 'visits:';
+      const total = Number(await env.LESSONS.get(prefix + 'total') || 0) + 1;
+      const today = Number(await env.LESSONS.get(prefix + day) || 0) + 1;
+      await env.LESSONS.put(prefix + 'total', String(total));
+      await env.LESSONS.put(prefix + day, String(today), { expirationTtl: 172800 });
       return json({ ok: true, counted: true });
     }
     const query = String(body.query || '').slice(0, 1200).trim();
