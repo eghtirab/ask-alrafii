@@ -46,7 +46,7 @@ function parsePick(text, cands, pick) {
   if (!ids.length) return null;
   return { meaning: String(d.meaning || '').slice(0, 400), why: String(d.why || '').slice(0, 400), ids: ids.map(n => cands[n - 1].id) };
 }
-async function callJSON(url, opts, timeoutMs = 30000) {
+async function callJSON(url, opts, timeoutMs = 20000) {
   const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(timeoutMs) });
   if (!r.ok) throw Error(url.split('/')[2] + ' HTTP ' + r.status);
   return r.json();
@@ -76,13 +76,16 @@ const layers = [
     const d = await callJSON('https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt(q, c, p, s) }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 4000 } }),
-    }, 90000);
+    }, 45000);
     return (d.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
   })],
   ['cloudflare', env => env.AI && (async (q, c, p, s) => {
-    const d = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
-      messages: [{ role: 'user', content: prompt(q, c, p, s) }], max_tokens: 600, temperature: 0.2,
-    });
+    const d = await Promise.race([
+      env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
+        messages: [{ role: 'user', content: prompt(q, c, p, s) }], max_tokens: 600, temperature: 0.2,
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(Error('cloudflare timeout')), 20000)),
+    ]);
     return d.response;
   })],
   ['openrouter', env => env.OPENROUTER_KEY && (async (q, c, p, s) => {

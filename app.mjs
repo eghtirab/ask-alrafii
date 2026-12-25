@@ -81,7 +81,9 @@ async function cascade(id,query,candidates){
     try{
      const p=await xhrJSON('GET',CASCADE_URL+'?job='+encodeURIComponent(d.job),null,15000);
      if(!p.pending){d=p;lastErr=null;break}
-    }catch(e){lastErr=e}
+    }catch(e){lastErr=e;/* one failed poll never aborts polling: a
+     transient NetworkError on a single GET is ignored and polling
+     continues until the 90s deadline (diag 2026-12-25) */}
    }
    if(d.pending)throw lastErr||Object.assign(new Error('cascade poll timeout'),{name:'TimeoutError'});
   }
