@@ -40,9 +40,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 button:disabled{opacity:.5;cursor:wait}
 .go{width:100%;margin-top:18px;padding:15px 20px;border-radius:16px;font-size:22px;color:#231603;position:relative;overflow:hidden;
 background:linear-gradient(120deg,#9a742e,#e9cb7d 34%,#fff3cf 52%,#d9ae5a 70%,#9a742e);background-size:220% 100%;box-shadow:0 12px 30px rgba(185,138,62,.38),inset 0 1px 0 rgba(255,255,255,.55);animation:goldflow 7s ease-in-out infinite}
-.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:20px 2px 4px}
-.chip{background:linear-gradient(160deg,rgba(45,212,191,.12),rgba(45,212,191,.04));border:1px solid rgba(45,212,191,.42);color:#d3f2ea;border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:400;line-height:1.7;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.chip:active{background:rgba(233,203,125,.2);border-color:rgba(233,203,125,.6)}
+.ornament-divider{display:flex;align-items:center;gap:16px;max-width:520px;margin:26px auto 2px;padding:6px 10px;color:var(--gold);font-size:13px;letter-spacing:.45em;text-shadow:0 0 12px rgba(233,203,125,.55);background:radial-gradient(circle at 50% 50%,rgba(233,203,125,.10),transparent 62%)}
+.ornament-divider::before,.ornament-divider::after{content:"";flex:1;height:9px;border-top:1px solid rgba(233,203,125,.75);border-bottom:1px solid rgba(233,203,125,.28);background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(233,203,125,.16) 10px 11px,transparent 11px 22px),linear-gradient(90deg,transparent,rgba(233,203,125,.12),transparent);animation:shimmer 6s ease-in-out infinite}
+.ornament-divider span{white-space:nowrap;padding:0 2px}
 .status{color:#9fe8da;min-height:28px;text-align:center;font-size:16px;line-height:1.9;margin:24px 8px 4px}
 .meta{font-size:14px;color:var(--gold);text-align:center;margin:2px 8px 16px;min-height:20px;line-height:1.8}
 .card{position:relative;border-radius:22px;padding:30px 28px 24px;margin:20px 0;border:1px solid rgba(233,203,125,.5);box-shadow:0 20px 48px rgba(0,0,0,.55),inset 0 0 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;max-width:100%}
@@ -74,7 +74,7 @@ background:linear-gradient(120deg,#9a742e,#e9cb7d 34%,#fff3cf 52%,#d9ae5a 70%,#9
 <form id="form"><div class="field"><textarea id="q" maxlength="1200" aria-label="سؤال أو نص" placeholder="مثال: لا ينهي الفراق المحبة، بل يزداد الشوق كلما امتد الغياب…"></textarea>
 </div>
 <button class="go" id="go" type="submit" disabled>اسأل الرافعي</button></form>
-<div class="chips"><button class="chip">الهجر والفراق وازدياد الشوق مع الزمن</button><button class="chip">الحزن والألم في الحب</button><button class="chip">الوحدة رغم وجود الناس حولي</button><button class="chip">الرضا بأقدار الحياة رغم الألم</button></div>
+<div class="ornament-divider" aria-hidden="true"><span>◆ ✦ ◆</span></div>
 <div id="status" class="status" aria-live="polite">جارٍ تهيئة المكتبة…</div><div id="meta" class="meta"></div><section id="out" aria-label="الاقتباسات"></section>
 <footer class="footer">النصوص من كتب مصطفى صادق الرافعي، مع مرجع الكتاب والفصل.<span id="offline-status" hidden></span></footer>
-</main><script type="module" src="./app.mjs?v=620"></script></body></html>
+</main><script type="module" src="./app.mjs?v=621"></script></body></html>

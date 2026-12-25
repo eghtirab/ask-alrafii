@@ -141,5 +141,4 @@ async function prepareOffline(){
  catch{if(debugMode)$('offline-status').textContent='يحتاج فتح الصفحة مجددًا إلى اتصال بالإنترنت.'}
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(busy)return;$('q').value=c.textContent;ask()});
 worker.postMessage({kind:'init',id:0});
