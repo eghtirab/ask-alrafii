@@ -153,6 +153,7 @@ function memoryAnswer(similar, localIds, rotateSeed, minSim = ANSWER_SIM) {
 // return directly on POST; everything else runs as a polled job so a
 // long hosted call never holds one phone connection open (2026-12-25).
 async function exactAnswer(env, query, candidates, ip) {
+  try {
   if (!env.LESSONS || !query || candidates.length < 3) return null;
   const localIds = new Set(candidates.map(c => c.id));
   const qhash = await hash(norm(query));
@@ -162,6 +163,7 @@ async function exactAnswer(env, query, candidates, ip) {
   if (!exact.length) return null;
   const lesson = exact[rotateSeed % exact.length];
   return { ok: true, source: 'memory', meaning: lesson.meaning, why: lesson.why, ids: lesson.ids, extra: (lesson.picks || []).filter(p => !localIds.has(p.id)) };
+  } catch { return null; }
 }
 export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
@@ -235,6 +237,10 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
 }
 export default {
   async fetch(req, env, ctx) {
+    // Never drop the connection: any exception becomes a JSON answer
+    // with CORS so the page can show a reason / retry (2026-12-25:
+    // intermittent RemoteDisconnected measured even on instant POSTs).
+    try {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url);
     if (req.method === 'GET' && url.searchParams.get('job')) {
@@ -266,5 +272,8 @@ export default {
       await env.LESSONS.put('job:' + id, JSON.stringify(result), { expirationTtl: 600 });
     })());
     return json({ ok: true, pending: true, job: id });
+    } catch (e) {
+      return json({ ok: false, reason: 'all-layers-failed', errors: [String(e && e.message || e)] }, 200);
+    }
   },
 };

@@ -64,28 +64,50 @@ async function cascade(id,query,candidates){
    xhr.send(body?JSON.stringify(body):null);
   });
   let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
-  let d=null;
-  for(let attempt=0;attempt<3&&!d;attempt++){
-   try{d=await xhrJSON('POST',CASCADE_URL,{query,candidates:pool,owner},30000)}
-   catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
-  }
+  // Edge intermittently drops connections even on instant POSTs
+  // (measured 2026-12-25: one job answered in 3.2s, the next POST
+  // disconnected immediately; same on two phone browsers). So the
+  // initial POST gets 5 attempts with 1/2/4/8s backoff.
+  const postJob=async()=>{
+   let lastErr=null;
+   for(let attempt=0;attempt<5;attempt++){
+    try{return await xhrJSON('POST',CASCADE_URL,{query,candidates:pool,owner},30000)}
+    catch(e){lastErr=e;if(attempt<4)await new Promise(r=>setTimeout(r,1000*Math.pow(2,attempt)))}
+   }
+   throw lastErr;
+  };
   // Async job: the Worker answers POST immediately with a job id and
   // runs the hosted cascade in the background; poll with short GETs so
   // no single phone connection is held open for the long model call.
-  if(d&&d.pending&&d.job){
-   note.textContent='جارٍ صقل فهم المعنى بنموذج لغوي… انتظر قليلاً';
-   const deadline=Date.now()+90000;let lastErr=null;
+  // One failed poll never aborts polling. If a job stays pending past
+  // its deadline, re-POST once (new job) and poll another 60s before
+  // showing the failure note.
+  const pollJob=async(job,ms)=>{
+   const deadline=Date.now()+ms;let lastErr=null;
    while(Date.now()<deadline){
     await new Promise(r=>setTimeout(r,2000));
-    if(id!==current)return;
+    if(id!==current)return null;
     try{
-     const p=await xhrJSON('GET',CASCADE_URL+'?job='+encodeURIComponent(d.job),null,15000);
-     if(!p.pending){d=p;lastErr=null;break}
-    }catch(e){lastErr=e;/* one failed poll never aborts polling: a
-     transient NetworkError on a single GET is ignored and polling
-     continues until the 90s deadline (diag 2026-12-25) */}
+     const p=await xhrJSON('GET',CASCADE_URL+'?job='+encodeURIComponent(job),null,15000);
+     if(!p.pending)return p;
+    }catch(e){lastErr=e}
    }
-   if(d.pending)throw lastErr||Object.assign(new Error('cascade poll timeout'),{name:'TimeoutError'});
+   return {pending:true,lastErr};
+  };
+  let d=await postJob();
+  if(d&&d.pending&&d.job){
+   note.textContent='جارٍ صقل فهم المعنى بنموذج لغوي… انتظر قليلاً';
+   let r=await pollJob(d.job,90000);
+   if(r===null)return;
+   if(r.pending){
+    d=await postJob();
+    if(d&&d.pending&&d.job){
+     r=await pollJob(d.job,60000);
+     if(r===null)return;
+     if(r.pending)throw r.lastErr||Object.assign(new Error('cascade poll timeout'),{name:'TimeoutError'});
+     d=r;
+    }
+   }else d=r;
   }
   if(id!==current)return;
   if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent=cascadeFailText(d);return}

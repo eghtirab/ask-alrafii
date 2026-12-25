@@ -85,8 +85,8 @@ const rNear = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'الخلاصة ان
 assert.equal(rNear.ok, true); assert.equal(rNear.source, 'memory-lessons', 'near-duplicate answers from lessons when rate-limited');
 assert.equal(aiCalls2, 0, 'no hosted call when rate-limited memory answers');
 assert.equal(kv2.get(`rate:${day}:7.7.7.7`), '60', 'memory answer does not increment counter');
-const rBad = await ask({ AI: AIcount, LESSONS: LESSONS2 }, '', cands, '7.7.7.8');
-assert.equal(rBad.reason, 'bad-request'); assert.equal(kv2.get(`rate:${day}:7.7.7.8`), undefined, 'bad request not counted');
+const rDrop = await ask({ AI: AIcount, LESSONS: LESSONS2 }, '', cands, '7.7.7.8');
+assert.equal(rDrop.reason, 'bad-request'); assert.equal(kv2.get(`rate:${day}:7.7.7.8`), undefined, 'bad request not counted');
 const rNoLayer = await ask({ LESSONS: LESSONS2 }, 'الخلاصة ان لا يكون في قلبك شيء اعز من الله', cands, '7.7.7.9');
 assert.equal(kv2.get(`rate:${day}:7.7.7.9`), undefined, 'no-layer memory/fallback not counted');
 kv2.set(`rate:${day}:7.7.7.10`, '59');
@@ -140,4 +140,16 @@ const rInstant = await postJob({ query: 'سؤال جديد عن الوحدة و�
 assert.equal(rInstant.source, 'memory', 'exact repeat instant, not a job');
 assert.equal(rInstant.pending, undefined);
 assert.equal(jobs.length, jobsBefore, 'no job spawned for exact repeat');
+// worker never drops: a throwing KV yields JSON + CORS, not an exception
+const LESSONSbad = { get: async () => { throw new Error('kv exploded'); }, put: async () => { throw new Error('kv exploded'); } };
+const rNeverDrop = await worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'cf-connecting-ip': '8.8.8.8' }, body: JSON.stringify({ query: 'سؤال عن الصبر على البلاء', candidates: cands }) }), { LESSONS: LESSONSbad }, ctx);
+assert.equal(rNeverDrop.status, 200, 'exception returns 200 JSON');
+assert.equal(rNeverDrop.headers.get('Access-Control-Allow-Origin'), 'https://eghtirab.github.io', 'exception answer carries CORS');
+const rNeverDropJson = await rNeverDrop.json();
+assert.equal(rNeverDropJson.ok, false); assert.equal(rNeverDropJson.reason, 'all-layers-failed');
+assert.ok(rNeverDropJson.errors[0].includes('kv exploded'), 'error message surfaced');
+// page retries POST 5x with backoff and re-POSTs after poll timeout
+assert.ok(appSrc.includes('attempt<5'), 'page POST retries 5 attempts');
+assert.ok(appSrc.includes('1000*Math.pow(2,attempt)'), 'page backoff 1/2/4/8s');
+assert.ok(appSrc.includes('pollJob(d.job,90000)') && appSrc.includes('pollJob(d.job,60000)'), 'page re-POSTs and polls 60s more after 90s timeout');
 console.log('test-cascade PASS');
