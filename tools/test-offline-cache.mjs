@@ -20,4 +20,4 @@ offline=true;for(const file of ["./","./index.html","./app.mjs","./worker.mjs","
  let r;events.fetch({request:{method:'GET',url:key(file)},respondWith:p=>r=p});const got=await r;assert.equal(got.status,200);assert.ok((await got.arrayBuffer()).byteLength>0);
 }
 assert.equal(external,0);let captured=false;events.fetch({request:{method:'POST',url:key('./')},respondWith:()=>captured=true});assert.equal(captured,false);events.fetch({request:{method:'GET',url:'https://foreign.test/'},respondWith:()=>captured=true});assert.equal(captured,false);
-console.log('PASS: atomic offline asset cache (v6), offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');
+console.log('PASS: atomic offline asset cache (v6.1), offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');

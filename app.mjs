@@ -51,7 +51,9 @@ async function cascade(id,query,candidates){
   for(const p of d.extra||[])if(!rows.has(p.id))rows.set(p.id,{id:p.id,chunk:{book:p.book,chapter:p.chapter,text:p.text}});
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length)return;
   render(ids);
-  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning);$('out').prepend(info)}
+  const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
+  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
+  else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
  }catch{/* local results already shown */}
 }
