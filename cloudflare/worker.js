@@ -99,7 +99,7 @@ const layers = [
 const SEED_SIM = 0.18;   // similar enough to seed expansion
 const ANSWER_SIM = 0.30; // similar enough to answer from memory alone
 const RATE_ANSWER_SIM = 0.22; // near-duplicate wording still answers from lessons when rate-limited
-const RATE_LIMIT = 60;   // hosted-model questions per visitor per day (memory answers never count)
+const RATE_LIMIT = 100;   // hosted-model questions per visitor per day (memory answers never count)
 async function loadLessons(env, query, qhash) {
   if (!env.LESSONS) return { index: [], exact: [], similar: [] };
   const index = await env.LESSONS.get('index', 'json') || [];
@@ -184,8 +184,7 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   // (never for memory answers or bad requests).
   // Owner exemption (Ibrahim, 2026-12-25): a request carrying the
   // x-owner-token secret has no cap and is never counted. Visitors keep
-  // RATE_LIMIT/day (60 during his testing; lower to 30 or less when the
-  // app is published to people).
+  // RATE_LIMIT/day (100 per visitor, Ibrahim's order 2026-12-25).
   let rateKey = null, rateUsed = 0;
   if (env.LESSONS && !owner) {
     rateKey = `rate:${day}:${ip}`;

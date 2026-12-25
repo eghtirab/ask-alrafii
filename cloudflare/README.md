@@ -6,9 +6,8 @@ Gemma `gemma-4-31b-it` overflow → Cloudflare Workers AI
 `@cf/google/gemma-4-26b-a4b-it` (standalone layer only; no shortlist
 step — it added up to 6s and phone connections dropped, 2026-12-25) →
 OpenRouter `google/gemma-4-31b-it:free`. If all fail the page keeps its
-local v5.2 results. 60 hosted questions/day/visitor cap during Ibrahim's
-testing phase — lower to 30 or less when published to people (his order
-2026-12-25). Owner exemption: secret `OWNER_TOKEN`; a request with
+local v5.2 results. 100 hosted questions/day/visitor cap (Ibrahim's
+order 2026-12-25). Owner exemption: secret `OWNER_TOKEN`; a request with
 matching `x-owner-token` header (page stores it from a one-time
 `?owner=TOKEN` link in localStorage `rafii-owner`, then strips the URL)
 has no cap and is never counted.

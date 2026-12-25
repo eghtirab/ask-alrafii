@@ -70,48 +70,48 @@ assert.equal(r9.ok, true); assert.equal(r9.source, 'gemini');
 assert.equal(cfCalls, 0, 'cloudflare shortlist skipped when strong layer exists');
 assert.ok(Date.now() - t0 < 2000, 'no shortlist latency');
 // rate limit: exact + near-duplicate memory bypass it; counter only
-// increments on actual hosted calls; cap is 60/day
+// increments on actual hosted calls; cap is 100/day
 const day = new Date().toISOString().slice(0, 10);
-kv.set(`rate:${day}:1.2.3.4`, '60');
+kv.set(`rate:${day}:1.2.3.4`, '100');
 const rExact = await ask({ AI, LESSONS }, 'سؤال عن الصبر واليقين', cands, '1.2.3.4');
 assert.equal(rExact.source, 'memory', 'exact repeat bypasses rate limit');
 const kv2 = new Map(); const LESSONS2 = { get: async (k, t) => { const v = kv2.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv2.set(k, v) };
 kv2.set('lesson:seed', JSON.stringify({ query: 'seed', meaning: 'إخلاص القلب لله', why: 'قريب', ids: [100, 101, 102], picks: cands.slice(0, 3).map(c => ({ id: c.id, book: c.book, chapter: c.chapter, text: c.text })), source: 'gemini' }));
 kv2.set('index', JSON.stringify([{ key: 'lesson:seed', h: 'seedhash', qtoks: ['قلبك', 'شيء', 'اعز', 'الله', 'محبه', 'اخلاص', 'تجريد', 'تعلق'], mtoks: ['توحيد', 'عبوديه'], bigrams: ['قلبك شيء', 'شيء اعز'] }]));
-kv2.set(`rate:${day}:7.7.7.7`, '60');
+kv2.set(`rate:${day}:7.7.7.7`, '100');
 let aiCalls2 = 0; const AIcount = { run: async () => { aiCalls2++; return { response: '{"meaning":"معنى","best":[1,2,3],"why":"قريب"}' }; } };
 // similarity ~0.28: below ANSWER_SIM, above RATE_ANSWER_SIM
 const rNear = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'الخلاصة ان لا يكون في قلبك شيء اعز من الله', cands, '7.7.7.7');
 assert.equal(rNear.ok, true); assert.equal(rNear.source, 'memory-lessons', 'near-duplicate answers from lessons when rate-limited');
 assert.equal(aiCalls2, 0, 'no hosted call when rate-limited memory answers');
-assert.equal(kv2.get(`rate:${day}:7.7.7.7`), '60', 'memory answer does not increment counter');
+assert.equal(kv2.get(`rate:${day}:7.7.7.7`), '100', 'memory answer does not increment counter');
 const rDrop = await ask({ AI: AIcount, LESSONS: LESSONS2 }, '', cands, '7.7.7.8');
 assert.equal(rDrop.reason, 'bad-request'); assert.equal(kv2.get(`rate:${day}:7.7.7.8`), undefined, 'bad request not counted');
 const rNoLayer = await ask({ LESSONS: LESSONS2 }, 'الخلاصة ان لا يكون في قلبك شيء اعز من الله', cands, '7.7.7.9');
 assert.equal(kv2.get(`rate:${day}:7.7.7.9`), undefined, 'no-layer memory/fallback not counted');
-kv2.set(`rate:${day}:7.7.7.10`, '59');
+kv2.set(`rate:${day}:7.7.7.10`, '99');
 const r59 = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'نص فريد عن السفر والغربة والوداع', cands, '7.7.7.10');
-assert.equal(r59.ok, true, '59th->60th hosted question allowed (cap 60)');
-assert.equal(kv2.get(`rate:${day}:7.7.7.10`), '60', 'actual hosted call increments once');
-kv2.set(`rate:${day}:7.7.7.11`, '60');
+assert.equal(r59.ok, true, '99th->100th hosted question allowed (cap 100)');
+assert.equal(kv2.get(`rate:${day}:7.7.7.10`), '100', 'actual hosted call increments once');
+kv2.set(`rate:${day}:7.7.7.11`, '100');
 const rLimit = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'موضوع بعيد عن النجوم والكواكب والمجرات', cands, '7.7.7.11');
 assert.equal(rLimit.ok, false); assert.equal(rLimit.reason, 'rate-limit');
 // owner exemption: bypass at full limit, no counting; wrong/no token limited
-kv2.set(`rate:${day}:7.7.7.12`, '60');
+kv2.set(`rate:${day}:7.7.7.12`, '100');
 const callsBefore = aiCalls2;
 const rOwner = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'موضوع بعيد عن النجوم والكواكب والمجرات', cands, '7.7.7.12', true);
 assert.equal(rOwner.ok, true, 'owner bypasses full rate limit');
 assert.ok(aiCalls2 > callsBefore, 'owner question reaches hosted layer');
-assert.equal(kv2.get(`rate:${day}:7.7.7.12`), '60', 'owner question not counted');
+assert.equal(kv2.get(`rate:${day}:7.7.7.12`), '100', 'owner question not counted');
 const rWrong = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'حسابات المثلثات والهندسة الفراغية المعقدة', cands, '7.7.7.12', false);
 assert.equal(rWrong.ok, false); assert.equal(rWrong.reason, 'rate-limit', 'non-owner still limited at cap');
 // owner token via JSON body (simple text/plain request, no preflight):
 // bypass at full limit; wrong body owner still limited
-kv2.set(`rate:${day}:7.7.7.13`, '60');
+kv2.set(`rate:${day}:7.7.7.13`, '100');
 const post = body => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'cf-connecting-ip': '7.7.7.13' }, body: JSON.stringify(body) }), { AI: AIcount, LESSONS: LESSONS2, OWNER_TOKEN: 's3cret-owner' }).then(r => r.json());
 const rBodyOwner = await post({ query: 'موضوع بعيد عن النجوم والكواكب والمجرات', candidates: cands, owner: 's3cret-owner' });
 assert.equal(rBodyOwner.ok, true, 'owner via body bypasses full rate limit');
-assert.equal(kv2.get(`rate:${day}:7.7.7.13`), '60', 'body-owner question not counted');
+assert.equal(kv2.get(`rate:${day}:7.7.7.13`), '100', 'body-owner question not counted');
 const rBodyWrong = await post({ query: 'حسابات المثلثات والهندسة الفراغية المعقدة', candidates: cands, owner: 'wrong' });
 assert.equal(rBodyWrong.ok, false); assert.equal(rBodyWrong.reason, 'rate-limit', 'wrong body owner still limited at cap');
 // page cascade must use XMLHttpRequest (device WebView fetch TypeError)
