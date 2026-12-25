@@ -59,6 +59,11 @@ async function cascade(id,query,candidates){
   // top 5 by relevance, then MMR-select to 30 penalising same
   // book/chapter repeats and near-duplicate wording, so the hosted
   // model sees a wider, varied pool instead of one chapter's echoes.
+  // Binding guard (Ibrahim): diversity ONLY among genuinely relevant
+  // candidates — eligible = top-60 ranked AND score >= 45% of top.
+  // Never promote weak/off-theme material for diversity's sake; if
+  // fewer than 30 are eligible, pool stays smaller rather than fill
+  // with unrelated texts. Penalties mild, top-5 never dropped.
   const wordsOf=t=>new Set(String(t||'').replace(/[\u064b-\u0652]/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2));
   const candWords=candidates.map(x=>wordsOf(x.chunk.text));
   const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.max(1,Math.min(a.size,b.size))};
@@ -68,14 +73,15 @@ async function cascade(id,query,candidates){
   const topScore=candidates[0]?.score||1;
   while(picked.length<Math.min(30,candidates.length)){
    let best=-1,bestVal=-Infinity;
-   for(let i=0;i<candidates.length;i++){
+   for(let i=0;i<Math.min(60,candidates.length);i++){
     if(pickedIdx.has(i))continue;
+    if((candidates[i].score||0)<0.45*topScore)continue;
     const c=candidates[i];let pen=0;
     for(const j of pickedIdx){
      const o=candidates[j];
-     if(o.chunk.chapter===c.chunk.chapter&&o.chunk.book===c.chunk.book)pen+=0.16;
-     else if(o.chunk.book===c.chunk.book)pen+=0.05;
-     pen+=0.35*overlap(candWords[i],candWords[j]);
+     if(o.chunk.chapter===c.chunk.chapter&&o.chunk.book===c.chunk.book)pen+=0.08;
+     else if(o.chunk.book===c.chunk.book)pen+=0.025;
+     pen+=0.18*overlap(candWords[i],candWords[j]);
     }
     const val=(c.score/topScore)-pen/Math.max(1,picked.length);
     if(val>bestVal){bestVal=val;best=i}
