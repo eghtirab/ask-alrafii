@@ -54,7 +54,35 @@ async function cascade(id,query,candidates){
   // Candidate text capped at 1200 chars for the Worker payload only;
   // display renders full local text from rows. Lesson extra picks are
   // the only truncated-display risk, accepted at 1200 (long quote).
-  const pool=candidates.slice(0,20).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:String(x.chunk.text||'').slice(0,1200)}));
+  // Diversified nomination (Ibrahim 2026-12-25): same-theme questions
+  // kept nominating the same ~20 texts. From the local ranked 70, keep
+  // top 5 by relevance, then MMR-select to 30 penalising same
+  // book/chapter repeats and near-duplicate wording, so the hosted
+  // model sees a wider, varied pool instead of one chapter's echoes.
+  const wordsOf=t=>new Set(String(t||'').replace(/[\u064b-\u0652]/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2));
+  const candWords=candidates.map(x=>wordsOf(x.chunk.text));
+  const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return n/Math.max(1,Math.min(a.size,b.size))};
+  const picked=[],pickedIdx=new Set();
+  const take=i=>{picked.push(candidates[i]);pickedIdx.add(i)};
+  for(let i=0;i<Math.min(5,candidates.length);i++)take(i);
+  const topScore=candidates[0]?.score||1;
+  while(picked.length<Math.min(30,candidates.length)){
+   let best=-1,bestVal=-Infinity;
+   for(let i=0;i<candidates.length;i++){
+    if(pickedIdx.has(i))continue;
+    const c=candidates[i];let pen=0;
+    for(const j of pickedIdx){
+     const o=candidates[j];
+     if(o.chunk.chapter===c.chunk.chapter&&o.chunk.book===c.chunk.book)pen+=0.16;
+     else if(o.chunk.book===c.chunk.book)pen+=0.05;
+     pen+=0.35*overlap(candWords[i],candWords[j]);
+    }
+    const val=(c.score/topScore)-pen/Math.max(1,picked.length);
+    if(val>bestVal){bestVal=val;best=i}
+   }
+   if(best<0)break;take(best);
+  }
+  const pool=picked.map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:String(x.chunk.text||'').slice(0,1200)}));
   // XMLHttpRequest, not fetch: the device in-app WebView throws
   // TypeError on fetch to workers.dev consistently (2026-12-25).
   // Simple request (text/plain, no custom headers) avoids CORS

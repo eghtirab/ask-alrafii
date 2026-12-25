@@ -157,4 +157,5 @@ assert.ok(appSrc.includes("slice(0,1200)"), 'candidate text capped 1200 for payl
 assert.ok(appSrc.includes('owner.length>200'), 'corrupt owner token ignored');
 assert.ok(appSrc.includes('status=') && appSrc.includes('attempts=') && appSrc.includes('bytes=') && appSrc.includes('owner='), 'failure note carries diagnostics');
 assert.ok(appSrc.includes('e.status=xhr.status'), 'xhr error carries status');
+assert.ok(appSrc.includes('Math.min(30,candidates.length)') && appSrc.includes('overlap('), 'diversified MMR nomination to 30');
 console.log('test-cascade PASS');

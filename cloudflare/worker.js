@@ -197,7 +197,7 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   // missed them — this raises the candidate ceiling itself.
   const seedPicks = [];
   for (const l of similar) for (const p of l.picks || [])
-    if (!localIds.has(p.id) && !seedPicks.some(s => s.id === p.id) && seedPicks.length < 12) seedPicks.push(p);
+    if (!localIds.has(p.id) && !seedPicks.some(s => s.id === p.id) && seedPicks.length < 8) seedPicks.push(p);
   // No Cloudflare shortlist step: it added up to 6s before the strong
   // model and phone connections dropped during the long wait (diag
   // 2026-12-25: memory answers ~0.2s fine, new questions ~12s failed).
