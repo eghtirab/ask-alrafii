@@ -178,5 +178,23 @@ async function prepareOffline(){
   const ready=await navigator.serviceWorker.ready;if(ready.active&&debugMode)$('offline-status').textContent='المكتبة محفوظة على هذا الجهاز.'}
  catch{if(debugMode)$('offline-status').textContent='يحتاج فتح الصفحة مجددًا إلى اتصال بالإنترنت.'}
 }
+// Owner-only visit counter (Ibrahim, 2026-12-25): every visitor load
+// counts (repeat opens too); the owner's own opens never count and
+// only the owner sees «زيارات: N (اليوم M)». Fire-and-forget XHR.
+try{
+ let ownerTok=null;try{ownerTok=localStorage.getItem('rafii-owner')}catch{}
+ if(ownerTok&&ownerTok.length>200)ownerTok=null;
+ const vx=new XMLHttpRequest();
+ if(ownerTok){
+  vx.open('GET',CASCADE_URL+'?stats=1',true);
+  vx.setRequestHeader('X-Owner-Token',ownerTok);
+  vx.onload=()=>{try{const d=JSON.parse(vx.responseText);if(d.ok){const v=$('visit-stats');v.textContent='زيارات: '+d.total+' (اليوم '+d.today+')';v.hidden=false}}catch{}};
+  vx.send(null);
+ }else{
+  vx.open('POST',CASCADE_URL+'?visit=1',true);
+  vx.setRequestHeader('Content-Type','text/plain');
+  vx.send('{}');
+ }
+}catch{}
 $('form').onsubmit=e=>{e.preventDefault();ask()};
 worker.postMessage({kind:'init',id:0});

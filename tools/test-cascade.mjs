@@ -160,4 +160,22 @@ assert.ok(appSrc.includes('owner.length>200'), 'corrupt owner token ignored');
 assert.ok(appSrc.includes('status=') && appSrc.includes('attempts=') && appSrc.includes('bytes=') && appSrc.includes('owner='), 'failure note carries diagnostics');
 assert.ok(appSrc.includes('e.status=xhr.status'), 'xhr error carries status');
 assert.ok(appSrc.includes('Math.min(30,candidates.length)') && appSrc.includes('overlap('), 'diversified MMR nomination to 30');
+// owner-only visit counter: visitor loads count (repeats too), owner
+// opens never count, stats readable only with the owner token
+const kv4 = new Map(); const LESSONS4 = { get: async (k, t) => { const v = kv4.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv4.set(k, v) };
+const env4 = { LESSONS: LESSONS4, OWNER_TOKEN: 's3cret-owner' };
+const visit = body => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/?visit=1', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }), env4).then(r => r.json());
+assert.deepEqual(await visit({}), { ok: true, counted: true });
+assert.deepEqual(await visit({}), { ok: true, counted: true }, 'repeat open counts again');
+assert.deepEqual(await visit({ owner: 's3cret-owner' }), { ok: true, counted: false }, 'owner open not counted');
+assert.equal(kv4.get('visits:total'), '2');
+assert.equal(kv4.get('visits:' + day), '2');
+const stats = tok => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/?stats=1', { headers: tok ? { 'x-owner-token': tok } : {} }), env4);
+const rStats = await stats('s3cret-owner');
+assert.equal(rStats.status, 200);
+assert.deepEqual(await rStats.json(), { ok: true, total: 2, today: 2 }, 'owner reads total + today');
+assert.equal((await stats('wrong')).status, 403, 'wrong token cannot read stats');
+assert.equal((await stats(null)).status, 403, 'visitor cannot read stats');
+assert.ok(appSrc.includes("CASCADE_URL+'?visit=1'") && appSrc.includes("CASCADE_URL+'?stats=1'"), 'page counts visit / owner reads stats');
+assert.ok(appSrc.includes("'زيارات: '"), 'owner sees visit counter');
 console.log('test-cascade PASS');

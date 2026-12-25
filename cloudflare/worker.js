@@ -12,7 +12,7 @@
 // Lessons double as retraining material for the local engine.
 const CORS = {
   'Access-Control-Allow-Origin': 'https://eghtirab.github.io',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, X-Owner-Token',
 };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
@@ -242,6 +242,18 @@ export default {
     try {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url);
+    // Owner-only visit counter (Ibrahim, 2026-12-25): page POSTs
+    // ?visit=1 on every load (repeat opens count); the owner's own
+    // opens never count. Totals live in KV; only a request carrying
+    // the owner token (x-owner-token header) can read them back.
+    if (req.method === 'GET' && url.searchParams.has('stats')) {
+      const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
+      if (!owner) return json({ ok: false }, 403);
+      const day = new Date().toISOString().slice(0, 10);
+      const total = env.LESSONS ? Number(await env.LESSONS.get('visits:total') || 0) : 0;
+      const today = env.LESSONS ? Number(await env.LESSONS.get('visits:' + day) || 0) : 0;
+      return json({ ok: true, total, today });
+    }
     if (req.method === 'GET' && url.searchParams.get('job')) {
       const id = url.searchParams.get('job');
       const stored = env.LESSONS ? await env.LESSONS.get('job:' + id, 'json') : null;
@@ -252,6 +264,16 @@ export default {
     }
     if (req.method !== 'POST') return json({ ok: false }, 405);
     let body; try { body = await req.json(); } catch { return json({ ok: false }, 400); }
+    if (url.searchParams.has('visit')) {
+      const owner = Boolean(env.OWNER_TOKEN) && (body.owner === env.OWNER_TOKEN || req.headers.get('x-owner-token') === env.OWNER_TOKEN);
+      if (owner || !env.LESSONS) return json({ ok: true, counted: false });
+      const day = new Date().toISOString().slice(0, 10);
+      const total = Number(await env.LESSONS.get('visits:total') || 0) + 1;
+      const today = Number(await env.LESSONS.get('visits:' + day) || 0) + 1;
+      await env.LESSONS.put('visits:total', String(total));
+      await env.LESSONS.put('visits:' + day, String(today), { expirationTtl: 172800 });
+      return json({ ok: true, counted: true });
+    }
     const query = String(body.query || '').slice(0, 1200).trim();
     const candidates = Array.isArray(body.candidates) ? body.candidates : [];
     const ip = req.headers.get('cf-connecting-ip') || 'anon';
