@@ -45,6 +45,9 @@ const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
 // Owner link (?owner=TOKEN) stores the token once and strips it from the
 // URL; cascade calls then carry it and skip the visitor rate limit.
 try{const u=new URL(location.href),t=u.searchParams.get('owner');if(t){localStorage.setItem('rafii-owner',t);u.searchParams.delete('owner');history.replaceState(null,'',u)}}catch{}
+// Meaning explanation is owner-only (Ibrahim 2026-12-25): shown when the
+// owner token is stored on this device, or with ?debug=1; never to visitors.
+const showMeaning=()=>{if(debugMode)return true;try{return !!localStorage.getItem('rafii-owner')}catch{return false}};
 const cascadeFailText=d=>debugMode?({'rate-limit':'بلغتَ حدّ أسئلة اليوم؛ هذه نتائج البحث في المؤلفات.','all-layers-failed':'هذه نتائج البحث في المؤلفات.','bad-request':'هذه نتائج البحث في المؤلفات.'}[d?.reason]||'هذه نتائج البحث في المؤلفات.'):'هذه نتائج البحث في المؤلفات.';
 async function cascade(id,query,candidates){
  const note=cascadeNote||waitingNote();cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
@@ -162,7 +165,7 @@ async function cascade(id,query,candidates){
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length){note.textContent=cascadeFailText(d);return}
   cascadeNote=null;note.remove();render(ids);
   const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
-  if(debugMode&&d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
+  if(showMeaning()&&d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(debugMode&&sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='من كتب الرافعي';
  }catch(e){if(id===current)note.textContent=debugMode?('تعذّر الاتصال؛ هذه نتائج البحث في المؤلفات. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'):'هذه نتائج البحث في المؤلفات.'}

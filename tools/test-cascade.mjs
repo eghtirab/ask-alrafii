@@ -120,6 +120,8 @@ const appSrc = readFileSync(new URL('../app.mjs', import.meta.url), 'utf8');
 assert.ok(appSrc.includes('new XMLHttpRequest()'), 'cascade uses XMLHttpRequest');
 assert.ok(!appSrc.includes('fetch(CASCADE_URL'), 'cascade does not use fetch');
 assert.ok(appSrc.includes('?job='), 'page polls async job');
+assert.ok(appSrc.includes("showMeaning()&&d.meaning"), 'meaning line gated by owner/debug');
+assert.ok(appSrc.includes("localStorage.getItem('rafii-owner')"), 'owner token presence shows meaning');
 // async job flow: POST returns pending immediately, result via GET ?job=
 const kv3 = new Map(); const LESSONS3 = { get: async (k, t) => { const v = kv3.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv3.set(k, v) };
 const jobs = []; const ctx = { waitUntil: p => jobs.push(p) };
