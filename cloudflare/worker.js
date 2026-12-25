@@ -257,6 +257,8 @@ export default {
     if (req.method === 'GET' && url.searchParams.has('questions')) {
       const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
       if (!owner) return json({ ok: false }, 403);
+      const logged = env.LESSONS ? await env.LESSONS.get('questions', 'json') || [] : [];
+      if (logged.length) return json({ ok: true, questions: logged.slice(-50).reverse() });
       const index = env.LESSONS ? await env.LESSONS.get('index', 'json') || [] : [];
       const questions = [];
       for (const e of index.slice(-50).reverse()) {
@@ -292,6 +294,14 @@ export default {
     // Owner token arrives in the JSON body (page sends a simple
     // text/plain request to avoid CORS preflight); header kept for tests.
     const owner = Boolean(env.OWNER_TOKEN) && (body.owner === env.OWNER_TOKEN || req.headers.get('x-owner-token') === env.OWNER_TOKEN);
+    // Log every submitted question (owner test included) so the
+    // owner-only «أسئلة الزوار» list is complete even when answered
+    // from memory/local or a hosted layer fails.
+    if (env.LESSONS && query) { try {
+      const qs = await env.LESSONS.get('questions', 'json') || [];
+      qs.push({ query, at: Date.now(), owner });
+      await env.LESSONS.put('questions', JSON.stringify(qs.slice(-200)));
+    } catch {} }
     const instant = await exactAnswer(env, query, candidates, ip);
     if (instant) return json(instant);
     if (!env.LESSONS || !ctx || !ctx.waitUntil)

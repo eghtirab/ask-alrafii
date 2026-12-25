@@ -191,6 +191,11 @@ try{
   vx.onload=()=>{try{const d=JSON.parse(vx.responseText);if(d.ok){const v=$('visit-stats');v.textContent='زيارات: '+d.total+' (اليوم '+d.today+')';v.hidden=false}}catch{}};
   vx.send(null);
  }else{
+  // Dedupe: SW controllerchange reload / iframe re-entry within 10s
+  // must not count one open as two visits (Ibrahim, 2026-12-25).
+  const last=Number(sessionStorage.getItem('rafii-visit-at')||0);
+  if(Date.now()-last<10000)throw 0;
+  sessionStorage.setItem('rafii-visit-at',String(Date.now()));
   vx.open('POST',CASCADE_URL+'?visit=1',true);
   vx.setRequestHeader('Content-Type','text/plain');
   vx.send('{}');
