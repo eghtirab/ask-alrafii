@@ -48,13 +48,13 @@ const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم
 async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  try{
-  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
+  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:String(x.chunk.text||'').slice(0,600)}));
   let d=null;
-  for(let attempt=0;attempt<2&&!d;attempt++){
+  for(let attempt=0;attempt<3&&!d;attempt++){
    try{
     const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json',...(localStorage.getItem('rafii-owner')?{'x-owner-token':localStorage.getItem('rafii-owner')}:{})},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(60000)});
     d=await r.json();
-   }catch(e){if(attempt===1)throw e}
+   }catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
   }
   if(id!==current)return;
   if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent=cascadeFailText(d);return}

@@ -147,7 +147,7 @@ function memoryAnswer(similar, localIds, rotateSeed, minSim = ANSWER_SIM) {
   };
 }
 export async function ask(env, query, candidates, ip = 'anon', owner = false) {
-  const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
+  const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 600) }));
   if (!query || cands.length < 3) return { ok: false, reason: 'bad-request' };
   const localIds = new Set(cands.map(c => c.id));
   const qhash = await hash(norm(query));
