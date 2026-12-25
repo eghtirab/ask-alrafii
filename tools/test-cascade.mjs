@@ -93,4 +93,13 @@ assert.equal(kv2.get(`rate:${day}:7.7.7.10`), '60', 'actual hosted call incremen
 kv2.set(`rate:${day}:7.7.7.11`, '60');
 const rLimit = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'موضوع بعيد عن النجوم والكواكب والمجرات', cands, '7.7.7.11');
 assert.equal(rLimit.ok, false); assert.equal(rLimit.reason, 'rate-limit');
+// owner exemption: bypass at full limit, no counting; wrong/no token limited
+kv2.set(`rate:${day}:7.7.7.12`, '60');
+const callsBefore = aiCalls2;
+const rOwner = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'موضوع بعيد عن النجوم والكواكب والمجرات', cands, '7.7.7.12', true);
+assert.equal(rOwner.ok, true, 'owner bypasses full rate limit');
+assert.ok(aiCalls2 > callsBefore, 'owner question reaches hosted layer');
+assert.equal(kv2.get(`rate:${day}:7.7.7.12`), '60', 'owner question not counted');
+const rWrong = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'حسابات المثلثات والهندسة الفراغية المعقدة', cands, '7.7.7.12', false);
+assert.equal(rWrong.ok, false); assert.equal(rWrong.reason, 'rate-limit', 'non-owner still limited at cap');
 console.log('test-cascade PASS');

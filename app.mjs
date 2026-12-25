@@ -41,6 +41,9 @@ worker.onmessage=({data:m})=>{
 };
 worker.onerror=()=>{status('تعذر تشغيل محرك البحث. أعد تحميل الصفحة.');setBusy(true)};
 const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
+// Owner link (?owner=TOKEN) stores the token once and strips it from the
+// URL; cascade calls then carry it and skip the visitor rate limit.
+try{const u=new URL(location.href),t=u.searchParams.get('owner');if(t){localStorage.setItem('rafii-owner',t);u.searchParams.delete('owner');history.replaceState(null,'',u)}}catch{}
 const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم على النماذج؛ هذه نتائج البحث المحلي وذاكرة الدروس.','all-layers-failed':'النماذج اللغوية مزدحمة الآن؛ هذه نتائج البحث المحلي.','bad-request':'تعذّر إرسال السؤال للنماذج؛ هذه نتائج البحث المحلي.'}[d?.reason]||'تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.');
 async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
@@ -49,7 +52,7 @@ async function cascade(id,query,candidates){
   let d=null;
   for(let attempt=0;attempt<2&&!d;attempt++){
    try{
-    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(60000)});
+    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json',...(localStorage.getItem('rafii-owner')?{'x-owner-token':localStorage.getItem('rafii-owner')}:{})},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(60000)});
     d=await r.json();
    }catch(e){if(attempt===1)throw e}
   }

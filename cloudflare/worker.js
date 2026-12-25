@@ -13,7 +13,7 @@
 const CORS = {
   'Access-Control-Allow-Origin': 'https://eghtirab.github.io',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Owner-Token',
 };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const norm = q => String(q).replace(/[ً-ٰٟ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -146,7 +146,7 @@ function memoryAnswer(similar, localIds, rotateSeed, minSim = ANSWER_SIM) {
     lessonsUsed: usable.length,
   };
 }
-export async function ask(env, query, candidates, ip = 'anon') {
+export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
   if (!query || cands.length < 3) return { ok: false, reason: 'bad-request' };
   const localIds = new Set(cands.map(c => c.id));
@@ -163,8 +163,12 @@ export async function ask(env, query, candidates, ip = 'anon') {
   // returned above; strong-similar lessons answer here without counting.
   // The counter increments later, only when a hosted call is actually made
   // (never for memory answers or bad requests).
+  // Owner exemption (Ibrahim, 2026-12-25): a request carrying the
+  // x-owner-token secret has no cap and is never counted. Visitors keep
+  // RATE_LIMIT/day (60 during his testing; lower to 30 or less when the
+  // app is published to people).
   let rateKey = null, rateUsed = 0;
-  if (env.LESSONS) {
+  if (env.LESSONS && !owner) {
     rateKey = `rate:${day}:${ip}`;
     rateUsed = Number(await env.LESSONS.get(rateKey) || 0);
     if (rateUsed >= RATE_LIMIT)
@@ -226,6 +230,7 @@ export default {
     const query = String(body.query || '').slice(0, 1200).trim();
     const candidates = Array.isArray(body.candidates) ? body.candidates : [];
     const ip = req.headers.get('cf-connecting-ip') || 'anon';
-    return json(await ask(env, query, candidates, ip));
+    const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
+    return json(await ask(env, query, candidates, ip, owner));
   },
 };
