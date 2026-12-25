@@ -34,12 +34,27 @@ worker.onmessage=({data:m})=>{
  if(m.id!==current)return;
  if(m.kind==='ready'){hasModel=m.student;status('المكتبة جاهزة — '+m.documents.toLocaleString('ar')+' اقتباسًا متاحًا');$('meta').textContent=m.student?'محرك الرافعي الخاص جاهز دون خدمات خارجية':'البحث المحلي الاحتياطي جاهز';setBusy(false);prepareOffline()}
  if(m.kind==='progress')status(m.message);
- if(m.kind==='results'){rows=new Map(m.candidates.map(x=>[x.id,x]));mode=m.mode;lastAnalysis=m.analysis;render(m.selected);$('meta').textContent=modeName(mode)+(m.refined?' • استكشاف المعنى المختار':'')+(debugMode?' • وضع التصحيح':'');setBusy(false)}
+ if(m.kind==='results'){rows=new Map(m.candidates.map(x=>[x.id,x]));mode=m.mode;lastAnalysis=m.analysis;render(m.selected);$('meta').textContent=modeName(mode)+(m.refined?' • استكشاف المعنى المختار':'')+(debugMode?' • وضع التصحيح':'');setBusy(false);if(!m.refined)cascade(m.id,activeQuery,m.candidates)}
  if(m.kind==='context'){const p=quotePanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('div','','المقاطع المجاورة في الفصل، كما وردت في الفهرس:'));for(const c of m.context)p.append(el('p',c.id===m.quoteId?'current':'',c.text))}
  if(m.kind==='chapter'){const p=chapterPanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('h3','',m.chapter.title));const body=el('p','chapter-text');body.append(document.createTextNode(m.chapter.text.slice(0,m.start)),el('mark','chapter-highlight',m.chapter.text.slice(m.start,m.end)),document.createTextNode(m.chapter.text.slice(m.end)));p.append(body);const mark=p.querySelector('mark');if(mark)mark.scrollIntoView({block:'nearest'});}
  if(m.kind==='error'){status('تعذر إتمام البحث. '+(current===0?'أعد تحميل الصفحة.':'جرّب مرة أخرى.'));setBusy(current===0);console.warn(m.message)}
 };
 worker.onerror=()=>{status('تعذر تشغيل محرك البحث. أعد تحميل الصفحة.');setBusy(true)};
+const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
+async function cascade(id,query,candidates){
+ try{
+  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
+  const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(45000)});
+  const d=await r.json();
+  if(id!==current||!d.ok||!Array.isArray(d.ids)||!d.ids.length)return;
+  // lesson-memory quotations the local top-30 missed arrive verbatim in extra
+  for(const p of d.extra||[])if(!rows.has(p.id))rows.set(p.id,{id:p.id,chunk:{book:p.book,chapter:p.chapter,text:p.text}});
+  const ids=d.ids.filter(x=>rows.has(x));if(!ids.length)return;
+  render(ids);
+  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning);$('out').prepend(info)}
+  $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
+ }catch{/* local results already shown */}
+}
 function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
