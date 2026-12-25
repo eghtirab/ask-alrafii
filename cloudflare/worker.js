@@ -254,6 +254,17 @@ export default {
       return json({ ok: true, total: await get('visits:total'), today: await get('visits:' + day),
         ightirab: { total: await get('visits-ightirab:total'), today: await get('visits-ightirab:' + day) } });
     }
+    if (req.method === 'GET' && url.searchParams.has('questions')) {
+      const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
+      if (!owner) return json({ ok: false }, 403);
+      const index = env.LESSONS ? await env.LESSONS.get('index', 'json') || [] : [];
+      const questions = [];
+      for (const e of index.slice(-50).reverse()) {
+        const lesson = await env.LESSONS.get(e.key, 'json');
+        if (lesson && lesson.query) questions.push({ query: lesson.query, at: lesson.at || null });
+      }
+      return json({ ok: true, questions });
+    }
     if (req.method === 'GET' && url.searchParams.get('job')) {
       const id = url.searchParams.get('job');
       const stored = env.LESSONS ? await env.LESSONS.get('job:' + id, 'json') : null;

@@ -182,4 +182,11 @@ assert.equal((await stats('wrong')).status, 403, 'wrong token cannot read stats'
 assert.equal((await stats(null)).status, 403, 'visitor cannot read stats');
 assert.ok(appSrc.includes("CASCADE_URL+'?visit=1'") && appSrc.includes("CASCADE_URL+'?stats=1'"), 'page counts visit / owner reads stats');
 assert.ok(appSrc.includes("'زيارات: '"), 'owner sees visit counter');
+kv4.set('index', JSON.stringify([{key:'lesson:1'},{key:'lesson:2'}]));
+kv4.set('lesson:1', JSON.stringify({query:'سؤال أول',at:'2026-12-25T10:00:00Z'}));
+kv4.set('lesson:2', JSON.stringify({query:'سؤال ثانٍ',at:'2026-12-25T11:00:00Z'}));
+const qs = tok => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/?questions=1', { headers: tok ? { 'x-owner-token': tok } : {} }), env4);
+assert.deepEqual(await (await qs('s3cret-owner')).json(), { ok:true, questions:[{query:'سؤال ثانٍ',at:'2026-12-25T11:00:00Z'},{query:'سؤال أول',at:'2026-12-25T10:00:00Z'}] }, 'owner reads last questions newest first');
+assert.equal((await qs('wrong')).status, 403, 'visitor cannot read questions');
+assert.ok(appSrc.includes("CASCADE_URL+'?questions=1'"), 'page owner questions button');
 console.log('test-cascade PASS');

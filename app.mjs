@@ -196,5 +196,6 @@ try{
   vx.send('{}');
  }
 }catch{}
+try{const tok=localStorage.getItem('rafii-owner');if(tok&&tok.length<=200){const b=$('visitor-questions-btn');b.hidden=false;b.onclick=()=>{const x=new XMLHttpRequest();x.open('GET',CASCADE_URL+'?questions=1',true);x.setRequestHeader('X-Owner-Token',tok);x.onload=()=>{try{const d=JSON.parse(x.responseText);const box=$('visitor-questions');box.hidden=false;box.textContent='';(d.questions||[]).forEach(q=>{const div=document.createElement('div');div.textContent=(q.at?new Date(q.at).toLocaleString('ar')+' — ':'')+q.query;box.appendChild(div)});if(!(d.questions||[]).length)box.textContent='لا أسئلة بعد'}catch{}};x.send(null)}}}catch{}
 $('form').onsubmit=e=>{e.preventDefault();ask()};
 worker.postMessage({kind:'init',id:0});
