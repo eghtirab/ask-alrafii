@@ -49,25 +49,41 @@ async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  try{
   const pool=candidates.slice(0,20).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
+  // XMLHttpRequest, not fetch: the device in-app WebView throws
+  // TypeError on fetch to workers.dev consistently (2026-12-25).
+  // Simple request (text/plain, no custom headers) avoids CORS
+  // preflight; the owner token rides in the JSON body.
+  const xhrJSON=(method,url,body,timeout)=>new Promise((resolve,reject)=>{
+   const xhr=new XMLHttpRequest();
+   xhr.open(method,url,true);
+   if(body)xhr.setRequestHeader('Content-Type','text/plain');
+   xhr.timeout=timeout;
+   xhr.onload=()=>{try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
+   xhr.onerror=()=>{const e=new Error('cascade network error');e.name='NetworkError';reject(e)};
+   xhr.ontimeout=()=>{const e=new Error('cascade timeout');e.name='TimeoutError';reject(e)};
+   xhr.send(body?JSON.stringify(body):null);
+  });
+  let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
   let d=null;
   for(let attempt=0;attempt<3&&!d;attempt++){
-   try{
-    // XMLHttpRequest, not fetch: the device in-app WebView throws
-    // TypeError on fetch to workers.dev consistently (2026-12-25).
-    // Simple request (text/plain, no custom headers) avoids CORS
-    // preflight; the owner token rides in the JSON body.
-    let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
-    d=await new Promise((resolve,reject)=>{
-     const xhr=new XMLHttpRequest();
-     xhr.open('POST',CASCADE_URL,true);
-     xhr.setRequestHeader('Content-Type','text/plain');
-     xhr.timeout=60000;
-     xhr.onload=()=>{try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
-     xhr.onerror=()=>{const e=new Error('cascade network error');e.name='NetworkError';reject(e)};
-     xhr.ontimeout=()=>{const e=new Error('cascade timeout');e.name='TimeoutError';reject(e)};
-     xhr.send(JSON.stringify({query,candidates:pool,owner}));
-    });
-   }catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
+   try{d=await xhrJSON('POST',CASCADE_URL,{query,candidates:pool,owner},30000)}
+   catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
+  }
+  // Async job: the Worker answers POST immediately with a job id and
+  // runs the hosted cascade in the background; poll with short GETs so
+  // no single phone connection is held open for the long model call.
+  if(d&&d.pending&&d.job){
+   note.textContent='جارٍ صقل فهم المعنى بنموذج لغوي… انتظر قليلاً';
+   const deadline=Date.now()+90000;let lastErr=null;
+   while(Date.now()<deadline){
+    await new Promise(r=>setTimeout(r,2000));
+    if(id!==current)return;
+    try{
+     const p=await xhrJSON('GET',CASCADE_URL+'?job='+encodeURIComponent(d.job),null,15000);
+     if(!p.pending){d=p;lastErr=null;break}
+    }catch(e){lastErr=e}
+   }
+   if(d.pending)throw lastErr||Object.assign(new Error('cascade poll timeout'),{name:'TimeoutError'});
   }
   if(id!==current)return;
   if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent=cascadeFailText(d);return}

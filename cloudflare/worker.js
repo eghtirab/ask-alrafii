@@ -146,6 +146,20 @@ function memoryAnswer(similar, localIds, rotateSeed, minSim = ANSWER_SIM) {
     lessonsUsed: usable.length,
   };
 }
+// Exact-repeat check for the async job wrapper: instant memory answers
+// return directly on POST; everything else runs as a polled job so a
+// long hosted call never holds one phone connection open (2026-12-25).
+async function exactAnswer(env, query, candidates, ip) {
+  if (!env.LESSONS || !query || candidates.length < 3) return null;
+  const localIds = new Set(candidates.map(c => c.id));
+  const qhash = await hash(norm(query));
+  const day = new Date().toISOString().slice(0, 10);
+  const rotateSeed = parseInt((await hash(ip + day + qhash)).slice(0, 6), 16);
+  const { exact } = await loadLessons(env, query, qhash);
+  if (!exact.length) return null;
+  const lesson = exact[rotateSeed % exact.length];
+  return { ok: true, source: 'memory', meaning: lesson.meaning, why: lesson.why, ids: lesson.ids, extra: (lesson.picks || []).filter(p => !localIds.has(p.id)) };
+}
 export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
   if (!query || cands.length < 3) return { ok: false, reason: 'bad-request' };
@@ -217,8 +231,17 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   return memoryAnswer(similar, localIds, rotateSeed) || { ok: false, reason: 'all-layers-failed', errors };
 }
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    const url = new URL(req.url);
+    if (req.method === 'GET' && url.searchParams.get('job')) {
+      const id = url.searchParams.get('job');
+      const stored = env.LESSONS ? await env.LESSONS.get('job:' + id, 'json') : null;
+      // KV is eventually consistent: a just-created job may not be
+      // visible yet — report pending; the page caps polling at 90s.
+      if (!stored || stored.pending) return json({ ok: true, pending: true, job: id });
+      return json(stored);
+    }
     if (req.method !== 'POST') return json({ ok: false }, 405);
     let body; try { body = await req.json(); } catch { return json({ ok: false }, 400); }
     const query = String(body.query || '').slice(0, 1200).trim();
@@ -227,6 +250,18 @@ export default {
     // Owner token arrives in the JSON body (page sends a simple
     // text/plain request to avoid CORS preflight); header kept for tests.
     const owner = Boolean(env.OWNER_TOKEN) && (body.owner === env.OWNER_TOKEN || req.headers.get('x-owner-token') === env.OWNER_TOKEN);
-    return json(await ask(env, query, candidates, ip, owner));
+    const instant = await exactAnswer(env, query, candidates, ip);
+    if (instant) return json(instant);
+    if (!env.LESSONS || !ctx || !ctx.waitUntil)
+      return json(await ask(env, query, candidates, ip, owner));
+    const id = crypto.randomUUID();
+    await env.LESSONS.put('job:' + id, JSON.stringify({ pending: true }), { expirationTtl: 600 });
+    ctx.waitUntil((async () => {
+      let result;
+      try { result = await ask(env, query, candidates, ip, owner); }
+      catch { result = { ok: false, reason: 'all-layers-failed', errors: [] }; }
+      await env.LESSONS.put('job:' + id, JSON.stringify(result), { expirationTtl: 600 });
+    })());
+    return json({ ok: true, pending: true, job: id });
   },
 };

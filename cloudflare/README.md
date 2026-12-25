@@ -13,6 +13,11 @@ matching `x-owner-token` header (page stores it from a one-time
 `?owner=TOKEN` link in localStorage `rafii-owner`, then strips the URL)
 has no cap and is never counted.
 
+Async jobs: POST returns `{pending:true,job:id}` immediately for
+non-exact questions; the cascade runs in `ctx.waitUntil`, result in KV
+`job:<id>` (TTL 600s); page polls `GET ?job=<id>` every 2s (90s cap).
+Exact repeats answer instantly on POST. No long-held phone connection.
+
 Lesson memory (KV `LESSONS`, index of last 1,000): every answer is kept
 as its own lesson (visitor text, meaning, chosen quotations verbatim,
 source layer, timestamp) — clusters accumulate, nothing is overwritten.

@@ -119,4 +119,25 @@ import { readFileSync } from 'node:fs';
 const appSrc = readFileSync(new URL('../app.mjs', import.meta.url), 'utf8');
 assert.ok(appSrc.includes('new XMLHttpRequest()'), 'cascade uses XMLHttpRequest');
 assert.ok(!appSrc.includes('fetch(CASCADE_URL'), 'cascade does not use fetch');
+assert.ok(appSrc.includes('?job='), 'page polls async job');
+// async job flow: POST returns pending immediately, result via GET ?job=
+const kv3 = new Map(); const LESSONS3 = { get: async (k, t) => { const v = kv3.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv3.set(k, v) };
+const jobs = []; const ctx = { waitUntil: p => jobs.push(p) };
+const env3 = { AI: AIcount, LESSONS: LESSONS3 };
+const postJob = body => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'cf-connecting-ip': '9.9.9.9' }, body: JSON.stringify(body) }), env3, ctx).then(r => r.json());
+const rPending = await postJob({ query: 'سؤال جديد عن الوحدة والغربة والبعد', candidates: cands });
+assert.equal(rPending.ok, true); assert.equal(rPending.pending, true, 'new question returns pending job');
+assert.ok(rPending.job, 'job id returned');
+const rPollPending = await worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/?job=' + rPending.job), env3, ctx).then(r => r.json());
+assert.equal(rPollPending.pending, true, 'poll before completion is pending');
+await Promise.all(jobs);
+const rDone = await worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/?job=' + rPending.job), env3, ctx).then(r => r.json());
+assert.equal(rDone.ok, true, 'poll after completion returns result');
+assert.ok(Array.isArray(rDone.ids) && rDone.ids.length, 'job result has ids');
+// exact repeat still answers instantly on POST, no job created
+const jobsBefore = jobs.length;
+const rInstant = await postJob({ query: 'سؤال جديد عن الوحدة والغربة والبعد', candidates: cands });
+assert.equal(rInstant.source, 'memory', 'exact repeat instant, not a job');
+assert.equal(rInstant.pending, undefined);
+assert.equal(jobs.length, jobsBefore, 'no job spawned for exact repeat');
 console.log('test-cascade PASS');
