@@ -6,11 +6,7 @@ const dummy=[1,2,3].map(i=>({id:i,book:'كتاب',chapter:'فصل',text:'نص ت
 function xhr(method,body,url){return new Promise(res=>{const t0=Date.now(),x=new XMLHttpRequest();x.open(method,url||URL_);x.timeout=30000;if(body)x.setRequestHeader('Content-Type','text/plain');x.onload=()=>res({text:'status='+x.status+' ms='+(Date.now()-t0)+' body='+String(x.responseText).slice(0,300),body:String(x.responseText)});x.onerror=()=>res({text:'onerror NetworkError ms='+(Date.now()-t0)+' status='+x.status});x.ontimeout=()=>res({text:'ontimeout TimeoutError ms='+(Date.now()-t0)});try{x.send(body||null)}catch(e){res({text:'throw '+e.name+': '+e.message})}})}
 const bigText=('هذا نص عربي تجريبي طويل لاختبار حمولة كبيرة تشبه مرشحي البحث الحقيقيين في كتب الرافعي، فيه كلام عن القلب والشوق والحزن والسكينة واليقين. ').repeat(8).slice(0,1000);
 const bigCands=Array.from({length:20},(_,i)=>({id:1000+i,book:'كتاب تجريبي',chapter:'فصل '+(i+1),text:bigText}));
-async function largePost(label){
- log('--- '+label+' XHR POST large (20x1000)');
- const q='قلبي متعب من طول الانتظار وأشتاق لسكينة لا تزول '+Date.now();
- const r=await xhr('POST',JSON.stringify({query:q,candidates:bigCands}));
- log(r.text);
+async function pollJob(r){
  let d=null;try{d=JSON.parse(r.body||'')}catch{}
  if(d&&d.pending&&d.job){
   log('pending job, polling...');
@@ -23,6 +19,24 @@ async function largePost(label){
   }
  }
 }
+async function largePost(label){
+ log('--- '+label+' XHR POST large (20x1000)');
+ const q='قلبي متعب من طول الانتظار وأشتاق لسكينة لا تزول '+Date.now();
+ const r=await xhr('POST',JSON.stringify({query:q,candidates:bigCands}));
+ log(r.text);
+ await pollJob(r);
+}
+// Test 6: owner token from localStorage (present/length only, never the
+// value) — small dummy candidates, then 20x600-char candidates.
+async function ownerPost(label,cands){
+ let owner=null;try{owner=localStorage.getItem('rafii-owner')}catch(e){log('localStorage error '+e.name+': '+e.message)}
+ log('--- 6'+label+') XHR POST owner present='+(owner?'yes':'no')+' length='+(owner?owner.length:0)+' candidates='+cands.length);
+ const q='روحي تبحث عن يقين يطمئن القلب في عواصف الشك '+Date.now()+' '+label;
+ const r=await xhr('POST',JSON.stringify({query:q,candidates:cands,owner:owner||undefined}));
+ log(r.text);
+ await pollJob(r);
+}
+const midCands=Array.from({length:20},(_,i)=>({id:2000+i,book:'كتاب تجريبي',chapter:'فصل '+(i+1),text:bigText.slice(0,600)}));
 document.getElementById('b').onclick=async()=>{
  out.textContent='';log('UA: '+navigator.userAgent);log('--- 1) XHR GET');
  log((await xhr('GET')).text);
@@ -39,6 +53,8 @@ document.getElementById('b').onclick=async()=>{
   else log('SW unsupported');
  }catch(e){log('SW error '+e.name+': '+e.message)}
  await largePost('5)');
+ await ownerPost('a',dummy);
+ await ownerPost('b',midCands);
  log('--- انتهى');
 };
 </script></body></html>
