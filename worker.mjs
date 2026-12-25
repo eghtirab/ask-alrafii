@@ -11,9 +11,9 @@ self.onmessage=async ({data:m})=>{
  try{
   if(m.kind==='init'){
    engine=retriever=last=null;
-   postMessage({id,kind:'progress',message:'تهيئة مكتبة الرافعي والنموذج المحلي وبطاقات المعنى…'});
+   postMessage({id,kind:'progress',message:'تهيئة مكتبة الرافعي والنموذج المحلي وبطاقات المعنى والقضايا…'});
    const data=await loadFullCorpus(loadText);
-   let latent=null,student=null,cards=null;
+   let latent=null,student=null,cards=null,props=null,distilled=null;
    try{latent=await loadJSON('./full-latent.json');if(data.manifestSha&&latent.full_corpus_sha256!==data.manifestSha)latent=null}catch{}
    try{
     const [meta,res]=await Promise.all([loadJSON('./full-student-encoder.json'),fetch('./full-student-docs.bin')]);
@@ -31,18 +31,34 @@ self.onmessage=async ({data:m})=>{
     if(cmeta.cards_sha256&&globalThis.crypto?.subtle){const digest=await sha256Hex(cbytes);if(digest!==cmeta.cards_sha256)throw Error('Cards checksum mismatch');}
     cards={meta:cmeta,bytes:cbytes};
    }catch(e){cards=null;console.warn(e)}
-   engine=new RafiiEngine(data,latent);retriever=new OfflineRetriever(engine,student,cards);
-   postMessage({id,kind:'ready',documents:data.documents,chapters:data.chapters.size,archived:data.archived,student:!!retriever.student,latent:!!engine.latent,cards:!!retriever.cards});return;
+   try{
+    const [pmeta,pres]=await Promise.all([loadJSON('./full-propositions.json'),fetch('./full-propositions.bin')]);
+    if(!pres.ok)throw Error('Propositions index unavailable');
+    const pbytes=await pres.arrayBuffer();
+    if(data.manifestSha&&pmeta.full_corpus_sha256!==data.manifestSha)throw Error('Propositions/corpus version mismatch');
+    if(pmeta.propositions_sha256&&globalThis.crypto?.subtle){const digest=await sha256Hex(pbytes);if(digest!==pmeta.propositions_sha256)throw Error('Propositions checksum mismatch');}
+    props={meta:pmeta,bytes:pbytes};
+   }catch(e){props=null;console.warn(e)}
+   try{
+    const [dmeta,dres]=await Promise.all([loadJSON('./full-distilled.json'),fetch('./full-distilled.bin')]);
+    if(!dres.ok)throw Error('Distilled index unavailable');
+    const dbytes=await dres.arrayBuffer();
+    if(data.manifestSha&&dmeta.full_corpus_sha256!==data.manifestSha)throw Error('Distilled/corpus version mismatch');
+    if(dmeta.distilled_sha256&&globalThis.crypto?.subtle){const digest=await sha256Hex(dbytes);if(digest!==dmeta.distilled_sha256)throw Error('Distilled checksum mismatch');}
+    distilled={meta:dmeta,bytes:dbytes};
+   }catch(e){distilled=null;console.warn(e)}
+   engine=new RafiiEngine(data,latent);retriever=new OfflineRetriever(engine,student,cards,props,distilled);
+   postMessage({id,kind:'ready',documents:data.documents,chapters:data.chapters.size,archived:data.archived,student:!!retriever.student,latent:!!engine.latent,cards:!!retriever.cards,propositions:!!retriever.props,distilled:!!retriever.distilled});return;
   }
   if(!retriever)throw Error('Engine not initialized');
   if(m.kind==='rank'||m.kind==='refine'){
    const q=String(m.query||'').slice(0,1200).trim();
    const guide=m.kind==='refine'&&Number.isInteger(m.anchor)&&engine.data.chunks[m.anchor]&&!engine.data.chunks[m.anchor].excluded?m.anchor:null;
    const exclude=guide!==null?(m.exclude||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<engine.N).slice(0,50):[];
-   postMessage({id,kind:'progress',message:guide===null?'جارٍ تحليل النص واسترجاع المعاني ذات الصلة…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
-   const ranked=retriever.rank(q,{limit:70,guideId:guide,exclude});
+   postMessage({id,kind:'progress',message:guide===null?'جارٍ تحليل قضية النص واسترجاع المعاني ذات الصلة…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
+   const ranked=retriever.rank(q,{limit:70,guideId:guide,exclude,debug:!!m.debug});
    const chosen=retriever.select(ranked);
-   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id]}));
+   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null}));
    last={id,query:q,ranked};
    postMessage({id,kind:'results',mode:ranked.mode,analysis:ranked.analysis,candidates:rows,selected:chosen.map(c=>c.id),refined:guide!==null});return;
   }

@@ -24,7 +24,13 @@ if (fs.existsSync(cardsPath) && fs.existsSync(cardsMetaPath)) {
 }
 
 const eng = new RafiiEngine(data, json('full-latent.json'));
-const ret = new OfflineRetriever(eng, student, cards);
+let distilled = null;
+if (fs.existsSync(new URL('full-distilled.bin', root))) {
+  const dbin = read('full-distilled.bin');
+  distilled = { meta: json('full-distilled.json'), bytes: dbin.buffer.slice(dbin.byteOffset, dbin.byteOffset + dbin.byteLength) };
+}
+const ret = new OfflineRetriever(eng, student, cards, null, distilled);
+if (process.env.DIST_W) ret.distilledWeight = parseFloat(process.env.DIST_W);
 const oldMap = json('tools/full-id-map.json');
 
 function evalSet(cases, mapOld = false) {

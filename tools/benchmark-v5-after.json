@@ -1,0 +1,5181 @@
+{
+  "label": "after-v5",
+  "blind120": {
+    "cases": 120,
+    "hit1": 51,
+    "hit5": 68,
+    "hit10": 76,
+    "mrr": 0.4925,
+    "avgLatencyMs": 274.7
+  },
+  "zeroKeywordSubset": {
+    "cases": 21,
+    "hit1": 0,
+    "hit5": 3,
+    "mrr": 0.0677
+  },
+  "keywordTraps": {
+    "cases": 12,
+    "trapInTop5": 0,
+    "trapAboveGold": 0,
+    "trapFailureRateTop5": 0,
+    "trapBeatsGoldRate": 0
+  },
+  "byCategory": {
+    "metaphor_metonymy": {
+      "cases": 12,
+      "hit1": 4,
+      "hit5": 7,
+      "hit10": 8,
+      "mrr": 0.4141
+    },
+    "negation_scope": {
+      "cases": 12,
+      "hit1": 9,
+      "hit5": 10,
+      "hit10": 11,
+      "mrr": 0.8017
+    },
+    "antithesis_contrast": {
+      "cases": 12,
+      "hit1": 8,
+      "hit5": 9,
+      "hit10": 10,
+      "mrr": 0.7296
+    },
+    "causality_result": {
+      "cases": 12,
+      "hit1": 9,
+      "hit5": 9,
+      "hit10": 10,
+      "mrr": 0.7674
+    },
+    "condition_consequence": {
+      "cases": 12,
+      "hit1": 9,
+      "hit5": 11,
+      "hit10": 11,
+      "mrr": 0.7944
+    },
+    "role_reversal": {
+      "cases": 12,
+      "hit1": 8,
+      "hit5": 10,
+      "hit10": 10,
+      "mrr": 0.7456
+    },
+    "implicit_emotion": {
+      "cases": 12,
+      "hit1": 1,
+      "hit5": 2,
+      "hit10": 2,
+      "mrr": 0.1254
+    },
+    "consolation_advice": {
+      "cases": 12,
+      "hit1": 3,
+      "hit5": 4,
+      "hit10": 6,
+      "mrr": 0.3053
+    },
+    "keyword_traps": {
+      "cases": 12,
+      "hit1": 0,
+      "hit5": 4,
+      "hit10": 6,
+      "mrr": 0.1506
+    },
+    "zero_keyword_paraphrase": {
+      "cases": 12,
+      "hit1": 0,
+      "hit5": 2,
+      "hit10": 2,
+      "mrr": 0.0906
+    }
+  },
+  "diagnostic5": [
+    {
+      "id": "diag01",
+      "query": "لا بدّ لنا أن نعتصم بإيماننا ويقيننا عند عواصف الشك",
+      "note": "وصية/تثبيت بأن الإيمان واليقين مرساة وقت اضطراب الشك (لا جدل نقدي حول الشك)",
+      "queryProposition": {
+        "frame": "ثبات الإيمان واليقين أمام الشك والخوف",
+        "speechAct": "وصية وتثبيت",
+        "seeks": [
+          "تثبيت",
+          "تأييد"
+        ],
+        "polemicQuery": false
+      },
+      "top3": [
+        {
+          "id": 6589,
+          "score": 0.8399,
+          "book": "حديث القمر",
+          "chapter": "الفصل الخامس",
+          "text": "وإذا مس أحدكم الضر لم يرَ بأسًا أن يفكر في الله وأن يرفع إلى السماء عينًا لا تثبت في محجريها من الزيغ والقلق كأنه يتكلم بها في ترددها وانقلابها فيقول نعم ولا، و",
+          "breakdown": {
+            "proposition": 0.318,
+            "relation": 0,
+            "stanceNegation": 0.011,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.026,
+            "completeness": 0.929,
+            "lexicalCapped": 0.073,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 1429,
+          "score": 0.8043,
+          "book": "وحي القلم — الجزء 1",
+          "chapter": "زوجة إمام – بقية الخبر",
+          "text": "هل الرجل المسلم الصحيح الإسلام، إلا مثل الحرب يثور حولها غبارها، ويكون معها الشظف والبأس والقوة والاحتمال والصبر؛ إذ كان مفروضًا على المسلم أن يكون القوة الإنسا",
+          "breakdown": {
+            "proposition": 0.262,
+            "relation": 0,
+            "stanceNegation": 0.028,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.106,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 6294,
+          "score": 0.7765,
+          "book": "كتاب المساكين",
+          "chapter": "الحظ",
+          "text": "الحظ يا بني كلمة غامضة غموض النفس الإنسانية، يتعزى بها أهل الأرض جميعًا، ويُظهِرون فيها إيمانهم الفطريَّ الذي لا بد منه للقلب؛ فما دام هذا الكون على تركيبه العج",
+          "breakdown": {
+            "proposition": 0.192,
+            "relation": 0,
+            "stanceNegation": 0.028,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.087,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "diag02",
+      "query": "ومهما تناءينا فحتماً سنلتقي كيعقوب وافاه من البعد يوسفه",
+      "note": "يقين باللقاء بعد طول الفراق وشوق",
+      "queryProposition": {
+        "frame": "يقين اللقاء وحنين الشوق بعد الفراق",
+        "speechAct": "مواساة وتخفيف",
+        "seeks": [
+          "تثبيت",
+          "تأييد"
+        ],
+        "polemicQuery": false
+      },
+      "top3": [
+        {
+          "id": 295,
+          "score": 0.7209,
+          "book": "أوراق الورد",
+          "chapter": "الأشواق",
+          "text": "هذه عينك من وراء البعد تلقي عليّ نظرات استفهامها فتدع كل ما حولي من الأشياء مسائل تطلب جوابها من حضورك ومرآك لا غير، وبذلك يهفو إليك القلب بأشواق لا تزال تتوافى",
+          "breakdown": {
+            "proposition": 0.216,
+            "relation": 0,
+            "stanceNegation": 0,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.088,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 227,
+          "score": 0.6275,
+          "book": "أوراق الورد",
+          "chapter": "الحبيبات والمصائب …",
+          "text": "وشعرنا أول اللقاء بما لا يكون مثله إلا في التلاقي بعد فراق طويل، كأن في كلينا قلبًا ينتظر قلبًا من زمن بعيد؟\n\nولم تكد العين تكتحل بالعين حتى أخذت كلتاهما أسلحته",
+          "breakdown": {
+            "proposition": 0.315,
+            "relation": 0,
+            "stanceNegation": 0.011,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 5613,
+          "score": 0.5799,
+          "book": "وحي القلم — الجزء 3",
+          "chapter": "أبو تمام الشاعر",
+          "text": "أتَتْ بعدَ هَجْرٍ من حبيبٍ فحرَّكَتْ صبابةَ ما أبقَى الصدودُ من الوصلِ أخمسةُ أحوالٍ مضتْ لمَغِيبِه؟ وشهرانِ بلْ يومانِ ثُكْلٌ من الثُّكْلِ!",
+          "breakdown": {
+            "proposition": 0.2,
+            "relation": 0,
+            "stanceNegation": 0,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0,
+            "completeness": 0.929,
+            "lexicalCapped": 0,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "diag03",
+      "query": "إن كنت لا تبحث عن أحبابك إلا حين يرحلون فأنت غير جدير بهم",
+      "note": "شرط وعتاب حول تقدير الأحباب قبل الفقد والرحيل",
+      "queryProposition": {
+        "frame": null,
+        "speechAct": "تحذير وعتاب",
+        "seeks": [
+          "تأييد",
+          "عتاب",
+          "تحذير"
+        ],
+        "polemicQuery": false
+      },
+      "top3": [
+        {
+          "id": 3265,
+          "score": 0.499,
+          "book": "وحي القلم — الجزء 2",
+          "chapter": "دُعابة إبليس",
+          "text": "واختلط في نفسي همٌّ بهمٍّ، وما يفسد علي أمري شيء مثل الضيق، فإذا تضايقت كنت غيرَ مَن كنتُ؛ ولكني تيقظت وتنبهت وأمَّلت العافية مما أجده من ثَقْلة البرد وضَعْفته،",
+          "breakdown": {
+            "proposition": 0.194,
+            "relation": 0,
+            "stanceNegation": 0.009,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.009,
+            "completeness": 0.929,
+            "lexicalCapped": 0.113,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 2884,
+          "score": 0.4852,
+          "book": "وحي القلم — الجزء 2",
+          "chapter": "الانتحار (٣)",
+          "text": "قال الرجل: ولقد كنتُ مغرورًا كالجيفة الراكدة تحسب أنها هي تفور حين فارت حشراتها. ولقد كنتُ أحقرَ من الذباب الذي لا يجد حقائقه، ولا يلتمسها إلا في أقذر القذر.",
+          "breakdown": {
+            "proposition": 0.18,
+            "relation": 0.022,
+            "stanceNegation": 0.016,
+            "roles": 0,
+            "metaphor": 0.035,
+            "responseFit": 0.017,
+            "completeness": 0.929,
+            "lexicalCapped": 0.073,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 972,
+          "score": 0.447,
+          "book": "وحي القلم — الجزء 1",
+          "chapter": "في الربيع الأزرق",
+          "text": "لا تتم فائدة الانتقال من بلد إلى بلد إلا إذا انتقلتِ النفسُ من شعور إلى شعور؛ فإذا سافر معك الهمُّ فأنت مقيم لم تبرح.",
+          "breakdown": {
+            "proposition": 0.231,
+            "relation": 0.016,
+            "stanceNegation": 0.025,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.017,
+            "completeness": 1,
+            "lexicalCapped": 0.088,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "diag04",
+      "query": "سلامٌ لا يعقبه التفات",
+      "note": "وداع حاسم بكرامة بلا ندم أو رجوع للخلف",
+      "queryProposition": {
+        "frame": null,
+        "speechAct": "خبر وتقرير",
+        "seeks": [
+          "تأييد",
+          "تفسير"
+        ],
+        "polemicQuery": false
+      },
+      "top3": [
+        {
+          "id": 1324,
+          "score": 0.7895,
+          "book": "وحي القلم — الجزء 1",
+          "chapter": "قصَّةُ زواجٍ وفلسفةُ المَهْر",
+          "text": "قال: ومكثت شهرًا لا يأتيني سعيدٌ ولا آتيه، فلما كان بعدُ الشهر أتيته وهو في حلقته فسلَّمت، فردَّ عليَّ السلام، ولم يكلِّمني حتى تفرَّق الناس من المجلس وخلا وجهه",
+          "breakdown": {
+            "proposition": 0.309,
+            "relation": 0,
+            "stanceNegation": 0.028,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.091,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 2471,
+          "score": 0.7327,
+          "book": "وحي القلم — الجزء 2",
+          "chapter": "حقيقةُ المسلم",
+          "text": "وبالتسليم الذي يخرج به من الصلاة، يُقبِل المسلم على الدنيا وأهلها إقبالًا جديدًا: من جهتَي السلام والرحمة.",
+          "breakdown": {
+            "proposition": 0.305,
+            "relation": 0,
+            "stanceNegation": 0,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.108,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 4247,
+          "score": 0.7285,
+          "book": "وحي القلم — الجزء 3",
+          "chapter": "أمراء للبيع",
+          "text": "وبلغهم ذلك فجزعوا له وعظم فيه الخطب عليهم؛ ثم احتدم الأمراء وأيقنوا أنهم بإزاء الشرع لا بإزاء القاضي ابن عبد السلام.",
+          "breakdown": {
+            "proposition": 0.221,
+            "relation": 0,
+            "stanceNegation": 0.028,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.013,
+            "completeness": 0.929,
+            "lexicalCapped": 0.103,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "diag05",
+      "query": "فلا بليت بمكروه",
+      "note": "دعاء بالسلامة والوقاية من البلاء والمكروه",
+      "queryProposition": {
+        "frame": "الدعاء بالسلامة والوقاية من البلاء",
+        "speechAct": "دعاء وتضرع",
+        "seeks": [
+          "تثبيت",
+          "مواساة",
+          "تأييد"
+        ],
+        "polemicQuery": false
+      },
+      "top3": [
+        {
+          "id": 7018,
+          "score": 0.5791,
+          "book": "رسائل الأحزان",
+          "chapter": "الرسالة الرابعة عشرة",
+          "text": "وهذا الحب حاسَّة في الروح؛ فهو ولا ريب يستثقل كل ما يُنافره من الطبائع، طبائع هؤلاء الذين يترفَّقون للعيش بأيديهم وأرجلهم وأبدانهم وقلوبهم وأنفسهم، فيثيرون في ك",
+          "breakdown": {
+            "proposition": 0.255,
+            "relation": 0,
+            "stanceNegation": 0.014,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.009,
+            "completeness": 0.749,
+            "lexicalCapped": 0.029,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 370,
+          "score": 0.5418,
+          "book": "أوراق الورد",
+          "chapter": "أما قبلُ",
+          "text": "«كتبها إليها بعد أول مجلس كان لهما يصف ذلك المجلس»:\n\nلم يقولوا في لغتنا (أما قبل) كما أقول أنا يا حبيبتي، ولم تخطر لأحد قط، ولا يصححها وجه ولا تعليل، ولكني أضعه",
+          "breakdown": {
+            "proposition": 0.281,
+            "relation": 0.019,
+            "stanceNegation": 0.027,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.009,
+            "completeness": 0.929,
+            "lexicalCapped": 0,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        },
+        {
+          "id": 2511,
+          "score": 0.528,
+          "book": "وحي القلم — الجزء 2",
+          "chapter": "فلسفةُ قصة",
+          "text": "ماتت خديجة زوج النبي ﷺ ومات عمُّه أبو طالب في عام واحد، في السنة العاشرة من النبوة، فعظُمت المصيبة فيهما عليه؛ إذ كان عمه هذا يمنعه من أذى قريش، ويقوم دونه فلا ",
+          "breakdown": {
+            "proposition": 0.035,
+            "relation": 0.019,
+            "stanceNegation": 0.028,
+            "roles": 0,
+            "metaphor": 0,
+            "responseFit": 0.026,
+            "completeness": 0.769,
+            "lexicalCapped": 0.104,
+            "penalties": {
+              "causal": 0,
+              "negation": 0,
+              "roleFlip": 0,
+              "polemic": 0,
+              "total": 0,
+              "keywordTrap": 0,
+              "honorific": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "weakest10": [
+    {
+      "id": "ca01",
+      "category": "consolation_advice",
+      "query": "أحزاني أثقلتني جداً وأشعر أنني أضعف من أن أحتمل كل هذا الهم وحدي",
+      "accepted": [
+        6667
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6916,
+      "top1Score": 0.6465,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "أكتب إليك في أحزاني اضطرارًا أيها الصديق، فأنت الجسم الثاني لروحي وقد هدم ذلك الحب صورتي الأولى فسكنتُ منك لصورتي الثاني",
+      "top1Breakdown": {
+        "proposition": 0.222,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.076,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca03",
+      "category": "consolation_advice",
+      "query": "أشعر باليأس من نفسي ومن كثرة ذنوبي، هل ما زال هناك باب للأمل والرجاء؟",
+      "accepted": [
+        1858,
+        2814
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 8371,
+      "top1Score": 0.978,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "وقلما لصِق الشيطانُ بقلبٍ ما لم تكن في هذا القلب مادة من اللذة أو الكآبة، فكلتاهما كيمياءُ الخطيئة، والمعصية، والشك، ولر",
+      "top1Breakdown": {
+        "proposition": 0.304,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.012,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.071,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca04",
+      "category": "consolation_advice",
+      "query": "لم أنل كل ما تمنيته في حياتي فكيف أرضى بنصيبي القليل وأشكر الله عليه؟",
+      "accepted": [
+        524
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 5786,
+      "top1Score": 0.804,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "دخل بعضُ الفقراء على الرشيد العباسي وتاجُه يومئذٍ سبيكةُ العصر الذهبي في تاريخ الإسلام، والإسلام يومئذٍ ترتجفُ به دِفَّت",
+      "top1Breakdown": {
+        "proposition": 0.294,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.014,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca07",
+      "category": "consolation_advice",
+      "query": "ما هي النعمة الحقيقية التي ينبغي للإنسان أن يكتفي بها ويسعد بوجودها؟",
+      "accepted": [
+        5832
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6327,
+      "top1Score": 0.7232,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "كل ذلك يا بني حكمة وكل ذلك انتخاب، وقد ظفر العلماء في حركات النظام بما سموه «الانتخاب الطبيعي»، وعرفوا أن ذلك سر من أسرا",
+      "top1Breakdown": {
+        "proposition": 0.337,
+        "relation": 0.019,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.082,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr09",
+      "category": "causality_result",
+      "query": "الاستهانة بالشهوات الجسدية تمنح النفس راحة وطمأنينة بينما التعلق بها يغذي المصائب",
+      "accepted": [
+        6047
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 1428,
+      "top1Score": 0.7688,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "هكذا ينبغي لنساء المسلمين في الصبر والإباء والقوة، والكبرياء بالنفس على الحياة كائنة ما كانت، والرضا والقناعة ومؤازرة ال",
+      "top1Breakdown": {
+        "proposition": 0.235,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.026,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie01",
+      "category": "implicit_emotion",
+      "query": "أين أفر من ضميري الذي استيقظ فجأة يطاردني بزلتي القديمة كلما حاولت الهرب",
+      "accepted": [
+        1876
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 4708,
+      "top1Score": 0.6373,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "وطلب إيجاد المَثَل الأخلاقي لهذه الأمة من شبابها المتعلِّم هو معنى الآية: هَٰذَا بَصَائِرُ لِلنَّاسِ وَهُدًى وَرَحْمَةٌ ",
+      "top1Breakdown": {
+        "proposition": 0.25,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.929,
+        "lexicalCapped": 0,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie05",
+      "category": "implicit_emotion",
+      "query": "أحياناً يكون التجاهل الظاهري هو القناع الذي يغطي به الإنسان شدة تعلقه",
+      "accepted": [
+        6907
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 3172,
+      "top1Score": 0.558,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال المغازلي: فنمت تلك الليلة وأنا أفكر في صنيع الشيخ، وقد تعلق خاطري به: كيف انقلبت الحال معه، وأي شيء هذا الحال؟ وجعلت",
+      "top1Breakdown": {
+        "proposition": 0.12,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.032,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie06",
+      "category": "implicit_emotion",
+      "query": "أخشى أن تمضي أيامي كلها هباءً كصرخة في الهواء لا تترك وراءها أثراً ولا معنى",
+      "accepted": [
+        6586
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 2996,
+      "top1Score": 0.7948,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال: ومضيتُ على وجهي تتقاذفني البقاع والأمكنة، وأنا أعاني الأرض والسماء، وأخشى الليل والنهار، وأكابد الألم والجوع، حتى د",
+      "top1Breakdown": {
+        "proposition": 0.277,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.061,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie08",
+      "category": "implicit_emotion",
+      "query": "قلبي يغلي وأنا أكتب إليك ثم أرى كلامي يصل إليك بارداً بلا جواب ولا صدى",
+      "accepted": [
+        581
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 314,
+      "top1Score": 0.8137,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وإن يكن بهذا القلم شيء مني فما به إلا الضجر مما يمليه قلبي الذي يهابك في رسائله كما يهابك في حبه، فيقذف لقلمي بالكلمة من",
+      "top1Breakdown": {
+        "proposition": 0.311,
+        "relation": 0.019,
+        "stanceNegation": 0.028,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.051,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie09",
+      "category": "implicit_emotion",
+      "query": "المرء يخطط لمستقبله بغرور وكأنه يملي على القدر كيف يسير وفق أوهامه",
+      "accepted": [
+        6311
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6065,
+      "top1Score": 0.6719,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ولا ينفع المرء أنه من الناس إذا لم يكن من نفسه، وهذا لا نفس له أو كأنه لا نفس له؛ إذ لا ثقة به ولا قوة فيه، ولو كان وجهه",
+      "top1Breakdown": {
+        "proposition": 0.254,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.091,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "id": "mm01",
+      "category": "metaphor_metonymy",
+      "query": "قلبها مصباح يضيء كل ما حوله كزهرة تفتحت للحياة",
+      "accepted": [
+        2056
+      ],
+      "traps": [],
+      "bestRank": 4,
+      "bestTrapRank": null,
+      "rr": 0.25,
+      "top1Id": 3055,
+      "top1Score": 0.7272,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وكل إنسان لا يتعلق من الحياة إلا بالشعاع الذي يضيء المكان المظلم في قبله، والشمس بما طلعت عليه لا تستطيع أن تنير القلب ا",
+      "top1Breakdown": {
+        "proposition": 0.315,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0.018,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.068,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm02",
+      "category": "metaphor_metonymy",
+      "query": "تتجمع الحياة في الحبيب كأنما هي مرآة أرى فيها نفسي لأول مرة",
+      "accepted": [
+        426
+      ],
+      "traps": [],
+      "bestRank": 51,
+      "bestTrapRank": null,
+      "rr": 0.0196,
+      "top1Id": 160,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "كذلك أراك بحس الشاعر الذي يضيف دائمًا إلى الحياة والطبيعة زوائده وفنونه، ولكني أراك أيضًا بحس الطفولة التي تضيف إليها ال",
+      "top1Breakdown": {
+        "proposition": 0.34,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.017,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.115,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm03",
+      "category": "metaphor_metonymy",
+      "query": "الشدة كالقشرة الصلبة التي تحفظ البذرة حتى تنضج وتخرج مكتملة",
+      "accepted": [
+        2896
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 517,
+      "top1Score": 0.636,
+      "top1Book": "أوراق الورد",
+      "top1Text": "يا من خلقني إنسانًا، ولكنه قضى عليَّ أن أقطع الحياة كلها أتعلم كيف أكون إنسانًا، كالبذرة: تقضي عمرها في إخراج شجرتها ونم",
+      "top1Breakdown": {
+        "proposition": 0.387,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.082,
+        "penalties": {
+          "causal": 0,
+          "negation": 0.14,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0.14,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm04",
+      "category": "metaphor_metonymy",
+      "query": "كلام المحب جمر خفي يلدغ الفؤاد دون أن ترى له دخاناً أو لهباً",
+      "accepted": [
+        232
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 338,
+      "top1Score": 0.7567,
+      "top1Book": "أوراق الورد",
+      "top1Text": "والخائف من شيء يرى لاسمه بعض عمله من تأثير الخوف على أعصابه، فاسم الثعبان عند من لُدغ مرة هو لفظ كالإبرة يمس مكان اللدغة",
+      "top1Breakdown": {
+        "proposition": 0.31,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.078,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm05",
+      "category": "metaphor_metonymy",
+      "query": "أشعر كأن الوجود عند بزوغ الصبح يصغي في خشوع لرسالة من النور لا من الصوت",
+      "accepted": [
+        65
+      ],
+      "traps": [],
+      "bestRank": 3,
+      "bestTrapRank": null,
+      "rr": 0.3333,
+      "top1Id": 4136,
+      "top1Score": 0.8701,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "ثم يشعر بالفجر في ذلك الغبش عند اختلاط آخر الظلام بأول الضوء، شعورًا نديًّا كأن الملائكة قد هبطت تحمل سحابة رقيقة تمسح ب",
+      "top1Breakdown": {
+        "proposition": 0.376,
+        "relation": 0.014,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.018,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.047,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm06",
+      "category": "metaphor_metonymy",
+      "query": "إلقاء القليل من العذوبة في محيط من المرارة لا يغير طعم البحر المالح",
+      "accepted": [
+        8232
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 8232,
+      "top1Score": 0.8456,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "ولا يُشْبه تلك المعجِزة إلَّا أنْ ترى إنسانًا يقوم على ساحل البحر الملِح؛ فيلقي فيه رطْلًا سكَّرًا، ثم يتذوَّق البحر؛ فإ",
+      "top1Breakdown": {
+        "proposition": 0.289,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.101,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm07",
+      "category": "metaphor_metonymy",
+      "query": "الذكريات ظلال حية تسكن الذاكرة ولا تموت وإن رحل أصحابها",
+      "accepted": [
+        0
+      ],
+      "traps": [],
+      "bestRank": 6,
+      "bestTrapRank": null,
+      "rr": 0.1667,
+      "top1Id": 6123,
+      "top1Score": 0.8137,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ولكن أَعِدْ نظرًا على ما وراءك، وخُذْ معنى الحياة من ستة آلاف سنة عُرِفت من تاريخ الحياة نفسها، ثم من عمر الأرض كله، ثم ",
+      "top1Breakdown": {
+        "proposition": 0.244,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.016,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm08",
+      "category": "metaphor_metonymy",
+      "query": "الفكر الحكيم معمل يحول فوضى الوجع والنقص إلى نظام وسكينة روحية",
+      "accepted": [
+        2420
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2420,
+      "top1Score": 0.637,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وما هو فكر الحكماء إلا أن يكون مصنعًا تُرسَل إليه المعاني بصورة فيها الفوضى والنقص والألم؛ لتخرج منه في صورة فيها النظام",
+      "top1Breakdown": {
+        "proposition": 0.165,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm09",
+      "category": "metaphor_metonymy",
+      "query": "شوكة الفراق إذا استقرت في الفؤاد قلبت الدنيا كلها أوجاعاً ومعاني حزينة",
+      "accepted": [
+        8331
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 8331,
+      "top1Score": 0.973,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "وقد صدَع الحبُّ في قلبها صَدْعًا لِيَغْرِزَ فيه الشوكة المُسْتَجِدَّةَ من ألم الفراق لِمَن تُحبه؛ تلك الشوكة التي ما نفذ",
+      "top1Breakdown": {
+        "proposition": 0.384,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm10",
+      "category": "metaphor_metonymy",
+      "query": "الدموع هي دماء الروح التي تسيل حين يعجز الكلام عن حمل القدر",
+      "accepted": [
+        6453,
+        666,
+        667
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 666,
+      "top1Score": 0.9827,
+      "top1Book": "أوراق الورد",
+      "top1Text": "الدموع هي روح المحيط السماوي، ألا ترى أنها لا تسيل إلا مع الأقدار؟ متى نزل القدر نزل الدمع.",
+      "top1Breakdown": {
+        "proposition": 0.383,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.03,
+        "responseFit": 0,
+        "completeness": 1,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm11",
+      "category": "metaphor_metonymy",
+      "query": "المصباح المضيء لا يتسخ شعاعه وإن وُضع في مكان مظلم أو كدر",
+      "accepted": [
+        4469
+      ],
+      "traps": [],
+      "bestRank": 5,
+      "bestTrapRank": null,
+      "rr": 0.2,
+      "top1Id": 3055,
+      "top1Score": 0.6137,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وكل إنسان لا يتعلق من الحياة إلا بالشعاع الذي يضيء المكان المظلم في قبله، والشمس بما طلعت عليه لا تستطيع أن تنير القلب ا",
+      "top1Breakdown": {
+        "proposition": 0.3,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.137,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "mm12",
+      "category": "metaphor_metonymy",
+      "query": "الأدب للأمة كالأعصاب في الجسد؛ لطيف خفي لكنه سر الحياة والحركة",
+      "accepted": [
+        7407
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 3502,
+      "top1Score": 0.784,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "أم هو كتابة فصل من التاريخ بقلم الحياة وعلى طريقة من بلاغتها، خشيت عليه الفناء فدونته في أسلوب من أساليب البقاء الحجري ا",
+      "top1Breakdown": {
+        "proposition": 0.252,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.029,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng01",
+      "category": "negation_scope",
+      "query": "الثروة الحقيقية ليست في جمع الدراهم بل في الصمود أمام الجراح والمشقات",
+      "accepted": [
+        1108
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 1108,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وأنتم أيها الفقراء، حسبكم البطولة؛ فليس غنى بطل الحرب في المال والنعيم، ولكن بالجراح والمشقات في جسمه وتاريخه.",
+      "top1Breakdown": {
+        "proposition": 0.386,
+        "relation": 0.028,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng02",
+      "category": "negation_scope",
+      "query": "المال شيء والحياة شيء آخر، فليس بريق الذهب هو السعادة الحقيقية",
+      "accepted": [
+        6129
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6129,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "وَلْتعلمن أن المال شيء غيرُ الحياةِ، وأن الحياةَ شيء غير المال، وأن ما يختدع الإنسان فيتلوَّن له من سراب هذه السعادة إنم",
+      "top1Breakdown": {
+        "proposition": 0.376,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng03",
+      "category": "negation_scope",
+      "query": "ليست المصيبة في الحدث نفسه بل في الطريقة التي تستقبلها بها نفوسنا",
+      "accepted": [
+        6233
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6233,
+      "top1Score": 0.9033,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "فالمصيبة ليسَتْ مصيبةً بمادتها، ولكن بما يقابل هذه المادة من نفوسنا؛ ومن ثَمَّ فهي لا تؤثر فينا بنفسها، ولكن بالكيفية ال",
+      "top1Breakdown": {
+        "proposition": 0.362,
+        "relation": 0.019,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng04",
+      "category": "negation_scope",
+      "query": "الجمال ليس مجرد مظهر جسدي بل روح ترفع النفس إلى أفق أسمى",
+      "accepted": [
+        8248
+      ],
+      "traps": [],
+      "bestRank": 50,
+      "bestTrapRank": null,
+      "rr": 0.02,
+      "top1Id": 4105,
+      "top1Score": 0.8085,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "جَعَل نوعًا من البيان هو السحر، لا البيان كله، فالحديث كالنص على ما تسميه الفلسفة الأوروبية اليوم «بالبيان الفني»، كأنه ",
+      "top1Breakdown": {
+        "proposition": 0.35,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.066,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng05",
+      "category": "negation_scope",
+      "query": "لا يعيش المرء وحده في الحياة لكنه حين يرحل عن الدنيا يموت فرداً",
+      "accepted": [
+        5942
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 5942,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ومن هذا يا بنيَّ، ترى أن الإنسان لا يعيش فردًا، ولكنه حين يموت يموت فردًا؛ فإذا رأيت فقيرًا منبوذًا من الاجتماع منفردًا ",
+      "top1Breakdown": {
+        "proposition": 0.401,
+        "relation": 0.022,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng06",
+      "category": "negation_scope",
+      "query": "التعصب الأعمى ليس من الدين بل هو ثمرة الجهل بحقيقة الدين",
+      "accepted": [
+        3664
+      ],
+      "traps": [],
+      "bestRank": 10,
+      "bestTrapRank": null,
+      "rr": 0.1,
+      "top1Id": 8043,
+      "top1Score": 0.8852,
+      "top1Book": "تحت راية القرآن",
+      "top1Text": "إن هناك حقيقتين تعلوان بالدين علوًّا كبيرًا حتى يفوت العلم أو العقل معًا ويخضعهما جميعًا فالأولى أن العقل لا يدري كيف يع",
+      "top1Breakdown": {
+        "proposition": 0.232,
+        "relation": 0.019,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.89,
+        "lexicalCapped": 0.043,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng07",
+      "category": "negation_scope",
+      "query": "القرطاس الذي أحمل فيه أشواقي ليس مجرد ورق وألفاظ بل صدر يتنهد",
+      "accepted": [
+        300
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 300,
+      "top1Score": 0.7748,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وأشعر بالقرطاس وكأنه قد علم أن سيحمل أشواقي وأسرار قلبي، فلا يعد صحيفة ورق تموج بالألفاظ، بل صحيفة صدر ملأها جو من التنه",
+      "top1Breakdown": {
+        "proposition": 0.361,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.018,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng08",
+      "category": "negation_scope",
+      "query": "الأسرة لا تُبنى على حسن الوجه والزينة بل على استقامة الأخلاق والطباع",
+      "accepted": [
+        2122
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2122,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "قُلْتُ: ولكنَّ الأسرةَ لا تقوم على سواد عينَي المرأةِ وحُمْرَةِ خدَّيها، بل على أخلاقها وطِباعها؛ فهذا هو السبب في بقاء ",
+      "top1Breakdown": {
+        "proposition": 0.384,
+        "relation": 0.019,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.03,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.1,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng09",
+      "category": "negation_scope",
+      "query": "الكبرياء الحقيقية للرجل ليست تكبراً على الناس بل هيبة وقوة نفس",
+      "accepted": [
+        1515
+      ],
+      "traps": [],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 1516,
+      "top1Score": 0.8332,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "إن المرأة لا تحب إلا رجلًا يكون أولُ الحُسنِ فيه حُسنُ فهمِها له، وأول القوة فيه قوة إعجابها به، وأول الكبرياء فيه كبريا",
+      "top1Breakdown": {
+        "proposition": 0.25,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 1,
+        "lexicalCapped": 0.136,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng10",
+      "category": "negation_scope",
+      "query": "ليس الإنسان مقطوعاً عن هذا الكون بل بينه وبين الموجودات قرابة معرفة",
+      "accepted": [
+        105
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 105,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "ليس الحي منقطعًا من الوجود، بل هو منه لأنه فيه، ويكاد كل شيء يقول له: يا ابني، أو يا أبي، أو يا أخي … أو نحوها، فهذه الو",
+      "top1Breakdown": {
+        "proposition": 0.331,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 1,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng11",
+      "category": "negation_scope",
+      "query": "لا يستطيع القلب أن يعانق القلب مباشرة فيتوسل بنظرة وابتسامة",
+      "accepted": [
+        242
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 242,
+      "top1Score": 0.9636,
+      "top1Book": "أوراق الورد",
+      "top1Text": "لا يمكن القلب أن يعانق القلب، ولكنهما يتوسلان إلى ذلك بنظرة تعانق نظرة، وابتسامة تضم ابتسامة.\n\nتلك يا حبيبتي كلمة سماوية",
+      "top1Breakdown": {
+        "proposition": 0.283,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 1,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ng12",
+      "category": "negation_scope",
+      "query": "الميت حين يمضي إلى قبره لا ينتهي من الحياة بل ينتهي من شقائها",
+      "accepted": [
+        5791
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 5791,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ومتي اعتبرنا الشقاء الإنساني وما يعترض الإنسان في طريق الحياة، رأينا الحق الذي لا مِرْيَة فيه أن هذا الإنسان حين تمشي را",
+      "top1Breakdown": {
+        "proposition": 0.348,
+        "relation": 0.022,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.121,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac01",
+      "category": "antithesis_contrast",
+      "query": "الألم يبتلينا بالضعف ليمنحنا القوة ويضيق الحس ليوسع الروح",
+      "accepted": [
+        221
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 221,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "الألم في الحب والألم في المصائب: كلاهما أسلوب إلهي رحيم على قدر ما هو عنيف، يؤتي من القوة بمقدار ما يبتلي من الضعف، وينت",
+      "top1Breakdown": {
+        "proposition": 0.361,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0.026,
+        "completeness": 1,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac02",
+      "category": "antithesis_contrast",
+      "query": "الهموم التي نظنها تثقلنا هي في الحقيقة ترفعنا وتحرس إنسانيتنا",
+      "accepted": [
+        193
+      ],
+      "traps": [],
+      "bestRank": 11,
+      "bestTrapRank": null,
+      "rr": 0.0909,
+      "top1Id": 6643,
+      "top1Score": 0.6528,
+      "top1Book": "حديث القمر",
+      "top1Text": "أيتها الحقيقة لا يظفر بك إلا سعداء الفطرة، وما الطبيعة كلها إلا إيمان بك ودليل عليك. فلو خلص الإنسان من وهمه لخلص من همّ",
+      "top1Breakdown": {
+        "proposition": 0.15,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.029,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac03",
+      "category": "antithesis_contrast",
+      "query": "شتيمة العدو جرح يأكل القلب أما قسوة الحبيب فتمر كالورقة الجافة في شجرة خضراء",
+      "accepted": [
+        498
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 498,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وكلمة الشتم من العدو تنزل من القلب منزلة الدمّل يأكل موضعه ويتسع ليأكل مواضع أخرى، ولكنها من الحبيبة تضاف إلى دواعيها في",
+      "top1Breakdown": {
+        "proposition": 0.347,
+        "relation": 0.028,
+        "stanceNegation": 0,
+        "roles": 0.025,
+        "metaphor": 0.018,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac04",
+      "category": "antithesis_contrast",
+      "query": "الناس يشيخون ويدركهم الهرم أما الأديب الحي فتتجدد في قلبه الغايات شباباً بعد شباب",
+      "accepted": [
+        5253
+      ],
+      "traps": [],
+      "bestRank": 46,
+      "bestTrapRank": null,
+      "rr": 0.0217,
+      "top1Id": 5493,
+      "top1Score": 0.7428,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "والتجديد في الأدب إنما يكون من طريقتين: فأما واحدة؛ فإبداع الأديب الحي في آثار تفكيره بما يخلق من الصور الجديدة في اللغة",
+      "top1Breakdown": {
+        "proposition": 0.169,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.04,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac05",
+      "category": "antithesis_contrast",
+      "query": "من الناس من يكون وجوده حول فراغه ومنهم من يكون القلب كله حوله",
+      "accepted": [
+        415
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 415,
+      "top1Score": 0.851,
+      "top1Book": "أوراق الورد",
+      "top1Text": "ومن النساء في مقابلة أهواء القلوب معانٍ؛ فمعنى كالقفر، ومعنى كالحديقة، وواحدة يكون وجودها حول فراغها … والأخرى وجودها ال",
+      "top1Breakdown": {
+        "proposition": 0.255,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac06",
+      "category": "antithesis_contrast",
+      "query": "شتان بين سياسة الصراخ والتهويل وبين الهدوء الذي يقهر الحوادث والصبر الذي يغلبها",
+      "accepted": [
+        3435
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 3435,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وعرفت وجهين من وجوه التربية السياسية: أحدهما بالطنطنة، والتهويل والصراخ، واستعارة ألفاظ غير الواقع للواقع، وتحميل الألفا",
+      "top1Breakdown": {
+        "proposition": 0.342,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac07",
+      "category": "antithesis_contrast",
+      "query": "الحمية تبدل أسماء الفضائل عند الدهماء فتصير الفضيلة غفلة والصبر بلادة",
+      "accepted": [
+        49
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 49,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وكل الصفات السامية متى نزلت إلى الدهماء والأوشاب وهذا الهمج الهامج في إنسانية الحياة، نحلوها أسماء من طباعهم لا من طباعه",
+      "top1Breakdown": {
+        "proposition": 0.343,
+        "relation": 0.014,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac08",
+      "category": "antithesis_contrast",
+      "query": "ضوء الشمس يوقظ قوى الأجسام المادية أما ضوء القمر فيبعث معاني القلوب الروحية",
+      "accepted": [
+        150
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 150,
+      "top1Score": 0.9346,
+      "top1Book": "أوراق الورد",
+      "top1Text": "أترى يا قلبي كأن ضوء القمر صنع صنعة بخصائصها؛ ليبعث في القلوب معاني القلوب الروحية من الفكر والحب، كما صنع نور الشمس؛ لي",
+      "top1Breakdown": {
+        "proposition": 0.353,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac09",
+      "category": "antithesis_contrast",
+      "query": "في النفس معانٍ تضيق عنها الألفاظ في الفرح والأسى فلا يترجمها إلا الدمع",
+      "accepted": [
+        667
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 667,
+      "top1Score": 0.9144,
+      "top1Book": "أوراق الورد",
+      "top1Text": "المعنى الذي يكون في النفس أكبر من الكلام في الحزن، والفرح هو وحده تعبِّرُ عنه النفس بدموعها.",
+      "top1Breakdown": {
+        "proposition": 0.339,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.105,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac10",
+      "category": "antithesis_contrast",
+      "query": "الإنسان يملك العقل ليسمو به فإن أخضعه لشهواته صار أدنى من الحيوان",
+      "accepted": [
+        6087
+      ],
+      "traps": [],
+      "bestRank": 7,
+      "bestTrapRank": null,
+      "rr": 0.1429,
+      "top1Id": 6568,
+      "top1Score": 0.7937,
+      "top1Book": "حديث القمر",
+      "top1Text": "ولعمري إنه لبرهان سديد في الغاية ولا أبدع منه في علم المنطق لأن فيه قوة الانعكاس من نفسه، فلا يرسلونه حتى يرد عليهم كأنه",
+      "top1Breakdown": {
+        "proposition": 0.205,
+        "relation": 0.019,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.023,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac11",
+      "category": "antithesis_contrast",
+      "query": "القيد شقّ من حرية العقيدة كما أن الجزر شقّ من المدّ ولا يستقيم أحدهما بلا الآخر",
+      "accepted": [
+        6425
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6425,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "وبهذا كان واجبًا حتمًا أن تكون العقوبةُ جزءًا من نعيم الدين، وأن يكون القيد شِقًّا من حرية العقيدة، وإلَّا بطلت في الإيم",
+      "top1Breakdown": {
+        "proposition": 0.371,
+        "relation": 0.014,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ac12",
+      "category": "antithesis_contrast",
+      "query": "كانت حماقة الرجاء تخضعني لها ثم جاء الهجر فبدلني وقار اليأس وعقله",
+      "accepted": [
+        1
+      ],
+      "traps": [],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 481,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "كان لها في نفسي الجمال ومعه حماقة الرجاء وجنونه، ثم خضوعي لها خضوعًا لا ينفعني … فبدلني الهجر منها مظهر الجلال ومعه وقار",
+      "top1Breakdown": {
+        "proposition": 0.371,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr01",
+      "category": "causality_result",
+      "query": "جمال النفس يحول البيت الصغير قصراً لأن السعة في الروح لا في الجدران",
+      "accepted": [
+        968
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 968,
+      "top1Score": 0.8117,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "في جمال النفس يكون كل شيء جميلًا؛ إذْ تُلقي النفس عليه من ألوانها، فتنقلب الدار الصغيرة قصرًا؛ لأنها في سعة النفس لا في ",
+      "top1Breakdown": {
+        "proposition": 0.298,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr02",
+      "category": "causality_result",
+      "query": "كثرة الإخفاق تجعل الخيبة أمراً مألوفاً حتى يألف المرء الفشل ويسخر منه",
+      "accepted": [
+        8298
+      ],
+      "traps": [],
+      "bestRank": 8,
+      "bestTrapRank": null,
+      "rr": 0.125,
+      "top1Id": 2838,
+      "top1Score": 0.8024,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ليست الخيبة هي الشر، بل الشر كله في العقل إذا تبلَّد فجمد على حالة واحدة من الطمع الخائب، أو في الإرادة إذا وهنت فبقيت م",
+      "top1Breakdown": {
+        "proposition": 0.352,
+        "relation": 0.011,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 1,
+        "lexicalCapped": 0.072,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr03",
+      "category": "causality_result",
+      "query": "المرض يلين القلوب القاسية ويعيدنا إلى أنفسنا بعد أن شغلتنا الدنيا عنها",
+      "accepted": [
+        721
+      ],
+      "traps": [],
+      "bestRank": 12,
+      "bestTrapRank": null,
+      "rr": 0.0833,
+      "top1Id": 8357,
+      "top1Score": 0.7427,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "ما لكم تَنزلون أنفسَكم منزلةَ الطفل البِكر من أهله: ليس له إلا حُظوظه وشهواته؛ مسوَّغًا كل ما يقترحه عليهم؛ لأنه هو كان ",
+      "top1Breakdown": {
+        "proposition": 0.258,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.13,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr04",
+      "category": "causality_result",
+      "query": "متى فشا الكذب بين الناس صار كل شيء هزلاً وضاع الجد من الحياة",
+      "accepted": [
+        3560
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 3560,
+      "top1Score": 0.7424,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وإذا عم الكذب فشا منه الهزل؛ فكل كاذب هازل، وهل يجِدُّ الكاذب وهو يكذب إلا إذا كان مجنونًا؟ ومن الهزل ضرب هو المباسطة با",
+      "top1Breakdown": {
+        "proposition": 0.348,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr05",
+      "category": "causality_result",
+      "query": "قوة الإيمان واليقين تشرح الصدر وتجعل كل صباح كأنه ولادة جديدة للروح",
+      "accepted": [
+        2893
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2893,
+      "top1Score": 0.9934,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال: ولما صحَّت توبتي، وقَوِي اليقين في نفسي، كبُرَت روحي واتسعت، وانبعثت لها بواعث من غير حقائق الذباب، وأشرق فيها الجم",
+      "top1Breakdown": {
+        "proposition": 0.242,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr06",
+      "category": "causality_result",
+      "query": "مصاحبة المحزون لمحزون مثله تخفف البؤس وتصير ثروة نافعة لكليهما",
+      "accepted": [
+        5819
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 5819,
+      "top1Score": 0.9007,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "وأنا أرجو أن ينزل هذا الكتاب من قلوب المساكين منزلًا حسنًا، وأن يتصل بأنفسهم الضعيفة، ويُفضِيَ إليهم ببثِّه ويُفضُوا إلي",
+      "top1Breakdown": {
+        "proposition": 0.244,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.878,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr07",
+      "category": "causality_result",
+      "query": "أخلاق المرء هي أعصاب أعماله فإذا فسد القلب انقلبت الحياة كلها شراً",
+      "accepted": [
+        6268
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6268,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "أَلَا وإن أخلاق المرء إنما هي أعصاب أعماله، فانظر — ويحك — ما عسى أن يكون في البغض أشدُّ من أعمال امرأة أبغضت بعقلها وبق",
+      "top1Breakdown": {
+        "proposition": 0.263,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr08",
+      "category": "causality_result",
+      "query": "السكوت الطويل في علاقات النفوس يمهد الكلام القادم ويفسره قبل أن يُقال",
+      "accepted": [
+        748
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 748,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "هذه سياسة بعض ما يحتاج إلى الشرح في بعض علاقات النفوس يكون السكوت الطويل فيها هو أول شرح للكلام الذي يأتي بعده … يفسره ت",
+      "top1Breakdown": {
+        "proposition": 0.399,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr09",
+      "category": "causality_result",
+      "query": "الاستهانة بالشهوات الجسدية تمنح النفس راحة وطمأنينة بينما التعلق بها يغذي المصائب",
+      "accepted": [
+        6047
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 1428,
+      "top1Score": 0.7688,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "هكذا ينبغي لنساء المسلمين في الصبر والإباء والقوة، والكبرياء بالنفس على الحياة كائنة ما كانت، والرضا والقناعة ومؤازرة ال",
+      "top1Breakdown": {
+        "proposition": 0.235,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.026,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr10",
+      "category": "causality_result",
+      "query": "حين تستوي الأمة في الثقة والأمل تعمل كأنها شخص واحد حي",
+      "accepted": [
+        3766
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 3766,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "هكذا يعمل الوطن مع أهله كأنه شخص حي بينهم، حين يستوي الجميع في الثقة، ويتآزر الجميع في الأمل، ويشترك الجميع في العطف الر",
+      "top1Breakdown": {
+        "proposition": 0.364,
+        "relation": 0.028,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr11",
+      "category": "causality_result",
+      "query": "النفاق يبدأ في الطفل حيلة صغيرة لاسترضاء الكبار ثم يكبر ليصير خديعة كاملة",
+      "accepted": [
+        8420
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 8420,
+      "top1Score": 1,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "فنفاق الطفل يكون في أصله مكافأة عن محبة أهله وذويه، ثم يكبر فيصبح تودُّدًا إليهم، ثم يعظم فينقلب حيلة يحتالها العقل الصغ",
+      "top1Breakdown": {
+        "proposition": 0.319,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cr12",
+      "category": "causality_result",
+      "query": "الحرب تهزم العقل أولاً فتسخر الفلاسفة والعلماء لإدارة آلة الموت",
+      "accepted": [
+        6364
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6364,
+      "top1Score": 1,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "أليس ذلك هو السبب في أن العقل أحيانًا يكون أول مَن ينهزمُ في الحرب كما تراه اليوم، فيصبح الفلاسفة والعلماء والمتفننون ول",
+      "top1Breakdown": {
+        "proposition": 0.328,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.018,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc01",
+      "category": "condition_consequence",
+      "query": "إذا قنع الفقير بعفافه استغنى معنوياً كأن نفسه تشبع من إرادتها",
+      "accepted": [
+        104
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 104,
+      "top1Score": 0.7929,
+      "top1Book": "أوراق الورد",
+      "top1Text": "لهذا يا عزيزتي، لا تكون الحياة في الحب إلا مادة: وإن النفس قد تجوع وتأكل من جوعها؛ إذ تخلق بإرادتها من الجوع أكلًا فتشبع",
+      "top1Breakdown": {
+        "proposition": 0.228,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc02",
+      "category": "condition_consequence",
+      "query": "إذا بلغ الحب درجة العشق فتح للنفس أبواب العظائم وملأ الحياة بمعانٍ لم تكن",
+      "accepted": [
+        2750
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2750,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وإذا بلغ الحب أن يكون عشقًا، وضع يدَهُ على المفاتيح العصبية للنفس، وفتح للعظائم والمعجزات أبوابها؛ حتى إنه ليجعل الخرافة",
+      "top1Breakdown": {
+        "proposition": 0.329,
+        "relation": 0.014,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc03",
+      "category": "condition_consequence",
+      "query": "متى تحققت رحمة الغني للفقير حكم الضمير على المادة وسمع الغني نداء المحتاج في قلبه",
+      "accepted": [
+        2692
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2692,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ومتى تحقَّقتْ رحمة الجائع الغني للجائع الفقير، أصبح للكلمة الإنسانية الداخلية سلطانها النافذ، وحَكَم الوازع النفسي على ا",
+      "top1Breakdown": {
+        "proposition": 0.348,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.017,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc04",
+      "category": "condition_consequence",
+      "query": "إذا أردت أن تقرأ كتاباً قراءة حقة فامعن فيه ليخرجك أعظم مما دخلت",
+      "accepted": [
+        5586
+      ],
+      "traps": [],
+      "bestRank": 12,
+      "bestTrapRank": null,
+      "rr": 0.0833,
+      "top1Id": 2490,
+      "top1Score": 0.8867,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وتلك حالةٌ من القراءة بالروح والكتابة بالروح، متى أنت سموتَ إليها رأيتَ فيها غير المعنى يُخرِج معنى، ومن لا شيء تُخلَق ا",
+      "top1Breakdown": {
+        "proposition": 0.227,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.119,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc05",
+      "category": "condition_consequence",
+      "query": "إذا أدرك الشباب أن فرائض الدين تملأ النفس بالتقديس ارتفعوا فوق الخوف والذل والموت",
+      "accepted": [
+        3449
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 3449,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ولو أيقن الشباب أن فرائض هذا الدين ليست إلا وسائل علمية لامتلاء النفس بمعاني التقديس!\n\nولو فهم الشباب أن ليس في الكون إل",
+      "top1Breakdown": {
+        "proposition": 0.388,
+        "relation": 0.011,
+        "stanceNegation": 0.011,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc06",
+      "category": "condition_consequence",
+      "query": "متى حققت الروح وجودها في روح تحبها صار لها عالم خاص تبطل فيه قوانين الدنيا",
+      "accepted": [
+        423
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 423,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "ومتى حققت الروح وجودها في روح محبوبة، وامتلأت حياة بحياة صار لها عالمها الخاص بها، وعادت قوانين عالمنا هذا لغوًا هناك، و",
+      "top1Breakdown": {
+        "proposition": 0.365,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc07",
+      "category": "condition_consequence",
+      "query": "إن كنت شاعراً أضلت نفسك فلن تجدها إلا في نفس امرأة جميلة",
+      "accepted": [
+        6777
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6777,
+      "top1Score": 1,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "إذا كنتَ شاعرًا فأضللت نفسك فنشدتها طويلًا، وقلَّبت عليها آفاقَ النفوس وأفلاكَ القلوب، فإنك لن تصيبها إلا في نفس امرأة ج",
+      "top1Breakdown": {
+        "proposition": 0.324,
+        "relation": 0.022,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 1,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc08",
+      "category": "condition_consequence",
+      "query": "إذا غشيك هم أو وسواس فتوضأ باستشعار معناه ينزل من نفسك منزلة الدواء",
+      "accepted": [
+        2823
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2823,
+      "top1Score": 0.8918,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "فإذا أنت استشعرتَ هذا وعملت عليه وصار عادةً لك، فإن الوضوء حينئذٍ ينزل من النفس منزلة الدواء، كلما اغتممتَ أو تسخَّطتَ أ",
+      "top1Breakdown": {
+        "proposition": 0.212,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc09",
+      "category": "condition_consequence",
+      "query": "من يظن أنه يشتري الأرض وأهلها بماله إنما يشتري قبره ولعنة الناس",
+      "accepted": [
+        6520
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6520,
+      "top1Score": 1,
+      "top1Book": "حديث القمر",
+      "top1Text": "وليت شعري ماذا يريد هذا الغني الاصطلاحي؟ أيريد أن يشتري الأرض أم أهلها؟ وهل يظن أنه يوم يشتري الأرض لا يشتري فيها قبره، ",
+      "top1Breakdown": {
+        "proposition": 0.377,
+        "relation": 0,
+        "stanceNegation": 0.009,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0.14,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0.14,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc10",
+      "category": "condition_consequence",
+      "query": "إن لم تستقم الأخلاق عند الغنى تبدلت التقوى التي كانت في الفقر إلى فجور",
+      "accepted": [
+        2710
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2710,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "انتهت المدنيَّة إلى تبدُّل الأخلاق بتبدُّل أحوال الحياة، فمن كان تقيًّا على الفقر والإملاق وحَرَمَه الإعسار فنون اللذة، ",
+      "top1Breakdown": {
+        "proposition": 0.306,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc11",
+      "category": "condition_consequence",
+      "query": "إذا بقي في الروحاني شيء من أنانية الجسد لم يبلغ القدرة الروحية الحقة",
+      "accepted": [
+        3277
+      ],
+      "traps": [],
+      "bestRank": 4,
+      "bestTrapRank": null,
+      "rr": 0.25,
+      "top1Id": 4128,
+      "top1Score": 0.7629,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "وعلى هذا فإن من أقوى البراهين على كماله ﷺ ونبوته واتساع روحه ونفاذ إدراكه لحقائق الكون أنه لم يتبسَّط في تلك الفنون كما ",
+      "top1Breakdown": {
+        "proposition": 0.343,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "cc12",
+      "category": "condition_consequence",
+      "query": "مهما نعم الإنسان بلذة الدنيا فمآلها إلى الذبول كالزهرة أمام نسمة ضعيفة",
+      "accepted": [
+        6648
+      ],
+      "traps": [],
+      "bestRank": 5,
+      "bestTrapRank": null,
+      "rr": 0.2,
+      "top1Id": 1355,
+      "top1Score": 0.8575,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "قال الشيخ: ففي تلك الساعة التي هي عُمْرُ نفسِك، وعَمَلُ نفسِك، ورجاءُ نفسك؛ تستشعر اللذةَ في موتك بطلًا، أم تُحسُّ الكرب",
+      "top1Breakdown": {
+        "proposition": 0.23,
+        "relation": 0.016,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.072,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr01",
+      "category": "role_reversal",
+      "query": "العاشق يعذبه طيف من يحب حين يحضر الخيال ويغيب الحبيب نفسه",
+      "accepted": [
+        555
+      ],
+      "traps": [],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 6722,
+      "top1Score": 1,
+      "top1Book": "حديث القمر",
+      "top1Text": "آه! ليت الهواء الذي تتناثر فيه قبَل الحسناء، وليت نسيم الصبح الذي يحمل إلى الغيب أحلامها — مما يمكن أن يحرز ويُدخر؛ إذن ",
+      "top1Breakdown": {
+        "proposition": 0.37,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.024,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr02",
+      "category": "role_reversal",
+      "query": "المحب يرى الكون كله يضيق حتى يجتمع في شخص محبوبه وحده",
+      "accepted": [
+        599
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 599,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "يضيق هذا الكون ثم يضيق حتى كأنما يجتمع عند العاشق في المعشوق وحده، وبهذا لا تجد حبيبًا إلا بلغ عند محبه ما تناهى إليه ال",
+      "top1Breakdown": {
+        "proposition": 0.312,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.017,
+        "metaphor": 0.023,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr03",
+      "category": "role_reversal",
+      "query": "أحسنت إلى من لا تحبه وسترته فأجمل ما في الكرم أن تشعره بفضلك بلا أذى",
+      "accepted": [
+        2331
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2331,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وَهَبْكَ لا تحب ذات رحمك ثم أكرمتها وأحسنت إليها وسترتها، أفيكون عندك أجمل من شعورها أنك ذو الفضل عليها؟ وهل أكرم الكرم ",
+      "top1Breakdown": {
+        "proposition": 0.335,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr04",
+      "category": "role_reversal",
+      "query": "المظلوم حين يعجز عن نصرة نفسه يحتاج من يقف مكانه وينتصر له حتى يسترد حقه",
+      "accepted": [
+        1144
+      ],
+      "traps": [],
+      "bestRank": 3,
+      "bestTrapRank": null,
+      "rr": 0.3333,
+      "top1Id": 5955,
+      "top1Score": 0.9631,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ثم ماذا يكون بعد أن يضرب الشقيُّ تلك الحاسة الروحية التي نسميها الضمير ويرميها بالشلل؟ إنه ينحطُّ درجة واحدة، ولكنها درج",
+      "top1Breakdown": {
+        "proposition": 0.333,
+        "relation": 0.008,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.091,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr05",
+      "category": "role_reversal",
+      "query": "الطغاة والسفهاء حين يسخرون من نبي العدل والحرية فإنما يسخرون من أنفسهم",
+      "accepted": [
+        2526
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 2526,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "لم يكن منهم الأشراف والسفهاء والعبيد، بل كان منهم العَسْف، والرِّق، والطيش، تسخر ثلاثتُها من نبي العدل، والحرية، والعقل،",
+      "top1Breakdown": {
+        "proposition": 0.353,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr06",
+      "category": "role_reversal",
+      "query": "أكرمتني بخلقها ومروءتها وقابلتُها أنت بالغدر وسوء المكافأة",
+      "accepted": [
+        1452
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 1452,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وعجيبٌ — والله — شأنكما! إنها لتغلو في كرم الأصل والعقل والمروءة والخُلُق، كما تغلو أنت في البهيمية والنزَق والغدر وسوء ",
+      "top1Breakdown": {
+        "proposition": 0.264,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0.013,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr07",
+      "category": "role_reversal",
+      "query": "المرأة المحبوبة تخفي مشاعرها بالاحتراس بينما تعذب المحب بكبريائها وجرأته",
+      "accepted": [
+        363
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 363,
+      "top1Score": 0.9995,
+      "top1Book": "أوراق الورد",
+      "top1Text": "لا أثبت لك حبي إلا لتثبتي لي كبرياءك، ولا تقوم هذه الكبرياء ولا تثبت إلا بتعذيبي، والأساليب التي تخفين وراءها حبك بطبيعة",
+      "top1Breakdown": {
+        "proposition": 0.33,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0.025,
+        "metaphor": 0.023,
+        "responseFit": 0,
+        "completeness": 1,
+        "lexicalCapped": 0.102,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr08",
+      "category": "role_reversal",
+      "query": "السجين يجلس بين أهله فيراه القريبون جسداً وهو في عالم آخر بعيد عن كلامهم",
+      "accepted": [
+        8315
+      ],
+      "traps": [],
+      "bestRank": 15,
+      "bestTrapRank": null,
+      "rr": 0.0667,
+      "top1Id": 2345,
+      "top1Score": 0.8007,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "تلك إحدى عجائب المقادير في أول كتابٍ أُلقي إليَّ؛ أما العجيبة الثانية فإن آخِر كتاب تلقيتُهُ كان من صاحبة المشكلة نفسها؛",
+      "top1Breakdown": {
+        "proposition": 0.187,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.769,
+        "lexicalCapped": 0.052,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr09",
+      "category": "role_reversal",
+      "query": "الأبوان يحملان مشقة تربية ابنتهما حجراً فوق حجر ليبنيا بها داراً وأماً للمستقبل",
+      "accepted": [
+        1918
+      ],
+      "traps": [],
+      "bestRank": 21,
+      "bestTrapRank": null,
+      "rr": 0.0476,
+      "top1Id": 4414,
+      "top1Score": 0.8009,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "وكانت نفس ابن العمدة من النفوس الخيالية المتوثبة؛ إذ قامت من نشأتها على أن تطلب فتُجاب، وتأمر فتُطاع، وتشتهي فتجِد؛ وكأن",
+      "top1Breakdown": {
+        "proposition": 0.324,
+        "relation": 0.014,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.045,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr10",
+      "category": "role_reversal",
+      "query": "الأطفال اليتامى يقلبون نظراتهم في وجوه الناس فلا يجدون فيها رحمة أو حناناً",
+      "accepted": [
+        8448,
+        2231
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 8448,
+      "top1Score": 1,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "ولما وقفا بإزائنا كان هذا الصغير يقلّب في وجوه الناس نظراتٍ يتيمة، ترتد على قلبه آلامًا لا رحمة فيها؛ إذ يشهد وجوهًا كثي",
+      "top1Breakdown": {
+        "proposition": 0.376,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr11",
+      "category": "role_reversal",
+      "query": "أنا الذي لا أحاسب الناس على أخطائهم لكني أحاسب نفسي بكل ذنوبهم إليّ",
+      "accepted": [
+        6924
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6924,
+      "top1Score": 1,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "وكأني إذ لا أحاسب الناس أحاسب نفسي بكل ذنوبهم إليَّ، فأفجر عروق دمي عليهم، وكأن ذلك الكمال الإنساني الذي لا يزال بعيدًا ",
+      "top1Breakdown": {
+        "proposition": 0.347,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "rr12",
+      "category": "role_reversal",
+      "query": "العالم الصادق لا يخضع للسلطان ولا يغريه الدينار والجاه في نصرة الحق",
+      "accepted": [
+        4252,
+        4249
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 4252,
+      "top1Score": 0.8559,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "فارتاع السلطان، فركب بنفسه ولحق بالشيخ يترضَّاه ويستدفع به غضب الأمة، وأطلق له أن يأمر بما شاء، وقد أيقن أنه ليس رجل الد",
+      "top1Breakdown": {
+        "proposition": 0.36,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie01",
+      "category": "implicit_emotion",
+      "query": "أين أفر من ضميري الذي استيقظ فجأة يطاردني بزلتي القديمة كلما حاولت الهرب",
+      "accepted": [
+        1876
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 4708,
+      "top1Score": 0.6373,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "وطلب إيجاد المَثَل الأخلاقي لهذه الأمة من شبابها المتعلِّم هو معنى الآية: هَٰذَا بَصَائِرُ لِلنَّاسِ وَهُدًى وَرَحْمَةٌ ",
+      "top1Breakdown": {
+        "proposition": 0.25,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.929,
+        "lexicalCapped": 0,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie02",
+      "category": "implicit_emotion",
+      "query": "أنتظر رسالة منها منذ أسابيع ولا يصلني شيء فيتراكم الغضب فوق الحنين كل يوم",
+      "accepted": [
+        116
+      ],
+      "traps": [],
+      "bestRank": 17,
+      "bestTrapRank": null,
+      "rr": 0.0588,
+      "top1Id": 488,
+      "top1Score": 0.7852,
+      "top1Book": "أوراق الورد",
+      "top1Text": "فليكن ما طاوع مني هو الذي يأبى، وما أحب هو الذي يبغض، ولتأت على الحب غابرة الدهر وآخرة الليالي ولو ترامى بها غضبها إلى ق",
+      "top1Breakdown": {
+        "proposition": 0.287,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.069,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie03",
+      "category": "implicit_emotion",
+      "query": "الطفل الصغير الذي فقد حضن أمه يواجه كل صباح جديد وحيداً خائفاً من الغد",
+      "accepted": [
+        3096
+      ],
+      "traps": [],
+      "bestRank": 3,
+      "bestTrapRank": null,
+      "rr": 0.3333,
+      "top1Id": 3095,
+      "top1Score": 0.7982,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ونهض الصغير ولم ينطق بذات شَفَة؛ نهض يحمل رجولته التي بدأت منذ الساعة!\n\nانتهت — أيها الطفل المسكين — أيامك من الأمِّ؛ هذ",
+      "top1Breakdown": {
+        "proposition": 0.305,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie04",
+      "category": "implicit_emotion",
+      "query": "رحيل من نحب يسرق طعم الأيام حتى تبدو الحياة واقفة لا تمضي بنا إلى الأمام",
+      "accepted": [
+        728
+      ],
+      "traps": [],
+      "bestRank": 20,
+      "bestTrapRank": null,
+      "rr": 0.05,
+      "top1Id": 638,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "كأننا في يوم هجر خالد علينا، فكل ما يأتي بعده من الأيام ميت فيه لا محالة؛ إذ أيام الحب إنما هي بنسبتها إلى الحبيب لا إلى",
+      "top1Breakdown": {
+        "proposition": 0.336,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.056,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie05",
+      "category": "implicit_emotion",
+      "query": "أحياناً يكون التجاهل الظاهري هو القناع الذي يغطي به الإنسان شدة تعلقه",
+      "accepted": [
+        6907
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 3172,
+      "top1Score": 0.558,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال المغازلي: فنمت تلك الليلة وأنا أفكر في صنيع الشيخ، وقد تعلق خاطري به: كيف انقلبت الحال معه، وأي شيء هذا الحال؟ وجعلت",
+      "top1Breakdown": {
+        "proposition": 0.12,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.032,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie06",
+      "category": "implicit_emotion",
+      "query": "أخشى أن تمضي أيامي كلها هباءً كصرخة في الهواء لا تترك وراءها أثراً ولا معنى",
+      "accepted": [
+        6586
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 2996,
+      "top1Score": 0.7948,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال: ومضيتُ على وجهي تتقاذفني البقاع والأمكنة، وأنا أعاني الأرض والسماء، وأخشى الليل والنهار، وأكابد الألم والجوع، حتى د",
+      "top1Breakdown": {
+        "proposition": 0.277,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.023,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.061,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie07",
+      "category": "implicit_emotion",
+      "query": "فقدت الطمأنينة فصار عقلي يركض بين الأشياء والحوادث يفتش عن هدوء هرب من صدري",
+      "accepted": [
+        681
+      ],
+      "traps": [],
+      "bestRank": 16,
+      "bestTrapRank": null,
+      "rr": 0.0625,
+      "top1Id": 860,
+      "top1Score": 0.826,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "قال الراوي: وانهزم الروم عن بلبيس، وارتدُّوا إلى المقوقس في «منف»، وكان وحيُ أرمانوسة في مارية مدة الحصار — وهي نحو الشه",
+      "top1Breakdown": {
+        "proposition": 0.213,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.044,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie08",
+      "category": "implicit_emotion",
+      "query": "قلبي يغلي وأنا أكتب إليك ثم أرى كلامي يصل إليك بارداً بلا جواب ولا صدى",
+      "accepted": [
+        581
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 314,
+      "top1Score": 0.8137,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وإن يكن بهذا القلم شيء مني فما به إلا الضجر مما يمليه قلبي الذي يهابك في رسائله كما يهابك في حبه، فيقذف لقلمي بالكلمة من",
+      "top1Breakdown": {
+        "proposition": 0.311,
+        "relation": 0.019,
+        "stanceNegation": 0.028,
+        "roles": 0.025,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.051,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie09",
+      "category": "implicit_emotion",
+      "query": "المرء يخطط لمستقبله بغرور وكأنه يملي على القدر كيف يسير وفق أوهامه",
+      "accepted": [
+        6311
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6065,
+      "top1Score": 0.6719,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ولا ينفع المرء أنه من الناس إذا لم يكن من نفسه، وهذا لا نفس له أو كأنه لا نفس له؛ إذ لا ثقة به ولا قوة فيه، ولو كان وجهه",
+      "top1Breakdown": {
+        "proposition": 0.254,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.091,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie10",
+      "category": "implicit_emotion",
+      "query": "ما أقسى أن تتحول الذكرى الجميلة إلى باب مهدوم لا يرى منه المرء إلا أنقاض ماضيه",
+      "accepted": [
+        6695
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 6695,
+      "top1Score": 0.8664,
+      "top1Book": "حديث القمر",
+      "top1Text": "ها أنت اليوم يا زينة الآمال كالباب المهدوم بين الماضي الذي كان قصرًا وبين المستقبل الذي هو من أنقاض هذا القصر، فما يرى ا",
+      "top1Breakdown": {
+        "proposition": 0.344,
+        "relation": 0.028,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie11",
+      "category": "implicit_emotion",
+      "query": "من فرط انشغالي بحبها صرت أراها في كل مكان وأحتار أين هي حين تغيب",
+      "accepted": [
+        470
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6859,
+      "top1Score": 0.7264,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "كانت والله قدرًا مقدورًا لو علمتُ كيف تنتهي لاتَّقيت كيف بدأَت، ولكني جئتها وأنا أقدِّر أن أراها كما هي وأدعها كما هي، ف",
+      "top1Breakdown": {
+        "proposition": 0.272,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.082,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ie12",
+      "category": "implicit_emotion",
+      "query": "أتمنى أن تنقشع هذه السحابة السوداء التي خيمت على بصيرتي وحجبت عني ضياء الحياة",
+      "accepted": [
+        6545
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 5755,
+      "top1Score": 0.6929,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ستقرأ في الكتاب وصفَ «الشيخ علي» الذي أسندت إليه الكلام، وجعلته فيما أستوحيه كالخيط من شعاع السماء تهبط عليه تلك المعاني",
+      "top1Breakdown": {
+        "proposition": 0.251,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0.014,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.093,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca01",
+      "category": "consolation_advice",
+      "query": "أحزاني أثقلتني جداً وأشعر أنني أضعف من أن أحتمل كل هذا الهم وحدي",
+      "accepted": [
+        6667
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6916,
+      "top1Score": 0.6465,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "أكتب إليك في أحزاني اضطرارًا أيها الصديق، فأنت الجسم الثاني لروحي وقد هدم ذلك الحب صورتي الأولى فسكنتُ منك لصورتي الثاني",
+      "top1Breakdown": {
+        "proposition": 0.222,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.076,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca02",
+      "category": "consolation_advice",
+      "query": "كيف أجد السكينة حين يشتد عليّ الخوف من الدنيا ومصائبها وتضطرب نفسي؟",
+      "accepted": [
+        2803
+      ],
+      "traps": [],
+      "bestRank": 4,
+      "bestTrapRank": null,
+      "rr": 0.25,
+      "top1Id": 3009,
+      "top1Score": 0.9916,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال أبو عبيد: ونالني روح من الاطمئنان وجدتُ له السكينة في قلبي فنِمْتُ، فإذا الفزع الأكبر الذي لا ينساه من سمع به، فكيف ",
+      "top1Breakdown": {
+        "proposition": 0.384,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.116,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca03",
+      "category": "consolation_advice",
+      "query": "أشعر باليأس من نفسي ومن كثرة ذنوبي، هل ما زال هناك باب للأمل والرجاء؟",
+      "accepted": [
+        1858,
+        2814
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 8371,
+      "top1Score": 0.978,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "وقلما لصِق الشيطانُ بقلبٍ ما لم تكن في هذا القلب مادة من اللذة أو الكآبة، فكلتاهما كيمياءُ الخطيئة، والمعصية، والشك، ولر",
+      "top1Breakdown": {
+        "proposition": 0.304,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.012,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.071,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca04",
+      "category": "consolation_advice",
+      "query": "لم أنل كل ما تمنيته في حياتي فكيف أرضى بنصيبي القليل وأشكر الله عليه؟",
+      "accepted": [
+        524
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 5786,
+      "top1Score": 0.804,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "دخل بعضُ الفقراء على الرشيد العباسي وتاجُه يومئذٍ سبيكةُ العصر الذهبي في تاريخ الإسلام، والإسلام يومئذٍ ترتجفُ به دِفَّت",
+      "top1Breakdown": {
+        "proposition": 0.294,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.014,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca05",
+      "category": "consolation_advice",
+      "query": "ما الذي يعين الفقير والمبتلى حين تضيق به السبل ويغلق الناس دونه الأبواب؟",
+      "accepted": [
+        2858
+      ],
+      "traps": [],
+      "bestRank": 16,
+      "bestTrapRank": null,
+      "rr": 0.0625,
+      "top1Id": 5808,
+      "top1Score": 0.9514,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "ولكن الطائفة من الناس إذا ابتُلِيت بالغنيِّ البخيلِ ابتُلِيتْ منه بالمصيبة التي تأكل المصائب؛ إذ يرون فيه أشياء من معاني",
+      "top1Breakdown": {
+        "proposition": 0.245,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca06",
+      "category": "consolation_advice",
+      "query": "أريد أن أعيش برضا وهدوء بعيداً عن السخط والطمع وحسد الناس على ما بأيديهم",
+      "accepted": [
+        5782
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 5782,
+      "top1Score": 0.8993,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "فَلْيكن الفقر والحسد والطمع والبخل، ولكن برضًا يمنعُ السخط، وسكونٍ يكسر شِرَّةَ النفس، ورِفْقٍ لا يعنَفُ على الحق، واعتد",
+      "top1Breakdown": {
+        "proposition": 0.331,
+        "relation": 0,
+        "stanceNegation": 0.014,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca07",
+      "category": "consolation_advice",
+      "query": "ما هي النعمة الحقيقية التي ينبغي للإنسان أن يكتفي بها ويسعد بوجودها؟",
+      "accepted": [
+        5832
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6327,
+      "top1Score": 0.7232,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "كل ذلك يا بني حكمة وكل ذلك انتخاب، وقد ظفر العلماء في حركات النظام بما سموه «الانتخاب الطبيعي»، وعرفوا أن ذلك سر من أسرا",
+      "top1Breakdown": {
+        "proposition": 0.337,
+        "relation": 0.019,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.017,
+        "completeness": 0.769,
+        "lexicalCapped": 0.082,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca08",
+      "category": "consolation_advice",
+      "query": "قلبي مضطرب بظنون الحياة وأتمنى لو يهدأ ويطفو فيه اطمئنان التوكل على الله",
+      "accepted": [
+        704
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 704,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وما هذا الهدوء ساعة تستقر في جو خافت كهمس التسبيح فتبدو كقلب المؤمن رسب في أعماقه اضطراب الظن بالحياة، وطفا على اطمئنان ",
+      "top1Breakdown": {
+        "proposition": 0.412,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca09",
+      "category": "consolation_advice",
+      "query": "كيف أواسي صديقاً مخلصاً وأؤكد له أن صداقتنا باقية لا تتغير مع الأيام؟",
+      "accepted": [
+        770
+      ],
+      "traps": [],
+      "bestRank": 6,
+      "bestTrapRank": null,
+      "rr": 0.1667,
+      "top1Id": 4364,
+      "top1Score": 0.8372,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "لقد كان الناس في زمننا الماضي أناسًا على حدة، وكانت الآداب حالات عقلية ثابتة لا تتغير ولا يجوز أن تتغير، وكان الأستاذ ال",
+      "top1Breakdown": {
+        "proposition": 0.358,
+        "relation": 0,
+        "stanceNegation": 0.022,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.929,
+        "lexicalCapped": 0.103,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca10",
+      "category": "consolation_advice",
+      "query": "أخاف أن تفشل مساعيّ وأحتاج كلمة تثبّت فؤادي وتبعث فيّ اليقين بالخير",
+      "accepted": [
+        5590
+      ],
+      "traps": [],
+      "bestRank": 57,
+      "bestTrapRank": null,
+      "rr": 0.0175,
+      "top1Id": 6984,
+      "top1Score": 0.7334,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "قالت: وعلى هذا يكون لقولك إني أرجوك معنًى آخر؟ قلت: بل معانٍ عدة منها أني … قالت: وماذا أفهم من أني؟ قلت: أليس فيها ياء ",
+      "top1Breakdown": {
+        "proposition": 0.248,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.71,
+        "lexicalCapped": 0.076,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca11",
+      "category": "consolation_advice",
+      "query": "ما هي اللذة الباقية التي يجدها القلب بعد إيمانه حين يملّ من سفاسف الدنيا؟",
+      "accepted": [
+        6935
+      ],
+      "traps": [],
+      "bestRank": 6,
+      "bestTrapRank": null,
+      "rr": 0.1667,
+      "top1Id": 4143,
+      "top1Score": 0.8883,
+      "top1Book": "وحي القلم — الجزء 3",
+      "top1Text": "وكنا نسمع قرآن الفجر وكأنما مُحيَت الدنيا التي في الخارج من المسجد وبطل باطلها، فلم يبقَ على الأرض إلا الإنسانية الطاهرة",
+      "top1Breakdown": {
+        "proposition": 0.257,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.079,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "ca12",
+      "category": "consolation_advice",
+      "query": "كيف أصفّي نفسي من فتنة شهوات الدنيا وأراها على حقيقتها الترابية الصغيرة؟",
+      "accepted": [
+        3213
+      ],
+      "traps": [],
+      "bestRank": 1,
+      "bestTrapRank": null,
+      "rr": 1,
+      "top1Id": 3213,
+      "top1Score": 1,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "يا أبا عامر؛ إن هذا النظر، الذي وراءه التذكر، الذي وراءه التقوى، التي وراءها الله — هذا وحده هو القوة التي تتناول شهوات ",
+      "top1Breakdown": {
+        "proposition": 0.328,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0.014,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt01",
+      "category": "keyword_traps",
+      "query": "كيف أواجه الشك الذي يقلق قلبي وأعود إلى سكينة الإيمان واليقين؟",
+      "accepted": [
+        704,
+        2803,
+        2893
+      ],
+      "traps": [
+        7251,
+        7382,
+        7729
+      ],
+      "bestRank": 3,
+      "bestTrapRank": null,
+      "rr": 0.3333,
+      "top1Id": 6589,
+      "top1Score": 0.8202,
+      "top1Book": "حديث القمر",
+      "top1Text": "وإذا مس أحدكم الضر لم يرَ بأسًا أن يفكر في الله وأن يرفع إلى السماء عينًا لا تثبت في محجريها من الزيغ والقلق كأنه يتكلم ",
+      "top1Breakdown": {
+        "proposition": 0.265,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.107,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt02",
+      "category": "keyword_traps",
+      "query": "أشعر بالوحدة والغربة الروحية حتى وأنا محاط بالناس في كل مكان",
+      "accepted": [
+        1729,
+        8315
+      ],
+      "traps": [
+        7959,
+        8007
+      ],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 1931,
+      "top1Score": 0.8377,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "قال: وأصبتُه واجمًا يعلوه الحزن، فتعرَّفت إليه، فما أسرع ما ملأ من نفسي وما ملأتُ من نفسه، وكما يَمَّحي الزمانَ بينَ الح",
+      "top1Breakdown": {
+        "proposition": 0.265,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.128,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt03",
+      "category": "keyword_traps",
+      "query": "الرسالة التي تصلني من الحبيب تحمل عطر روحه لا مجرد حبر وورق",
+      "accepted": [
+        300,
+        6878
+      ],
+      "traps": [
+        7303,
+        7226
+      ],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 23,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وساق ابن قتيبة في كتابه: «عيون الأخبار» رسالة منية إلى صاحبها قابوس — وهما من أعلام العشق والأدب — ثم جواب قابوس عليها، ",
+      "top1Breakdown": {
+        "proposition": 0.383,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.878,
+        "lexicalCapped": 0.12,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt04",
+      "category": "keyword_traps",
+      "query": "أبحث عن الحب الحقيقي الذي يجعل للقلب حياة فوق الفقر والغنى",
+      "accepted": [
+        1116,
+        423
+      ],
+      "traps": [
+        10,
+        27,
+        5641
+      ],
+      "bestRank": 3,
+      "bestTrapRank": null,
+      "rr": 0.3333,
+      "top1Id": 104,
+      "top1Score": 1,
+      "top1Book": "أوراق الورد",
+      "top1Text": "لهذا يا عزيزتي، لا تكون الحياة في الحب إلا مادة: وإن النفس قد تجوع وتأكل من جوعها؛ إذ تخلق بإرادتها من الجوع أكلًا فتشبع",
+      "top1Breakdown": {
+        "proposition": 0.305,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.103,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt05",
+      "category": "keyword_traps",
+      "query": "لماذا يصبح الصمت أحياناً أبلغ في التعبير عن الروح من كثرة الكلام؟",
+      "accepted": [
+        748,
+        6574
+      ],
+      "traps": [
+        3892,
+        4876
+      ],
+      "bestRank": 4,
+      "bestTrapRank": 38,
+      "rr": 0.25,
+      "top1Id": 3,
+      "top1Score": 0.936,
+      "top1Book": "أوراق الورد",
+      "top1Text": "أريدها لا تعرفني ولا أعرفها، لا من شيء إلا لأنها تعرفني وأعرفها … تتكلم ساكتة وأرد عليها بسكوتي. صمت ضائع كالعبث، ولكن ل",
+      "top1Breakdown": {
+        "proposition": 0.405,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.088,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt06",
+      "category": "keyword_traps",
+      "query": "الغضب والكبرياء في الحب قد يخفيان خلفهما شدة التعلق والحاجة",
+      "accepted": [
+        119,
+        489
+      ],
+      "traps": [
+        7603,
+        7671
+      ],
+      "bestRank": 41,
+      "bestTrapRank": null,
+      "rr": 0.0244,
+      "top1Id": 2424,
+      "top1Score": 0.9826,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وإذا انتصر الدين والفضيلة والكرامة والعقل والفن، لم يبقَ لخيبة الحب كبيرُ معنى ولا عظيمُ أثر، ويتوغل العاشق في حبه وقد ل",
+      "top1Breakdown": {
+        "proposition": 0.355,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.067,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt07",
+      "category": "keyword_traps",
+      "query": "الفقر لا ينقص من كرامة الإنسان ولا من بطولته أمام شدائد الحياة",
+      "accepted": [
+        1108,
+        2858
+      ],
+      "traps": [
+        5910,
+        5972
+      ],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 2650,
+      "top1Score": 0.9979,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ومن معاني ذلك الفقر العظيم أن خبزَ الشعير هو رمزٌ من رموز الحياة على التحلل من خُلُق الأثرة، والبراءة من هوى الترف؛ ورهن",
+      "top1Breakdown": {
+        "proposition": 0.309,
+        "relation": 0.019,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.126,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt08",
+      "category": "keyword_traps",
+      "query": "أحتاج أن أتعلم الصبر والرضا حين تنزل بي النكبات وتضيق الدنيا",
+      "accepted": [
+        2896,
+        6667
+      ],
+      "traps": [
+        1918,
+        7637
+      ],
+      "bestRank": 31,
+      "bestTrapRank": null,
+      "rr": 0.0323,
+      "top1Id": 2807,
+      "top1Score": 0.9199,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "وتلك الغريزة هي نفسها معنى الرضى بالقدر خيره وشره، وهي تأتي بالتأويل لكل هموم الدنيا، فتضع في النكبات معانيَ شريفة تنزع ",
+      "top1Breakdown": {
+        "proposition": 0.268,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.009,
+        "completeness": 0.929,
+        "lexicalCapped": 0.132,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt09",
+      "category": "keyword_traps",
+      "query": "الحياة الروحية في القلب أعمق من كل ما يصفه العقل وحده بالكلمات",
+      "accepted": [
+        6578,
+        103
+      ],
+      "traps": [
+        7174,
+        7873
+      ],
+      "bestRank": 7,
+      "bestTrapRank": null,
+      "rr": 0.1429,
+      "top1Id": 4024,
+      "top1Score": 0.8935,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قال: هذه هي نكتة النبوغ؛ وفي النبوغ أشياء لا ينكشف تفسيرها، وليس في جهلها مضرَّة على أحد، وجهلٌ لا يضرُّ هو عِلمٌ لا ينف",
+      "top1Breakdown": {
+        "proposition": 0.301,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.116,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt10",
+      "category": "keyword_traps",
+      "query": "المنافق يظهر لك خلاف ما يبطن ويجعل الكذب عادة يبالغ بها في كل شيء",
+      "accepted": [
+        3563,
+        8420
+      ],
+      "traps": [
+        564,
+        4735
+      ],
+      "bestRank": 8,
+      "bestTrapRank": 9,
+      "rr": 0.125,
+      "top1Id": 8428,
+      "top1Score": 0.9056,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "وكل منافق وصاحبه الذي ينافق له، رجلان لا يفهم أحدُهما الآخر، أو تكون بَلادَة الحس قد بلغتْ من أحدهما أنْ يتظاهر بأنه لا ",
+      "top1Breakdown": {
+        "proposition": 0.351,
+        "relation": 0.014,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt11",
+      "category": "keyword_traps",
+      "query": "الكتاب العظيم يبني نفس قارئه ويجعله أكبر مما كان قبل قراءته",
+      "accepted": [
+        5586
+      ],
+      "traps": [
+        7961,
+        8102,
+        7447
+      ],
+      "bestRank": 50,
+      "bestTrapRank": null,
+      "rr": 0.02,
+      "top1Id": 2343,
+      "top1Score": 0.9238,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وإنما أوردنا الكتاب بطوله وعرضه؛ لأننا قرأناه على وجهين؛ فقد نبَّهتْنا عبارة «أكبر عقل أنجبته الطبيعة حتى الآن» إلى أن ف",
+      "top1Breakdown": {
+        "proposition": 0.226,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.878,
+        "lexicalCapped": 0.084,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "kt12",
+      "category": "keyword_traps",
+      "query": "أريد أن أرى جمال الوجود بنور قلبي لا بعين الحس المادي وحدها",
+      "accepted": [
+        968,
+        8248
+      ],
+      "traps": [
+        812,
+        1005
+      ],
+      "bestRank": 22,
+      "bestTrapRank": null,
+      "rr": 0.0455,
+      "top1Id": 921,
+      "top1Score": 0.8472,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "وفي الربيع لا يضيء النور في الأعين وحدَها، ولكن في القلوب أيضًا.\n\nولا ينفذُ الهواء إلى الصدور فقط، ولكن إلى عواطفها كذلك",
+      "top1Breakdown": {
+        "proposition": 0.258,
+        "relation": 0,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0.035,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.066,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk01",
+      "category": "zero_keyword_paraphrase",
+      "query": "تأمل شروق النهار يجعل المرء يحس أن الكون ينصت لرسالة سماوية صامتة",
+      "accepted": [
+        65
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 1003,
+      "top1Score": 0.9228,
+      "top1Book": "وحي القلم — الجزء 1",
+      "top1Text": "إن الكون كله مستقرٌّ بمعانيه الرمزية في النفس الكاملة؛ إذ كانت الروح في ذاتها نورًا، وكان سر كل شيء هو من النور، والشعاع",
+      "top1Breakdown": {
+        "proposition": 0.214,
+        "relation": 0.028,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 1,
+        "lexicalCapped": 0.045,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk02",
+      "category": "zero_keyword_paraphrase",
+      "query": "حين تضطهد الهموم صدورنا فهي تصقل أرواحنا وتمنعنا من أن نتحول إلى أجساد فارغة",
+      "accepted": [
+        193
+      ],
+      "traps": [],
+      "bestRank": 48,
+      "bestTrapRank": null,
+      "rr": 0.0208,
+      "top1Id": 6634,
+      "top1Score": 0.7358,
+      "top1Book": "حديث القمر",
+      "top1Text": "إني أرى الذين لا يعرفون جمال الطبيعة ولا يفقهون حديثها يتخيلونها أبدًا باكية؛ لأنهم من لواعج الهموم بحيث صارت الدموع أسر",
+      "top1Breakdown": {
+        "proposition": 0.162,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.088,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk03",
+      "category": "zero_keyword_paraphrase",
+      "query": "كلما قسا البلاء علينا كان في حقيقته تربية لطيفة تزيدنا صلابة ورحابة",
+      "accepted": [
+        221
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 5851,
+      "top1Score": 0.8226,
+      "top1Book": "كتاب المساكين",
+      "top1Text": "على أني إن كنتُ لم أُحسن وصفَ الرجل أو كنتُ لم أبلُغْ في وصفه؛ فذلك لأن هذه الحقيقة في هذا القلم كالثمر الحلو في العود ا",
+      "top1Breakdown": {
+        "proposition": 0.29,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.065,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk04",
+      "category": "zero_keyword_paraphrase",
+      "query": "الثراء الفعلي لا يقاس بما نملك من عملات بل بما احتملناه من جراح وكفاح",
+      "accepted": [
+        1108
+      ],
+      "traps": [],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 6952,
+      "top1Score": 0.8476,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "وإذا رحم الله إنسانًا من هذا الحب ومن التعلق بالجمال، كدَّر طينته وأغلظ على نفسه بمواد ثقيلة من هموم الحياة وأكدار العيش",
+      "top1Breakdown": {
+        "proposition": 0.225,
+        "relation": 0.019,
+        "stanceNegation": 0.019,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.026,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk05",
+      "category": "zero_keyword_paraphrase",
+      "query": "لا قيمة للكارثة بذاتها وإنما أثرها كله في كيفية تعامل دواخلنا معها",
+      "accepted": [
+        6233
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 508,
+      "top1Score": 0.6587,
+      "top1Book": "أوراق الورد",
+      "top1Text": "وإنما قيمة الأشياء بما فيها من أثر القلب أو بما لها في القلب من الأثر، ولرب شيء تافه لا خطر له ولا غناء فيه، ثم يكون في ",
+      "top1Breakdown": {
+        "proposition": 0.14,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.929,
+        "lexicalCapped": 0.14,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk06",
+      "category": "zero_keyword_paraphrase",
+      "query": "مشاركة متألم لمتألم مثله تغني الطرفين وتخفف وطأة الشقاء عنهما",
+      "accepted": [
+        5819
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 669,
+      "top1Score": 0.8559,
+      "top1Book": "أوراق الورد",
+      "top1Text": "قال: إنه يقول عندئذ: تباركت يا رب! أنا الجبار المالئ ثلاثة أرباع الأرض، قد آلمتني دمعة محب متألم؛ فهل هو يحمل ثلاثة أربا",
+      "top1Breakdown": {
+        "proposition": 0.234,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.101,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk07",
+      "category": "zero_keyword_paraphrase",
+      "query": "حين يفيض الشعور داخل الصدر يعجز النطق وتتكفل العين بالإفصاح عنه",
+      "accepted": [
+        667
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 7001,
+      "top1Score": 0.7492,
+      "top1Book": "رسائل الأحزان",
+      "top1Text": "واللغات تعجز أحيانًا بما نُحَملها فلا تُحسن التعبير إذا كانت العاطفة قويةً مهتاجةً، وقد نشبت فيَّ عاطفة أخرى مثلها، فإذا",
+      "top1Breakdown": {
+        "proposition": 0.233,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0,
+        "completeness": 0.769,
+        "lexicalCapped": 0.127,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk08",
+      "category": "zero_keyword_paraphrase",
+      "query": "الضوء النقي لا يتلوث حتى لو أُشعل وسط بيئة فاسدة أو قذرة",
+      "accepted": [
+        4469
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 3373,
+      "top1Score": 0.4338,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "قلت: «إن لنا عِلْمًا يسمونه «علم النفس»، لم يقع لعلمائكم، وقد صحَّ عندي من هذا العلم أن الرجل طائش الغريزة مجنونها، وأن ",
+      "top1Breakdown": {
+        "proposition": 0.265,
+        "relation": 0.019,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.053,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk09",
+      "category": "zero_keyword_paraphrase",
+      "query": "التكرار المتواصل للفشل يدرب المرء على توقع الخسران ببرود وسخرية",
+      "accepted": [
+        8298
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 6653,
+      "top1Score": 0.472,
+      "top1Book": "حديث القمر",
+      "top1Text": "وليست كل الهموم التي تصيب الإنسان مما يلوي بها القَدَر عليه؛ فإن من ذلك سيئات يجنيها الإنسان على نفسه بسوء الخوف من الله",
+      "top1Breakdown": {
+        "proposition": 0.206,
+        "relation": 0,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0.102,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk10",
+      "category": "zero_keyword_paraphrase",
+      "query": "الابتعاد عن ملذات البدن يجلب السكون ويجفف موارد الكرب",
+      "accepted": [
+        6047
+      ],
+      "traps": [],
+      "bestRank": null,
+      "bestTrapRank": null,
+      "rr": 0,
+      "top1Id": 8518,
+      "top1Score": 0.6155,
+      "top1Book": "السحاب الأحمر",
+      "top1Text": "واستودعتنا الله واستودعناك؛ فاشتبكت دموعٌ في دموع، وما حسبنا أن أرواحنا تقيم من ذلك مناحتها قبل الفراق الأبدي.",
+      "top1Breakdown": {
+        "proposition": 0.245,
+        "relation": 0,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.929,
+        "lexicalCapped": 0,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk11",
+      "category": "zero_keyword_paraphrase",
+      "query": "مواجهة الأزمات بالسكينة والثبات أجدى بكثير من الضجيج والانفعال",
+      "accepted": [
+        3435
+      ],
+      "traps": [],
+      "bestRank": 15,
+      "bestTrapRank": null,
+      "rr": 0.0667,
+      "top1Id": 2712,
+      "top1Score": 0.935,
+      "top1Book": "وحي القلم — الجزء 2",
+      "top1Text": "ولكن الإسلام يقرِّر ثبات الخُلُق ويُوجبه ويُنشئ النفس عليه، ويجعله في حياطة المجتمع وحراسته؛ لأن هناك حدودًا في الإنساني",
+      "top1Breakdown": {
+        "proposition": 0.361,
+        "relation": 0.014,
+        "stanceNegation": 0,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.013,
+        "completeness": 0.769,
+        "lexicalCapped": 0.065,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    },
+    {
+      "id": "zk12",
+      "category": "zero_keyword_paraphrase",
+      "query": "عقل الإنسان الحقيقي أداة تصهر الفوضى والوجع لتصنع منها اتزاناً وبصيرة",
+      "accepted": [
+        2420
+      ],
+      "traps": [],
+      "bestRank": 2,
+      "bestTrapRank": null,
+      "rr": 0.5,
+      "top1Id": 6671,
+      "top1Score": 0.8226,
+      "top1Book": "حديث القمر",
+      "top1Text": "ويحي! كيف ترامت بي شجون الحديث أيها القمر الضاحك الطروب حتى جعلتُ غبار الأرض بيني وبينك، بل غبار الأرجل في طريق السابلة؟",
+      "top1Breakdown": {
+        "proposition": 0.259,
+        "relation": 0.014,
+        "stanceNegation": 0.028,
+        "roles": 0,
+        "metaphor": 0,
+        "responseFit": 0.026,
+        "completeness": 0.769,
+        "lexicalCapped": 0.02,
+        "penalties": {
+          "causal": 0,
+          "negation": 0,
+          "roleFlip": 0,
+          "polemic": 0,
+          "total": 0,
+          "keywordTrap": 0,
+          "honorific": 0
+        }
+      }
+    }
+  ]
+}

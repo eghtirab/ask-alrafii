@@ -136,7 +136,7 @@ def load_v2_baseline_from_git():
     docs0 = np.frombuffer(docs_raw, dtype=np.int8).reshape(meta['documents'], D_GEN).astype(np.float32) / 127.0
     return W0, idf0, normalize_dense_rows(docs0)
 
-def train_subspace(X_q, X_doc, targets, W_init, epochs, batch_size, base_lr, tau, anchor_reg=0.0, wd=0.0, docs_prior=None, coalign=0.0, rng=None):
+def train_subspace(X_q, X_doc, targets, W_init, epochs, batch_size, base_lr, tau, anchor_reg=0.0, wd=0.0, docs_prior=None, coalign=0.0, hard_negs=None, hn_weight=0.0, rng=None):
     W = W_init.copy()
     m_adam = np.zeros_like(W)
     v_adam = np.zeros_like(W)
@@ -190,10 +190,37 @@ def train_subspace(X_q, X_doc, targets, W_init, epochs, batch_size, base_lr, tau
             if docs_prior is not None and coalign > 0:
                 g_dhat = g_dhat + (coalign / B) * (d_hat - docs_prior[b_targets])
 
+            # Explicit Hard-Negative Margin Contrastive Loss (pushes keyword-traps away!)
+            grad_hn = None
+            if hard_negs is not None and hn_weight > 0:
+                b_hn = hard_negs[b_idx]
+                valid = b_hn >= 0
+                if valid.any():
+                    v_rows = np.where(valid)[0]
+                    hn_ids = b_hn[v_rows]
+                    xhn = X_doc[hn_ids]
+                    uhn = xhn @ W
+                    nhn = np.linalg.norm(uhn, axis=1, keepdims=True) + 1e-8
+                    hn_hat = uhn / nhn
+                    sim_pos = (q_hat[v_rows] * d_hat[v_rows]).sum(axis=1)
+                    sim_neg = (q_hat[v_rows] * hn_hat).sum(axis=1)
+                    margin_viol = (0.28 + sim_neg - sim_pos) > 0
+                    if margin_viol.any():
+                        mv_idx = np.where(margin_viol)[0]
+                        rows_m = v_rows[mv_idx]
+                        scale_hn = hn_weight / B
+                        g_qhat[rows_m] += scale_hn * (hn_hat[mv_idx] - d_hat[rows_m])
+                        g_dhat[rows_m] -= scale_hn * q_hat[rows_m]
+                        g_hnhat = scale_hn * q_hat[rows_m]
+                        g_uhn = (g_hnhat - (g_hnhat * hn_hat[mv_idx]).sum(axis=1, keepdims=True) * hn_hat[mv_idx]) / nhn[mv_idx]
+                        grad_hn = np.asarray(xhn[mv_idx].T @ g_uhn, dtype=np.float32)
+
             g_uq = (g_qhat - (g_qhat * q_hat).sum(axis=1, keepdims=True) * q_hat) / nq
             g_ud = (g_dhat - (g_dhat * d_hat).sum(axis=1, keepdims=True) * d_hat) / nd
 
             grad = np.asarray(xq.T @ g_uq + xd.T @ g_ud, dtype=np.float32)
+            if grad_hn is not None:
+                grad += grad_hn
             if anchor_reg > 0:
                 grad += anchor_reg * (W - W_init)
             if wd > 0:
@@ -234,7 +261,20 @@ def main():
             parts.extend(c.get('causals', []))
             card_texts[cid] = ' '.join(parts)
 
-    print(f'Tokenizing {N} passages & meaning cards...', flush=True)
+    prop_path = ROOT / 'tools' / 'propositions-full.jsonl'
+    if prop_path.exists():
+        with open(prop_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                pr = json.loads(line)
+                pid = pr['id']
+                extra_p = []
+                if pr.get('frame'): extra_p.append(pr['frame'])
+                if pr.get('speechAct'): extra_p.append(pr['speechAct'])
+                extra_p.extend(pr.get('offers', []))
+                if extra_p:
+                    card_texts[pid] = (card_texts[pid] + ' ' + ' '.join(extra_p)).strip()
+
+    print(f'Tokenizing {N} passages & meaning cards + propositions...', flush=True)
     text_toks = [student_tokens(c['text']) if not c.get('excluded') else [] for c in chunks]
     card_toks = [student_tokens(card_texts[i] + ' ' + (chunks[i].get('chapter') or '')) if not chunks[i].get('excluded') else [] for i in range(N)]
 
@@ -246,6 +286,7 @@ def main():
     rng = np.random.default_rng(20261225)
     q_toks = []
     q_targets = []
+    q_hns = []
 
     # 1) Passage spans & halves
     span_count = 0
@@ -255,6 +296,7 @@ def main():
             st = int(rng.integers(0, len(toks) - n + 1))
             q_toks.append(toks[st:st + n])
             q_targets.append(i)
+            q_hns.append(-1)
             span_count += 1
 
     # 2) Natural Al-Rafii same-chapter thematic neighbor pairs
@@ -266,6 +308,7 @@ def main():
             if len(text_toks[i]) >= 8 and len(text_toks[i + 1]) >= 8:
                 q_toks.append(text_toks[i][:45])
                 q_targets.append(i + 1)
+                q_hns.append(-1)
                 neighbor_count += 1
 
     # 3) Diverse generated literary queries across all 8 styles
@@ -284,11 +327,70 @@ def main():
                     toks = kept
             q_toks.append(toks)
             q_targets.append(row['id'])
+            q_hns.append(-1)
             lit_count += 1
 
-    print(f'Building query sparse matrix: {len(q_toks)} pairs (spans={span_count}, neighbors={neighbor_count}, literary={lit_count})...', flush=True)
+    # 4) Proposition-level triplets (zero-keyword paraphrases, colloquial, metaphor) + mined hard negatives!
+    prop_count = 0
+    trip_path = ROOT / 'tools' / 'proposition-training-triplets.jsonl'
+    if trip_path.exists():
+        trip_rows = []
+        with open(trip_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                trip_rows.append(json.loads(line))
+        rng.shuffle(trip_rows)
+        # Only include collision-free unique paraphrases (zero_keyword + metaphor_abstract)
+        # so InfoNCE never gets false negatives from identical template queries!
+        seen_prop_q = set()
+        for row in trip_rows:
+            if row.get('style') not in ('zero_keyword', 'metaphor_abstract'):
+                continue
+            q_key = row['q'].strip()
+            if q_key in seen_prop_q:
+                continue
+            toks = student_tokens(q_key)
+            if len(toks) >= 3:
+                seen_prop_q.add(q_key)
+                hns = row.get('hard_negs') or []
+                q_toks.append(toks)
+                q_targets.append(row['pos'])
+                q_hns.append(hns[0] if hns else -1)
+                prop_count += 1
+
+    # 5) LLM-distilled propositions (offline teacher only, zero runtime API):
+    # each row {id, proposition, paraphrases[4]} -> proposition + paraphrases as
+    # zero-keyword queries targeting the span. Benchmark gold ids are excluded
+    # upstream during distillation; re-check here as a guard.
+    llm_count = 0
+    llm_path = ROOT / 'tools' / 'llm-distilled-propositions.jsonl'
+    excl_path = ROOT / 'tools' / 'distill' / 'excluded-ids.json'
+    excluded_ids = set(json.loads(excl_path.read_text(encoding='utf-8'))) if excl_path.exists() else set()
+    if llm_path.exists():
+        seen_llm_q = set()
+        with open(llm_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                if row['id'] in excluded_ids:
+                    continue
+                for q in [row.get('proposition', '')] + list(row.get('paraphrases') or []):
+                    q_key = q.strip()
+                    if not q_key or q_key in seen_llm_q:
+                        continue
+                    toks = student_tokens(q_key)
+                    if len(toks) >= 3:
+                        seen_llm_q.add(q_key)
+                        q_toks.append(toks)
+                        q_targets.append(row['id'])
+                        q_hns.append(-1)
+                        llm_count += 1
+
+    print(f'Building query sparse matrix: {len(q_toks)} pairs (spans={span_count}, neighbors={neighbor_count}, literary={lit_count}, prop_triplets={prop_count}, llm_distilled={llm_count})...', flush=True)
     X_q = normalize_sparse_rows(build_sparse(q_toks, idf))
     targets = np.asarray(q_targets, dtype=np.int32)
+    hard_negs = np.asarray(q_hns, dtype=np.int32)
     M = len(targets)
 
     # Subspace 1 (64 dims): General-Arabic co-aligned contrastive refinement
@@ -296,7 +398,7 @@ def main():
     W_gen = train_subspace(
         X_q, X_doc_gen, targets, W_gen0,
         epochs=4, batch_size=512, base_lr=0.0028, tau=0.09,
-        anchor_reg=0.0045, docs_prior=docs0, coalign=0.35, rng=rng
+        anchor_reg=0.0045, docs_prior=docs0, coalign=0.36, hard_negs=hard_negs, hn_weight=0.18, rng=rng
     )
 
     # Subspace 2 (32 dims): Pure Al-Rafii Literary & Meaning-Card InfoNCE subspace (zero E5 constraint!)
@@ -309,7 +411,7 @@ def main():
     W_lit = train_subspace(
         X_q, X_doc_lit, targets, W_lit0,
         epochs=6, batch_size=512, base_lr=0.009, tau=0.10,
-        anchor_reg=0.0005, wd=0.0008, rng=rng
+        anchor_reg=0.0005, wd=0.0008, hard_negs=hard_negs, hn_weight=0.75, rng=rng
     )
 
     # Match column energy between subspaces before concatenating into 96 dims

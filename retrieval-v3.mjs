@@ -1,11 +1,74 @@
-// Offline two-stage hybrid semantic retriever with Meaning Cards, Al-Rafii Concept Network
-// (antonymy, causality, gradation), and Holistic Meaning Reranker. Zero API, 100% in-browser.
+// Offline two-stage Proposition-Level Semantic Retriever (v5) with:
+// - Structured Proposition Representation (PropositionIndex + analyzeProposition)
+// - Meaning Cards & Al-Rafii Concept Network (antonymy, causality, gradation)
+// - Capped & Meaning-Gated BM25 (keywords alone can NEVER top results)
+// - Explicit Hard Penalties (negation flip, role reversal, causal inversion, polemic mismatch, keyword trap)
+// - Stage-2 Proposition-to-Proposition Reranker + Optional Debug Breakdown.
+// Zero external APIs, 100% in-browser.
+
 import { analyze, normalize } from './engine.mjs';
 import {
   ANTONYM_PAIRS, CAUSAL_EDGES, GRADATION_CHAINS,
   METAPHOR_MOTIFS, SITUATIONS,
   popcount32, expandThesaurus
 } from './rafii-network.mjs';
+import {
+  analyzeProposition, PropositionIndex, stripHonorifics,
+  SPEECH_ACTS, PROP_FRAMES, PROP_METAPHORS, RESPONSE_TYPES
+} from './proposition-engine.mjs';
+import { studentTokens, fnv1a } from './student.mjs';
+
+// Compact hashed TF-IDF index over offline LLM-distilled propositions +
+// paraphrases (plain-language meaning of every span). Query text is compared
+// directly with that meaning text: visitor wording matches paraphrase wording
+// even when it shares no word with al-Rafi'i's original. Zero runtime API.
+export class DistilledIndex {
+  constructor(meta, bytes) {
+    if (!meta || meta.version !== 1 || bytes.byteLength !== meta.features + meta.documents * meta.topk * 3) {
+      throw Error('Invalid distilled index');
+    }
+    this.N = meta.documents;
+    this.H = meta.features;
+    this.topk = meta.topk;
+    this.bytes = new Uint8Array(bytes);
+    this.idf = Float32Array.from(this.bytes.subarray(0, this.H), v => v / 255);
+  }
+
+  score(q) {
+    const toks = studentTokens(q);
+    const qf = new Map();
+    let prev = null;
+    for (const w of toks) {
+      const i = fnv1a('w:' + w) & (this.H - 1);
+      qf.set(i, (qf.get(i) || 0) + 1);
+      if (prev) {
+        const j = fnv1a('b:' + prev + ' ' + w) & (this.H - 1);
+        qf.set(j, (qf.get(j) || 0) + 0.6);
+      }
+      prev = w;
+    }
+    let norm = 0;
+    for (const [i, tf] of qf) {
+      const w = (1 + Math.log(tf)) * this.idf[i];
+      qf.set(i, w);
+      norm += w * w;
+    }
+    norm = Math.sqrt(norm) || 1;
+    const scores = new Float32Array(this.N);
+    const b = this.bytes;
+    for (let d = 0; d < this.N; d++) {
+      let off = this.H + d * this.topk * 3, acc = 0;
+      for (let k = 0; k < this.topk; k++, off += 3) {
+        const w = b[off + 2];
+        if (!w) continue;
+        const qw = qf.get(b[off] | (b[off + 1] << 8));
+        if (qw) acc += qw * w / 255;
+      }
+      scores[d] = acc / norm;
+    }
+    return scores;
+  }
+}
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
@@ -91,7 +154,6 @@ export class MeaningCardIndex {
     }
   }
 
-  // Score all N passages against query's weighted concept profile + concept network propagation
   scoreConcepts(analysis) {
     const scores = new Float32Array(this.N);
     if (!analysis.concepts.length) return scores;
@@ -104,7 +166,6 @@ export class MeaningCardIndex {
       qTotal += w;
     }
 
-    // Concept-network propagation along antonymy, causality, and gradation edges
     if (analysis.relationMask & (1 << 1)) {
       for (const [a, b] of ANTONYM_PAIRS) {
         if (qWeights[a] > 0 && qWeights[b] === 0) qWeights[b] = 0.24 * qWeights[a];
@@ -147,7 +208,7 @@ const GENERAL_CONCEPTS = new Set([
 ]);
 
 export class OfflineRetriever {
-  constructor(engine, student = null, meaningCards = null) {
+  constructor(engine, student = null, meaningCards = null, propositions = null, distilled = null) {
     this.engine = engine;
     this.student = student?.N === engine.N ? student : null;
     this.N = engine.N;
@@ -157,6 +218,21 @@ export class OfflineRetriever {
         ? meaningCards
         : new MeaningCardIndex(meaningCards.meta, meaningCards.bytes);
       if (this.cards.N !== this.N) this.cards = null;
+    }
+    this.props = null;
+    if (propositions) {
+      this.props = propositions instanceof PropositionIndex
+        ? propositions
+        : new PropositionIndex(propositions.meta, propositions.bytes);
+      if (this.props.N !== this.N) this.props = null;
+    }
+    this.distilled = null;
+    this.distilledWeight = 0.10;
+    if (distilled) {
+      this.distilled = distilled instanceof DistilledIndex
+        ? distilled
+        : new DistilledIndex(distilled.meta, distilled.bytes);
+      if (this.distilled.N !== this.N) this.distilled = null;
     }
 
     this.quality = new Float32Array(this.N);
@@ -175,8 +251,9 @@ export class OfflineRetriever {
     }
   }
 
-  rank(q, { limit = 60, feedbackEnabled = true, weights = null, guideId = null, exclude = [] } = {}) {
+  rank(q, { limit = 60, feedbackEnabled = true, weights = null, guideId = null, exclude = [], debug = false } = {}) {
     const a = analyze(q);
+    const qProp = analyzeProposition(q, { concepts: a.concepts });
     const extra = a.allusionTerms || [];
     const text = extra.length ? q + ' ' + extra.join(' ') : q;
     if (!a.terms.length && !a.concepts.length) {
@@ -197,19 +274,28 @@ export class OfflineRetriever {
     const sem = rel(sm?.scores);
     const allSem = extra.length ? this.student?.score(text) : null;
     const semExtra = allSem ? rel(allSem.scores) : null;
-    // Query-to-Meaning-Card dual matching: encode query's inferred concepts + metaphors + situations
-    const thes = expandThesaurus(a.terms, 6);
+
+    // Proposition + Meaning-Card + Thesaurus dual matching (enables zero-keyword semantic recall!)
+    const thes = expandThesaurus(a.terms, 8);
+    const propFrameName = qProp.frameId !== 255 ? PROP_FRAMES[qProp.frameId]?.name : '';
+    const propMetTargets = PROP_METAPHORS
+      .filter((_, k) => qProp.metaphorMask & (1 << k))
+      .map(x => x.targetConcept);
     const qCardParts = [
+      propFrameName,
+      SPEECH_ACTS[qProp.speechAct],
       ...a.concepts.slice(0, 4).map(c => c.name),
+      ...propMetTargets,
       ...METAPHOR_MOTIFS.filter((_, k) => a.metaphorMask & (1 << k)).map(x => x[0]),
       ...SITUATIONS.filter((_, k) => k !== 11 && (a.situationMask & (1 << k))).slice(0, 2),
       ...thes
-    ];
+    ].filter(Boolean);
     const qCardText = qCardParts.join(' ');
     const semCard = qCardText && this.student ? rel(this.student.score(qCardText)?.scores) : null;
 
     const cardScores = this.cards ? this.cards.scoreConcepts(a) : null;
     const cardRel = cardScores ? rel(cardScores) : null;
+    const distRel = this.distilled ? rel(this.distilled.score(q)) : null;
 
     const clauses = a.clauses;
     const sub = clauses.map(c => rel(this.student?.score(c)?.scores));
@@ -221,18 +307,20 @@ export class OfflineRetriever {
       for (const [i] of this.engine.post.get(w)) cov[i] += value;
     }
 
-    // High-precision pseudo-relevance feedback
+    // High-precision pseudo-relevance feedback (strictly excluding polemics for personal queries)
     const seeds = [];
+    const qIsPolemic = !!(qProp.roles & (1 << 14));
     if (this.student && feedbackEnabled && known.length >= 2) {
       const anchor = top(lex, 32).sort((x, y) =>
-        (0.45 * lex[y] + 0.30 * cov[y] + 0.25 * (b[y]?.concept || 0)) -
-        (0.45 * lex[x] + 0.30 * cov[x] + 0.25 * (b[x]?.concept || 0))
+        (0.40 * lex[y] + 0.30 * cov[y] + 0.30 * (b[y]?.concept || 0)) -
+        (0.40 * lex[x] + 0.30 * cov[x] + 0.30 * (b[x]?.concept || 0))
       );
       for (const i of anchor) {
         if (seeds.length >= 4) break;
         if (this.engine.data.chunks[i].excluded) continue;
-        if (lex[i] < 0.60 || cov[i] < 0.42) continue;
-        if (a.concepts.length >= 2 && (b[i]?.concept || 0) < 0.32) continue;
+        if (!qIsPolemic && this.props && (this.props.roles[i] & (1 << 14))) continue;
+        if (lex[i] < 0.62 || cov[i] < 0.44) continue;
+        if (a.concepts.length >= 2 && (b[i]?.concept || 0) < 0.35) continue;
         if (seeds.some(([j]) => overlap(this.engine.docs[i], this.engine.docs[j]) > 0.5)) continue;
         seeds.push([i, lex[i] * cov[i]]);
       }
@@ -243,7 +331,7 @@ export class OfflineRetriever {
     const specificCount = a.concepts.filter(c => !GENERAL_CONCEPTS.has(c.name)).length;
     const qnorm = normalize(q);
     const socialLoneliness = /وحد[هة]|وحش|عزل|وحيد|اغتراب|غرب[هة]/.test(qnorm) && /الناس|الاهل|الاصدقاء|الزحام|الجموع|من حولي|حولي/.test(qnorm);
-    const isLiteraryCriticismQuery = !!(a.situationMask & (1 << 11));
+    const queryHasSalamNotHonorific = /(?:^|\s)سلام(?:ا|\s|$)/.test(qnorm) && !/عليه\s+(?:الصلا[ةه]\s+و)?السلام/.test(qnorm);
 
     const values = new Float32Array(this.N);
     const evidence = new Array(this.N);
@@ -253,28 +341,37 @@ export class OfflineRetriever {
       const co = old?.concept || 0;
       const st = sem?.[i] || 0;
       const stx = semExtra?.[i] ?? st;
+      const stCard = semCard?.[i] ?? st;
       const lr = lex[i];
       const cv = cov[i];
       const prior = old?.score || 0;
       const mc = cardRel?.[i] || 0;
+      const ds = distRel?.[i] || 0;
       const hasSem = !!sem;
 
-      const w = weights || (hasSem
-        ? (this.cards ? [0.32, 0.18, 0.27, 0.08, 0.08, 0.07] : [0.34, 0.19, 0.29, 0.08, 0.10, 0])
-        : (this.cards ? [0, 0.30, 0.38, 0.15, 0.08, 0.09] : [0, 0.34, 0.43, 0.16, 0.07, 0]));
-
-      const stCard = semCard?.[i] ?? st;
+      // Blend direct semantic + allusion + proposition-card/thesaurus semantic (boosts zero-keyword recall!)
       const stBlended = extra.length
-        ? (0.62 * st + 0.24 * stx + 0.14 * stCard)
-        : (0.86 * st + 0.14 * stCard);
-      let score = w[0] * stBlended
-        + w[1] * lr
-        + w[2] * prior
-        + w[3] * cv
-        + w[4] * co
-        + (w[5] || 0) * mc;
+        ? (0.54 * st + 0.24 * stx + 0.22 * stCard)
+        : (0.78 * st + 0.22 * stCard);
 
-      if (fb) score = 0.90 * score + 0.10 * fb[i];
+      // Meaning-gated & capped BM25: keywords alone can NEVER lift an unrelated passage!
+      const meaningSupport = Math.max(stBlended, co, mc, ds);
+      const lexGate = meaningSupport < 0.32 ? (meaningSupport / 0.32) : 1.0;
+      const cappedLex = Math.min(0.14, 0.14 * lr * lexGate);
+
+      const w = weights || (hasSem
+        ? (this.cards ? [0.36, 0.25, 0.07, 0.09, 0.09] : [0.40, 0.27, 0.07, 0.12, 0])
+        : (this.cards ? [0, 0.38, 0.14, 0.12, 0.14] : [0, 0.44, 0.16, 0.14, 0]));
+
+      let score = w[0] * stBlended
+        + cappedLex
+        + w[1] * prior
+        + w[2] * cv * lexGate
+        + w[3] * co
+        + (w[4] || 0) * mc
+        + (distRel ? this.distilledWeight * ds : 0);
+
+      if (fb) score = 0.91 * score + 0.09 * fb[i];
       if (guide) score = 0.72 * score + 0.28 * guide[i];
 
       let whole = 0;
@@ -284,16 +381,20 @@ export class OfflineRetriever {
         score = 0.88 * score + 0.12 * (specificCount >= 3 && co > 0.75 ? Math.max(whole, 0.65 * co) : whole);
       }
 
-      if (specificCount >= 3) score += 0.18 * Math.pow(co, 3);
-      else if (specificCount === 2) score += 0.09 * Math.pow(co, 3);
+      if (specificCount >= 3) score += 0.16 * Math.pow(co, 3);
+      else if (specificCount === 2) score += 0.08 * Math.pow(co, 3);
 
-      if (cv >= 0.66 && known.length >= 3 && lr >= 0.72) score += 0.045 * cv;
-      if (a.concepts.length >= 2 && co < 0.24 && cv < 0.32 && mc < 0.28) score *= 0.85;
+      if (a.concepts.length >= 2 && co < 0.22 && cv < 0.30 && mc < 0.25 && stCard < 0.50) score *= 0.85;
+
+      // Fast Stage-1 polemic suppression so genuine personal quotes enter top-180 pool!
+      if (!qIsPolemic && this.props && (this.props.roles[i] & (1 << 14))) {
+        score *= 0.76;
+      }
 
       if (/وحده|وحدة|وحش|عزل|وحيد|اغتراب/.test(qnorm)) {
         const txt = normalize(this.engine.data.chunks[i].text);
         if (/وحد[هة]/.test(txt) && /قصيد|الشعر|ذهن|الفكر|الامه|الامة|المجتمع|الادب|مستشرق/.test(txt) && !/عزل|وحش|وحيد|اغتراب|غرب[هة]|غريب|انفراد/.test(txt)) {
-          score *= 0.58;
+          score *= 0.52;
         }
         if (socialLoneliness) {
           const lonely = /وحد[هة]|عزل|وحش|وحيد|اغتراب|غرب[هة]|انفراد/.test(txt);
@@ -305,14 +406,17 @@ export class OfflineRetriever {
 
       score *= this.quality[i];
       if (this.engine.data.chunks[i].excluded) score = 0;
-      values[i] = score; // Never clamp prematurely so ties cannot happen!
+      values[i] = score;
       evidence[i] = {
         id: i,
         score,
         semantic: sm?.scores[i] ?? null,
+        stBlended,
+        cappedLex,
         coverage: cv,
         concept: co,
         card: cardScores?.[i] ?? null,
+        distilled: ds,
         lexical: lr,
         whole,
         latent: old?.latent ?? null,
@@ -321,71 +425,70 @@ export class OfflineRetriever {
       };
     }
 
-    // Stage 2: Holistic Meaning Reranker over top-160 candidates (density-normalized F1, no clamping ties)
-    const topPool = top(values, 160);
+    // Stage 2: Proposition-to-Proposition Reranker over top-180 candidates with Explicit Hard Penalties
+    const topPool = top(values, 180);
     const poolSet = new Set(topPool);
     const qSitMask = a.situationMask & ~(1 << 11);
 
     for (const i of topPool) {
       if (this.engine.data.chunks[i].excluded) continue;
       let bonus = 0;
+      let hardPenalty = 0;
       let mult = 1.0;
 
-      // 0) Holistic Multi-Facet Coherence: reward passages covering the WHOLE query (all facets + semantic + card)
+      // Proposition comparison
+      const cmp = this.props ? this.props.compare(qProp, i) : null;
+      let keywordTrapPen = 0;
+      let honorificPen = 0;
+
+      if (cmp) {
+        bonus += 0.062 * cmp.propScore;
+        bonus += 0.028 * cmp.relScore;
+        bonus += 0.028 * cmp.stanceScore;
+        bonus += 0.025 * cmp.roleScore;
+        bonus += 0.035 * cmp.metaphorScore;
+        bonus += 0.026 * cmp.responseScore;
+
+        hardPenalty += cmp.penalties.total;
+
+        // Explicit Keyword-Trap Penalty: high lexical overlap WITHOUT proposition/meaning alignment!
+        if (evidence[i].lexical >= 0.65 && cmp.propScore < 0.20 && evidence[i].concept < 0.28 && (sem?.[i] || 0) < 0.58) {
+          keywordTrapPen = 0.16;
+          hardPenalty += keywordTrapPen;
+        }
+
+        // Honorific false-hit guard (e.g. "عليه السلام" hijacking "سلام")
+        if (queryHasSalamNotHonorific) {
+          const rawTxt = this.engine.data.chunks[i].text;
+          if (/عليه(?:ما|م)?\s+(?:الصلا[ةه]\s+و)?السلام/.test(rawTxt) && !/(?:^|\s)سلام/.test(stripHonorifics(rawTxt))) {
+            honorificPen = 0.24;
+            hardPenalty += honorificPen;
+          }
+        }
+
+        // Complete proposition unit modulation (prefers self-contained complete thoughts)
+        mult *= 0.95 + 0.07 * cmp.completeness;
+      }
+
+      // Holistic Multi-Facet Coherence from Meaning Cards & Concept Network
       if (specificCount >= 2) {
         const co = evidence[i].concept;
         const mc = evidence[i].card || 0;
         const sv = sem?.[i] || 0;
         if (co >= 0.72 && (mc >= 0.25 || sv >= 0.50)) {
-          bonus += 0.055 * co * co;
-        } else if (co < 0.35 && evidence[i].coverage < 0.35) {
+          bonus += 0.048 * co * co;
+        } else if (co < 0.35 && evidence[i].coverage < 0.35 && (cmp?.propScore || 0) < 0.35) {
           mult *= 0.92;
         }
       }
 
       if (this.cards) {
-        // 1) Figurative / Metaphor Motif F1 (rewards focused figurative alignment, avoids length bias)
-        if (a.metaphorMask) {
-          bonus += 0.045 * maskF1(a.metaphorMask, this.cards.metaphor[i]);
-        }
-
-        // 2) Concept-Network Structural Alignment (Antonymy, Causality, Gradation)
-        if (a.antonymMask) {
-          bonus += 0.042 * maskF1(a.antonymMask, this.cards.antonym[i]);
-        } else if ((a.relationMask & (1 << 1)) && this.cards.antonym[i]) {
-          bonus += 0.012;
-        }
-
-        if (a.causalMask) {
-          bonus += 0.038 * maskF1(a.causalMask, this.cards.causal[i]);
-        }
-
-        if (a.gradationMask) {
-          bonus += 0.025 * maskF1(a.gradationMask, this.cards.gradation[i]);
-        }
-
-        // 3) Rhetorical relation alignment (F1)
-        if (a.relationMask) {
-          bonus += 0.018 * maskF1(a.relationMask, this.cards.relation[i]);
-        }
-
-        // 4) Human situation & response-fit F1
-        if (qSitMask) {
-          bonus += 0.022 * maskF1(qSitMask, this.cards.situation[i] & ~(1 << 11));
-        }
-
-        // Downweight literary-criticism polemics on personal/emotional queries
-        if (!isLiteraryCriticismQuery && (this.cards.situation[i] & (1 << 11))) {
-          mult *= 0.88;
-        }
-
-        // Gentle aphoristic quality modulation
-        mult *= 0.94 + 0.08 * this.cards.quality[i];
-
-        // Anti-false-friend guard
-        if (specificCount >= 2 && evidence[i].concept < 0.15 && (evidence[i].card || 0) < 0.15 && (sem?.[i] || 0) < 0.55) {
-          mult *= 0.88;
-        }
+        if (a.metaphorMask) bonus += 0.032 * maskF1(a.metaphorMask, this.cards.metaphor[i]);
+        if (a.antonymMask) bonus += 0.035 * maskF1(a.antonymMask, this.cards.antonym[i]);
+        if (a.causalMask) bonus += 0.032 * maskF1(a.causalMask, this.cards.causal[i]);
+        if (a.gradationMask) bonus += 0.022 * maskF1(a.gradationMask, this.cards.gradation[i]);
+        if (qSitMask) bonus += 0.018 * maskF1(qSitMask, this.cards.situation[i] & ~(1 << 11));
+        mult *= 0.95 + 0.07 * this.cards.quality[i];
       }
 
       // Gentle chapter-neighbor context smoothing
@@ -393,21 +496,40 @@ export class OfflineRetriever {
       for (const j of [i - 1, i + 1]) {
         if (j >= 0 && j < this.N && this.group[j] === this.group[i]) near = Math.max(near, values[j]);
       }
-      const reranked = (0.96 * values[i] + 0.04 * near + bonus) * mult;
+
+      const reranked = Math.max(0.001, (0.96 * values[i] + 0.04 * near + bonus - hardPenalty) * mult);
       evidence[i].rawScore = reranked;
       evidence[i].score = reranked;
       evidence[i].rerankBonus = +bonus.toFixed(4);
+
+      if (debug && cmp) {
+        evidence[i].breakdown = {
+          proposition: +(0.36 * evidence[i].stBlended + 0.062 * cmp.propScore).toFixed(3),
+          relation: +(0.028 * cmp.relScore).toFixed(3),
+          stanceNegation: +(0.028 * cmp.stanceScore).toFixed(3),
+          roles: +(0.025 * cmp.roleScore).toFixed(3),
+          metaphor: +(0.035 * cmp.metaphorScore).toFixed(3),
+          responseFit: +(0.026 * cmp.responseScore).toFixed(3),
+          completeness: +cmp.completeness.toFixed(3),
+          lexicalCapped: +evidence[i].cappedLex.toFixed(3),
+          penalties: {
+            ...cmp.penalties,
+            keywordTrap: +keywordTrapPen.toFixed(3),
+            honorific: +honorificPen.toFixed(3),
+            total: +hardPenalty.toFixed(3)
+          }
+        };
+      }
     }
 
     for (let i = 0; i < this.N; i++) {
       if (!poolSet.has(i)) {
-        evidence[i].rawScore = values[i] * 0.92;
+        evidence[i].rawScore = values[i] * 0.90;
         evidence[i].score = evidence[i].rawScore;
       }
     }
 
     evidence.sort((x, y) => y.rawScore - x.rawScore || x.id - y.id);
-    // Normalize display score smoothly into [0, 1] without distorting top ordering
     const maxRaw = evidence[0]?.rawScore || 1;
     if (maxRaw > 1.0) {
       for (const e of evidence) e.score = clamp(e.rawScore / maxRaw);
@@ -422,7 +544,17 @@ export class OfflineRetriever {
     }
 
     return {
-      analysis: { ...a, aliases: extra, facets: a.concepts },
+      analysis: {
+        ...a,
+        aliases: extra,
+        facets: a.concepts,
+        proposition: {
+          frame: qProp.frameId !== 255 ? PROP_FRAMES[qProp.frameId]?.name : null,
+          speechAct: SPEECH_ACTS[qProp.speechAct],
+          seeks: RESPONSE_TYPES.filter((_, k) => qProp.seeks & (1 << k)),
+          polemicQuery: qIsPolemic
+        }
+      },
       candidates: evidence.filter(c => !this.engine.data.chunks[c.id].excluded && !exclude.includes(c.id) && c.id !== guideId).slice(0, limit),
       mode: this.student ? 'student-hybrid' : 'latent-hybrid',
       diagnostics: {
@@ -432,6 +564,7 @@ export class OfflineRetriever {
         knownWords: known.length,
         bm25Peak: maxLex,
         meaningCards: !!this.cards,
+        propositions: !!this.props,
         peak: peak?.score ?? 0
       }
     };
@@ -439,10 +572,10 @@ export class OfflineRetriever {
 
   select(ranked, count = 5) {
     const first = ranked.candidates[0];
-    if (!first || first.score < 0.20) return [];
+    if (!first || first.score < 0.18) return [];
     const eligible = ranked.candidates.filter(c =>
-      c.score >= Math.max(0.20, first.score * 0.72) &&
-      (c.coverage > 0.08 || c.concept > 0.16 || (c.card !== null && c.card > 0.20) || (c.semantic !== null && c.semantic > 0.45))
+      c.score >= Math.max(0.18, first.score * 0.70) &&
+      (c.coverage > 0.06 || c.concept > 0.14 || (c.card !== null && c.card > 0.18) || (c.semantic !== null && c.semantic > 0.42))
     );
     const selected = [];
     for (const c of eligible) {

@@ -5,3 +5,16 @@ full-anchors.json
 
 tools/meaning-cards-full.jsonl
 tools/literary-training-pairs.jsonl
+tools/propositions-full.jsonl
+tools/proposition-training-triplets.jsonl
+
+tools/distill/spans.jsonl
+tools/distill/batches/
+tools/distill/pilot-100.jsonl
+tools/proposition-training-triplets.jsonl
+tools/literary-training-pairs.jsonl
+tools/meaning-cards-full.jsonl
+tools/distill/out/
+__pycache__/
+tools/distill/miss-*.jsonl
+tools/distill/missing-109.jsonl

@@ -4,7 +4,7 @@ globalThis.self=globalThis;
 const root=new URL('../',import.meta.url),read=async p=>JSON.parse(await fs.readFile(new URL(p,root),'utf8')),manifest=await read('full-corpus/index.json'),mapping=await read('tools/full-id-map.json');
 const responses=[],requests=[];globalThis.postMessage=m=>responses.push(m);
 let failStudent=false,failCorpus=false;
-const paths=new Set(['./full-corpus/index.json',...manifest.files.map(f=>'./full-corpus/'+f.path),'./full-latent.json','./full-student-encoder.json','./full-student-docs.bin','./full-meaning-cards.json','./full-meaning-cards.bin']);
+const paths=new Set(['./full-corpus/index.json',...manifest.files.map(f=>'./full-corpus/'+f.path),'./full-latent.json','./full-student-encoder.json','./full-student-docs.bin','./full-meaning-cards.json','./full-meaning-cards.bin','./full-propositions.json','./full-propositions.bin','./full-distilled.json','./full-distilled.bin']);
 globalThis.fetch=async u=>{
  requests.push(u);assert.ok(paths.has(u),'No external request allowed: '+u);
  if(failCorpus&&u.endsWith(manifest.files.at(-1).path))return new Response('',{status:404});

@@ -7,9 +7,9 @@
   "literary_training_pairs": 26000,
   "natural_neighbor_pairs": 4422,
   "span_training_pairs": 8261,
-  "total_training_pairs": 38683,
-  "elapsed_seconds": 39.1,
-  "encoder_bytes": 1106563,
+  "total_training_pairs": 88549,
+  "elapsed_seconds": 162.7,
+  "encoder_bytes": 1106573,
   "docs_bytes": 825024,
   "method": "96-dim Dual-Subspace local student combining 64-dim co-aligned general-Arabic space with 32-dim pure Al-Rafii InfoNCE literary & Meaning-Card space. Strictly isolated from independent-hard-benchmark.json."
 }

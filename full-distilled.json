@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "documents": 8594,
+  "features": 16384,
+  "topk": 48,
+  "rows": 8492,
+  "distilled_sha256": "b41587a8bb94f4c1d2432ac93c78b892b1546abaa31b7bef37c2bad095920eed",
+  "full_corpus_sha256": "781f9b4ad5bae9a126d1d427f4bf1755bdb44dd1422da85a10406706ca38991e",
+  "method": "Hashed TF-IDF over offline LLM-distilled proposition + 4 paraphrases per span; cosine at runtime, zero API."
+}
