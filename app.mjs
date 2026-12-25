@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const worker=new Worker('./worker.mjs',{type:'module'});
 const debugMode=new URLSearchParams(location.search).get('debug')==='1';
-let current=0,sequence=0,busy=true,rows=new Map(),selection=[],seen=[],quotePanels=new Map(),chapterPanels=new Map(),mode='',activeQuery='',hasModel=false,lastAnalysis=null;
+let current=0,sequence=0,busy=true,rows=new Map(),selection=[],seen=[],quotePanels=new Map(),chapterPanels=new Map(),mode='',activeQuery='',hasModel=false,lastAnalysis=null,cascadeNote=null;
 const status=s=>$('status').textContent=s;
 const setBusy=b=>{busy=b;$('go').disabled=b;document.querySelectorAll('.refine').forEach(e=>e.disabled=b||!hasModel)};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
@@ -13,7 +13,7 @@ function formatBreakdown(b,score){
  return `الدرجة ${score.toFixed(3)} — قضية: ${b.proposition} | علاقة: ${b.relation} | موقف ونفي: ${b.stanceNegation} | أدوار: ${b.roles} | استعارة: ${b.metaphor} | نوع الرد: ${b.responseFit} | اكتمال: ${b.completeness} | لفظ مسقوف: ${b.lexicalCapped}${pen}`;
 }
 function render(ids){
- selection=ids;$('out').replaceChildren();quotePanels=new Map();chapterPanels=new Map();seen=[...new Set([...seen,...ids])].slice(-50);
+ selection=ids;$('out').replaceChildren();if(cascadeNote)$('out').append(cascadeNote);quotePanels=new Map();chapterPanels=new Map();seen=[...new Set([...seen,...ids])].slice(-50);
  if(!ids.length){status('لم نجد اقتباسًا مناسبًا بما يكفي. جرّب إعادة صياغة السؤال.');return}
  status('من كتب الرافعي:');
  if(debugMode&&lastAnalysis?.proposition){
@@ -24,7 +24,7 @@ function render(ids){
  for(const id of ids){const row=rows.get(id);if(!row)continue;const c=row.chunk,card=el('article','card');card.append(el('p','','«'+c.text+'»'));const src=el('div','src');if(c.kind==='quoted')src.append(el('span','edition','نص منقول ضمن الكتاب'));src.append(el('span','',c.book+' — «'+c.chapter+'»'));if(c.source){const a=el('a','edition','النص المرجعي');a.href=c.source.url;a.target='_blank';a.rel='noopener noreferrer';a.title=c.source.name;src.append(a)}const actions=el('div','actions'),copy=el('button','copy','نسخ'),context=el('button','context','السياق'),refine=el('button','context refine','المزيد من هذا المعنى'),chapter=el('button','context','الفصل كاملًا');copy.type=context.type=refine.type=chapter.type='button';
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(c.text+'\n— ورد في كتاب '+c.book+'، '+c.chapter);copy.textContent='نُسخ ✓'}catch{copy.textContent='تعذر النسخ'}};
   context.onclick=()=>{if(quotePanels.has(id)){const p=quotePanels.get(id);p.hidden=!p.hidden;context.setAttribute('aria-expanded',String(!p.hidden));return}const p=el('div','nearby','جارٍ جلب سياق المقطع…');card.append(p);quotePanels.set(id,p);context.setAttribute('aria-expanded','true');worker.postMessage({kind:'context',id:current,quoteId:id})};
-  refine.onclick=()=>{if(busy||!hasModel)return;current=++sequence;setBusy(true);status('جارٍ البحث عن مقاطع أخرى في هذا المعنى…');worker.postMessage({kind:'refine',id:current,query:activeQuery,anchor:id,exclude:seen,debug:debugMode})};
+  refine.onclick=()=>{if(busy||!hasModel)return;cascadeNote=null;current=++sequence;setBusy(true);status('جارٍ البحث عن مقاطع أخرى في هذا المعنى…');worker.postMessage({kind:'refine',id:current,query:activeQuery,anchor:id,exclude:seen,debug:debugMode})};
   refine.disabled=!hasModel;context.setAttribute('aria-expanded','false');chapter.onclick=()=>{if(chapterPanels.has(id)){const p=chapterPanels.get(id);p.hidden=!p.hidden;return}const p=el('div','nearby chapter-reader','جارٍ فتح الفصل…');card.append(p);chapterPanels.set(id,p);worker.postMessage({kind:'chapter',id:current,quoteId:id})};actions.append(context,chapter,copy,refine);src.append(actions);card.append(src);
   if(debugMode&&row.breakdown){card.append(el('div','nearby',formatBreakdown(row.breakdown,row.score)))}
   $('out').append(card);
@@ -41,8 +41,9 @@ worker.onmessage=({data:m})=>{
 };
 worker.onerror=()=>{status('تعذر تشغيل محرك البحث. أعد تحميل الصفحة.');setBusy(true)};
 const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
+const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم على النماذج؛ هذه نتائج البحث المحلي وذاكرة الدروس.','all-layers-failed':'النماذج اللغوية مزدحمة الآن؛ هذه نتائج البحث المحلي.','bad-request':'تعذّر إرسال السؤال للنماذج؛ هذه نتائج البحث المحلي.'}[d?.reason]||'تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.');
 async function cascade(id,query,candidates){
- const note=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').prepend(note);
+ const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  try{
   const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
   let d=null;
@@ -53,18 +54,18 @@ async function cascade(id,query,candidates){
    }catch(e){if(attempt===1)throw e}
   }
   if(id!==current)return;
-  if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent='تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.';return}
+  if(!d.ok||!Array.isArray(d.ids)||!d.ids.length){note.textContent=cascadeFailText(d);return}
   // lesson-memory quotations the local top-30 missed arrive verbatim in extra
   for(const p of d.extra||[])if(!rows.has(p.id))rows.set(p.id,{id:p.id,chunk:{book:p.book,chapter:p.chapter,text:p.text}});
-  const ids=d.ids.filter(x=>rows.has(x));if(!ids.length)return;
-  note.remove();render(ids);
+  const ids=d.ids.filter(x=>rows.has(x));if(!ids.length){note.textContent=cascadeFailText(d);return}
+  cascadeNote=null;note.remove();render(ids);
   const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
   if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
- }catch{if(id===current)note.textContent='تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.'}
+ }catch{if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي.'}
 }
-function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
+function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
  try{const reg=await navigator.serviceWorker.register('./service-worker.js');reg.update().catch(()=>{});

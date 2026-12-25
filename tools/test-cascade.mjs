@@ -66,4 +66,31 @@ const t0 = Date.now();
 const r9 = await ask({ AI: slowAI, LESSONS, GEMINI_KEY: 'x' }, 'نص جديد عن الرضا والقناعة والطمأنينة', cands, '5.6.7.10');
 assert.equal(r9.ok, true); assert.equal(r9.source, 'gemini');
 assert.ok(Date.now() - t0 < 8500, 'shortlist timeboxed, not 9s+');
+// rate limit: exact + near-duplicate memory bypass it; counter only
+// increments on actual hosted calls; cap is 60/day
+const day = new Date().toISOString().slice(0, 10);
+kv.set(`rate:${day}:1.2.3.4`, '60');
+const rExact = await ask({ AI, LESSONS }, 'سؤال عن الصبر واليقين', cands, '1.2.3.4');
+assert.equal(rExact.source, 'memory', 'exact repeat bypasses rate limit');
+const kv2 = new Map(); const LESSONS2 = { get: async (k, t) => { const v = kv2.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv2.set(k, v) };
+kv2.set('lesson:seed', JSON.stringify({ query: 'seed', meaning: 'إخلاص القلب لله', why: 'قريب', ids: [100, 101, 102], picks: cands.slice(0, 3).map(c => ({ id: c.id, book: c.book, chapter: c.chapter, text: c.text })), source: 'gemini' }));
+kv2.set('index', JSON.stringify([{ key: 'lesson:seed', h: 'seedhash', qtoks: ['قلبك', 'شيء', 'اعز', 'الله', 'محبه', 'اخلاص', 'تجريد', 'تعلق'], mtoks: ['توحيد', 'عبوديه'], bigrams: ['قلبك شيء', 'شيء اعز'] }]));
+kv2.set(`rate:${day}:7.7.7.7`, '60');
+let aiCalls2 = 0; const AIcount = { run: async () => { aiCalls2++; return { response: '{"meaning":"معنى","best":[1,2,3],"why":"قريب"}' }; } };
+// similarity ~0.28: below ANSWER_SIM, above RATE_ANSWER_SIM
+const rNear = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'الخلاصة ان لا يكون في قلبك شيء اعز من الله', cands, '7.7.7.7');
+assert.equal(rNear.ok, true); assert.equal(rNear.source, 'memory-lessons', 'near-duplicate answers from lessons when rate-limited');
+assert.equal(aiCalls2, 0, 'no hosted call when rate-limited memory answers');
+assert.equal(kv2.get(`rate:${day}:7.7.7.7`), '60', 'memory answer does not increment counter');
+const rBad = await ask({ AI: AIcount, LESSONS: LESSONS2 }, '', cands, '7.7.7.8');
+assert.equal(rBad.reason, 'bad-request'); assert.equal(kv2.get(`rate:${day}:7.7.7.8`), undefined, 'bad request not counted');
+const rNoLayer = await ask({ LESSONS: LESSONS2 }, 'الخلاصة ان لا يكون في قلبك شيء اعز من الله', cands, '7.7.7.9');
+assert.equal(kv2.get(`rate:${day}:7.7.7.9`), undefined, 'no-layer memory/fallback not counted');
+kv2.set(`rate:${day}:7.7.7.10`, '59');
+const r59 = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'نص فريد عن السفر والغربة والوداع', cands, '7.7.7.10');
+assert.equal(r59.ok, true, '59th->60th hosted question allowed (cap 60)');
+assert.equal(kv2.get(`rate:${day}:7.7.7.10`), '60', 'actual hosted call increments once');
+kv2.set(`rate:${day}:7.7.7.11`, '60');
+const rLimit = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'موضوع بعيد عن النجوم والكواكب والمجرات', cands, '7.7.7.11');
+assert.equal(rLimit.ok, false); assert.equal(rLimit.reason, 'rate-limit');
 console.log('test-cascade PASS');

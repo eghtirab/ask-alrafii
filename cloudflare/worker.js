@@ -95,6 +95,8 @@ const layers = [
 ];
 const SEED_SIM = 0.18;   // similar enough to seed expansion
 const ANSWER_SIM = 0.30; // similar enough to answer from memory alone
+const RATE_ANSWER_SIM = 0.22; // near-duplicate wording still answers from lessons when rate-limited
+const RATE_LIMIT = 60;   // hosted-model questions per visitor per day (memory answers never count)
 async function loadLessons(env, query, qhash) {
   if (!env.LESSONS) return { index: [], exact: [], similar: [] };
   const index = await env.LESSONS.get('index', 'json') || [];
@@ -108,8 +110,8 @@ async function loadLessons(env, query, qhash) {
   return { index, exact: loaded.filter(l => l.exact), similar: loaded.filter(l => !l.exact) };
 }
 // Quota exhausted: merge similar lessons into one diversified answer.
-function memoryAnswer(similar, localIds, rotateSeed) {
-  const usable = similar.filter(l => l.sim >= ANSWER_SIM && Array.isArray(l.picks) && l.picks.length);
+function memoryAnswer(similar, localIds, rotateSeed, minSim = ANSWER_SIM) {
+  const usable = similar.filter(l => l.sim >= minSim && Array.isArray(l.picks) && l.picks.length);
   if (!usable.length) return null;
   const byId = new Map();
   for (const l of usable) for (const p of l.picks) {
@@ -157,11 +159,16 @@ export async function ask(env, query, candidates, ip = 'anon') {
     const lesson = exact[rotateSeed % exact.length];
     return { ok: true, source: 'memory', meaning: lesson.meaning, why: lesson.why, ids: lesson.ids, extra: (lesson.picks || []).filter(p => !localIds.has(p.id)) };
   }
+  // Rate limit guards hosted-model spend only. Exact repeats already
+  // returned above; strong-similar lessons answer here without counting.
+  // The counter increments later, only when a hosted call is actually made
+  // (never for memory answers or bad requests).
+  let rateKey = null, rateUsed = 0;
   if (env.LESSONS) {
-    const rk = `rate:${day}:${ip}`;
-    const used = Number(await env.LESSONS.get(rk) || 0);
-    if (used >= 30) return memoryAnswer(similar, localIds, rotateSeed) || { ok: false, reason: 'rate-limit' };
-    await env.LESSONS.put(rk, String(used + 1), { expirationTtl: 90000 });
+    rateKey = `rate:${day}:${ip}`;
+    rateUsed = Number(await env.LESSONS.get(rateKey) || 0);
+    if (rateUsed >= RATE_LIMIT)
+      return memoryAnswer(similar, localIds, rotateSeed, RATE_ANSWER_SIM) || { ok: false, reason: 'rate-limit' };
   }
   // seed pool: previous answers' quotations join even if local top-30
   // missed them — this raises the candidate ceiling itself.
@@ -170,6 +177,10 @@ export async function ask(env, query, candidates, ip = 'anon') {
     if (!localIds.has(p.id) && !seedPicks.some(s => s.id === p.id) && seedPicks.length < 12) seedPicks.push(p);
   let pool = [...cands, ...seedPicks];
   const strong = layers.filter(([n, f]) => n !== 'cloudflare' && f(env));
+  const willCallHosted = Boolean(env.AI || strong.length);
+  if (!willCallHosted)
+    return memoryAnswer(similar, localIds, rotateSeed) || { ok: false, reason: 'all-layers-failed', errors: [] };
+  if (rateKey) await env.LESSONS.put(rateKey, String(rateUsed + 1), { expirationTtl: 90000 });
   if (pool.length > 12 && env.AI && strong.length) {
     try {
       const cf = layers.find(([n]) => n === 'cloudflare')[1](env);
