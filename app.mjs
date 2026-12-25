@@ -48,7 +48,7 @@ const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم
 async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  try{
-  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:String(x.chunk.text||'').slice(0,600)}));
+  const pool=candidates.slice(0,30).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
   let d=null;
   for(let attempt=0;attempt<3&&!d;attempt++){
    try{
