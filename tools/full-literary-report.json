@@ -1,0 +1,351 @@
+{
+  "cases": 16,
+  "method": "Exploratory prior reference queries. New targets are source-overlap mapped ranges, not identical passage IDs; not independent literary relevance judgment.",
+  "old": {
+    "hit1": 12,
+    "hit5": 13,
+    "hit10": 15
+  },
+  "frozen": {
+    "hit1": 11,
+    "hit5": 13,
+    "hit10": 14
+  },
+  "adapted": {
+    "hit1": 11,
+    "hit5": 13,
+    "hit10": 14
+  },
+  "anchored": {
+    "hit1": 11,
+    "hit5": 13,
+    "hit10": 14
+  },
+  "results": [
+    {
+      "query": "لماذا أشعر بالوحدة رغم وجود الكثير من الناس حولي؟",
+      "oldIds": [
+        2175
+      ],
+      "newIds": [
+        1729
+      ],
+      "old": 1,
+      "frozen": 2,
+      "adapted": 2,
+      "anchored": 1,
+      "first": 1824,
+      "selected": [
+        1824,
+        1729,
+        7696,
+        2628,
+        2581
+      ]
+    },
+    {
+      "query": "أخشى الأقدار حين أخافها مع أن الرجاء يجعلها بعيدة عني",
+      "oldIds": [
+        9331
+      ],
+      "newIds": [
+        6996
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 6996,
+      "selected": [
+        6996
+      ]
+    },
+    {
+      "query": "كيف أحافظ على سلامي الداخلي ولو خسرت من أحب؟",
+      "oldIds": [
+        3069
+      ],
+      "newIds": [
+        2382
+      ],
+      "old": 2,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 2,
+      "first": 2382,
+      "selected": [
+        2382,
+        6330,
+        6174,
+        5149,
+        4586
+      ]
+    },
+    {
+      "query": "لماذا قد يكون الفقد والحزن سببًا في نضج الإنسان؟",
+      "oldIds": [
+        257
+      ],
+      "newIds": [
+        193
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 193,
+      "selected": [
+        193,
+        7635,
+        5789,
+        6281,
+        6780
+      ]
+    },
+    {
+      "query": "أشتاق إلى من أحب وهو بعيد عني لكنه حاضر في قلبي",
+      "oldIds": [
+        368,
+        170
+      ],
+      "newIds": [
+        293,
+        125
+      ],
+      "old": 18,
+      "frozen": 19,
+      "adapted": 21,
+      "anchored": 20,
+      "first": 633,
+      "selected": [
+        633,
+        6987,
+        544,
+        334,
+        1270
+      ]
+    },
+    {
+      "query": "كيف أعرف قيمة الصاحب المخلص الحقيقي؟",
+      "oldIds": [
+        8831
+      ],
+      "newIds": [
+        6698
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 6698,
+      "selected": [
+        6698
+      ]
+    },
+    {
+      "query": "قد أحب إنسانا لكن كرامتي أهم من الظفر به",
+      "oldIds": [
+        3141,
+        2975
+      ],
+      "newIds": [
+        2423,
+        2314
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 2423,
+      "selected": [
+        2423
+      ]
+    },
+    {
+      "query": "هل يمكن للكتابة أن تحفظ الإنسان من النسيان بعد موته؟",
+      "oldIds": [
+        8958
+      ],
+      "newIds": [
+        6780
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 6780,
+      "selected": [
+        6780,
+        7330
+      ]
+    },
+    {
+      "query": "أصبحت عواطفي متضاربة، أحب وأكره وأرجو وأيأس في اللحظة نفسها",
+      "oldIds": [
+        3972
+      ],
+      "newIds": [
+        2975
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 2975,
+      "selected": [
+        2975,
+        4512,
+        6822,
+        488
+      ]
+    },
+    {
+      "query": "قد يكون السكوت أحكم من الكلام في أمور لا نعلمها",
+      "oldIds": [
+        8622
+      ],
+      "newIds": [
+        6574
+      ],
+      "old": 7,
+      "frozen": 14,
+      "adapted": 13,
+      "anchored": 16,
+      "first": 7799,
+      "selected": [
+        7799,
+        577,
+        748,
+        119,
+        7953
+      ]
+    },
+    {
+      "query": "لماذا القناعة واليقين يجلبان الراحة بينما الشك والسخط يورثان الحزن؟",
+      "oldIds": [
+        5906
+      ],
+      "newIds": [
+        4348
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 4348,
+      "selected": [
+        4348,
+        6109
+      ]
+    },
+    {
+      "query": "هل قيمة المرء في دينه وخلقه أم في ثروته وماله؟",
+      "oldIds": [
+        1618,
+        3188
+      ],
+      "newIds": [
+        1303,
+        2454
+      ],
+      "old": 1,
+      "frozen": 3,
+      "adapted": 2,
+      "anchored": 3,
+      "first": 5957,
+      "selected": [
+        5957,
+        1303,
+        3233,
+        2710,
+        1356
+      ]
+    },
+    {
+      "query": "كيف نتعامل بالرفق والعفو حين نملك القدرة على العقاب؟",
+      "oldIds": [
+        32
+      ],
+      "newIds": [
+        26
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 26,
+      "selected": [
+        26,
+        24,
+        3642,
+        6201,
+        2441
+      ]
+    },
+    {
+      "query": "ما الفرق بين الحرية التي تبنى على المساواة والعبودية التي تصنعها القوة؟",
+      "oldIds": [
+        3166,
+        4290
+      ],
+      "newIds": [
+        2440,
+        3232
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 2440,
+      "selected": [
+        2440,
+        6501,
+        3448
+      ]
+    },
+    {
+      "query": "أين يبدأ الحب في حياة الإنسان منذ لحظة ولادته؟",
+      "oldIds": [
+        519
+      ],
+      "newIds": [
+        417
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 417,
+      "selected": [
+        417,
+        422,
+        3108,
+        6476,
+        2749
+      ]
+    },
+    {
+      "query": "كيف يجعل الإنسان من حب الآخر طفولة جديدة؟",
+      "oldIds": [
+        808,
+        974
+      ],
+      "newIds": [
+        664,
+        806
+      ],
+      "old": 10,
+      "frozen": 7,
+      "adapted": 7,
+      "anchored": 8,
+      "first": 160,
+      "selected": [
+        160,
+        8470,
+        417,
+        4322,
+        6729
+      ]
+    }
+  ]
+}

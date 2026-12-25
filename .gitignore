@@ -1,0 +1,7 @@
+tools/__pycache__/
+full-student-*-frozen.*
+full-anchors.bin
+full-anchors.json
+
+tools/meaning-cards-full.jsonl
+tools/literary-training-pairs.jsonl

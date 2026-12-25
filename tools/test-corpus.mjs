@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {loadCorrections} from '../corpus.mjs';
+const read=async p=>fs.readFile(new URL('../'+p.replace(/^\.\//,''),import.meta.url),'utf8');
+const orig=await read('library-source.html'),data=JSON.parse(orig.split('<script>const DATA=')[1].split(';</script>')[0]);
+const result=await loadCorrections(data,read);assert.equal(result.documents,14287);
+assert.equal(data.chunks.filter(c=>c.excluded).length,112);
+assert.equal(data.chunks.filter(c=>c.source).length,14287);
+assert.equal(data.chunks[3150].book,'وحي القلم — الجزء 2');
+assert.equal(data.chunks[5577].book,'وحي القلم — الجزء 3');
+assert.match(data.chunks[11460].text,/لما أردتُ أن أكتب هذا الفصل/);
+assert.ok(data.chunks.every(c=>!/[\u202a-\u202e\u2066-\u2069]/.test(c.text)));
+assert.ok(data.chunks.every(c=>c.excluded?c.text==='':c.source.url.startsWith('https://www.safahat.org/books/')));
+console.log('PASS: 14,399 original IDs audited, 14,287 exact-source passages, 112 unresolved rows excluded, reassigned Wahy volume references, no bidi OCR controls.');

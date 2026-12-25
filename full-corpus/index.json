@@ -1,0 +1,222 @@
+{
+  "version": 4,
+  "method": "All seven public-domain editions in publisher spine order; source text with exact nonoverlapping paragraph/sentence offsets; footnote and heading metadata omitted from quoted body; external author and heading ranges retained but not suggested.",
+  "documents": 8594,
+  "searchable": 8492,
+  "chapters": 322,
+  "arabic_letters": 2183872,
+  "sources": {
+    "ward": {
+      "name": "هنداوي / صفحات",
+      "title": "أوراق الورد",
+      "url": "https://www.safahat.org/books/19618179/",
+      "edition": 2012,
+      "epub_sha256": "4e9785e8c1168eb98c11152f2d95263971490e7d1dcbe3dadec437516b2b8fa7"
+    },
+    "wahy": {
+      "name": "هنداوي / صفحات",
+      "title": "وحي القلم",
+      "url": "https://www.safahat.org/books/61379142/",
+      "edition": 2014,
+      "epub_sha256": "f7ba8a1381fad09f19579c5bb50a1dd5b9c633af45e9e41367f1e7dbcd010927"
+    },
+    "masakin": {
+      "name": "هنداوي / صفحات",
+      "title": "كتاب المساكين",
+      "url": "https://www.safahat.org/books/80383953/",
+      "edition": 2014,
+      "epub_sha256": "870786090666a132e475d81812ba01c66c134b4924437051c2bb0078a79b3d3e"
+    },
+    "qamar": {
+      "name": "هنداوي / صفحات",
+      "title": "حديث القمر",
+      "url": "https://www.safahat.org/books/62581958/",
+      "edition": 2012,
+      "epub_sha256": "b872c8ba12e6c01e560243c4fba9cfa547d2e49dbcdd0e1bddb605b4abf8f8b7"
+    },
+    "ahzan": {
+      "name": "هنداوي / صفحات",
+      "title": "رسائل الأحزان",
+      "url": "https://www.safahat.org/books/42928303/",
+      "edition": 2012,
+      "epub_sha256": "e05a5961cafaf9e1caf212b9469e666e9f729acb5a32aca0708511e84770fae6"
+    },
+    "raya": {
+      "name": "هنداوي / صفحات",
+      "title": "تحت راية القرآن",
+      "url": "https://www.safahat.org/books/60724057/",
+      "edition": 2014,
+      "epub_sha256": "7c43213e53564a873702865d43a1cc7de8004ec05d5a8d0587c40f8b5f56e96a"
+    },
+    "sahab": {
+      "name": "هنداوي / صفحات",
+      "title": "السحاب الأحمر",
+      "url": "https://www.safahat.org/books/64285973/",
+      "edition": 2012,
+      "epub_sha256": "a664cf0f3709c1d6e3d5b23382b72ac425cebdb0c54d658cee455970b78eae7b"
+    }
+  },
+  "books": {
+    "ward": {
+      "chapters": 52,
+      "arabic_letters": 161303,
+      "passages": 824,
+      "excluded_context": 12,
+      "over_1000": 1,
+      "under_80": 30,
+      "sentence_segments": 13
+    },
+    "wahy": {
+      "chapters": 162,
+      "arabic_letters": 1173631,
+      "passages": 4898,
+      "excluded_context": 19,
+      "over_1000": 42,
+      "under_80": 199,
+      "sentence_segments": 263
+    },
+    "masakin": {
+      "chapters": 19,
+      "arabic_letters": 191101,
+      "passages": 710,
+      "excluded_context": 47,
+      "over_1000": 6,
+      "under_80": 35,
+      "sentence_segments": 73
+    },
+    "qamar": {
+      "chapters": 10,
+      "arabic_letters": 91400,
+      "passages": 311,
+      "excluded_context": 2,
+      "over_1000": 5,
+      "under_80": 3,
+      "sentence_segments": 21
+    },
+    "ahzan": {
+      "chapters": 20,
+      "arabic_letters": 90177,
+      "passages": 300,
+      "excluded_context": 2,
+      "over_1000": 6,
+      "under_80": 6,
+      "sentence_segments": 58
+    },
+    "raya": {
+      "chapters": 48,
+      "arabic_letters": 384898,
+      "passages": 1165,
+      "excluded_context": 11,
+      "over_1000": 51,
+      "under_80": 57,
+      "sentence_segments": 141
+    },
+    "sahab": {
+      "chapters": 11,
+      "arabic_letters": 91362,
+      "passages": 386,
+      "excluded_context": 9,
+      "over_1000": 1,
+      "under_80": 11,
+      "sentence_segments": 16
+    }
+  },
+  "files": [
+    {
+      "path": "chapters-01.json",
+      "sha256": "b56494e59db25243c251849b0d6657b0511a8d6ace4d31e5da8b0aa84de4b4e1",
+      "chapters": 46,
+      "passages": 710
+    },
+    {
+      "path": "chapters-02.json",
+      "sha256": "2997f4f0b8234dabca34208f9d31c1b4592175586eacf20f42005664c99475e2",
+      "chapters": 24,
+      "passages": 618
+    },
+    {
+      "path": "chapters-03.json",
+      "sha256": "35469cf39e6a31c5c8842beb43b751770022be413a29147fbbf240bcd80d2481",
+      "chapters": 15,
+      "passages": 594
+    },
+    {
+      "path": "chapters-04.json",
+      "sha256": "35aa84b5a2ebd77268a3fe8e5a013252622bbedc5bb41a2e44b430ca38ac7b18",
+      "chapters": 19,
+      "passages": 620
+    },
+    {
+      "path": "chapters-05.json",
+      "sha256": "dcfef6aa1eb8b726688eb926e4093897d65af7e03b20f9980275b61ca163c853",
+      "chapters": 18,
+      "passages": 586
+    },
+    {
+      "path": "chapters-06.json",
+      "sha256": "97e99aa037e6e5df49fb543c08e46e3760b2a5c546352f24c56bc4dde543c142",
+      "chapters": 25,
+      "passages": 612
+    },
+    {
+      "path": "chapters-07.json",
+      "sha256": "6398b868a89b4fde11adb0e4d96189e33eb4cf1dbc34bbee669099b8f9ac0500",
+      "chapters": 18,
+      "passages": 602
+    },
+    {
+      "path": "chapters-08.json",
+      "sha256": "ada9cc06f2c0cb3512d09e1e62d4ce543d4ba7b5f5ac208baed98eafe96a9239",
+      "chapters": 22,
+      "passages": 583
+    },
+    {
+      "path": "chapters-09.json",
+      "sha256": "9e13f10544ee3e53cffe0fe308b3cc00d72f9f0bfcc8f3f60c251cc0bb3bb6bf",
+      "chapters": 11,
+      "passages": 453
+    },
+    {
+      "path": "chapters-10.json",
+      "sha256": "65f587bba9d78fef8bd33655f327ae49ec80303b0ca0b07d4d21016ee214592b",
+      "chapters": 25,
+      "passages": 475
+    },
+    {
+      "path": "chapters-11.json",
+      "sha256": "e670996d4f8012e6fd07a29b8b2d4c3d928f62a2507fb838b79e7437c619cb11",
+      "chapters": 8,
+      "passages": 519
+    },
+    {
+      "path": "chapters-12.json",
+      "sha256": "3a88d8a83446c471e480674dd54cccf1dbf87fbb704abf12afff42c36b7507dd",
+      "chapters": 20,
+      "passages": 475
+    },
+    {
+      "path": "chapters-13.json",
+      "sha256": "17627218df293957328d617a6ca950c29b84cf886f8d2dac1cb051c4a301fe63",
+      "chapters": 26,
+      "passages": 463
+    },
+    {
+      "path": "chapters-14.json",
+      "sha256": "17be7d9bb4d1b9f535ea3b14e1a2af3d6856857506c696c1c11f792dfe547e78",
+      "chapters": 17,
+      "passages": 403
+    },
+    {
+      "path": "chapters-15.json",
+      "sha256": "d6524163a64f4653ef510774d5e9e5852221ea87fcbf6487207e907089b8f54e",
+      "chapters": 14,
+      "passages": 446
+    },
+    {
+      "path": "chapters-16.json",
+      "sha256": "d841a7cf2f918c9aed757792da05549989a3e09e8833395d060a037e819ba42e",
+      "chapters": 14,
+      "passages": 435
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "cases": 8,
+  "method": "Exploratory prior reference queries. New targets are source-overlap mapped ranges, not identical passage IDs; not independent literary relevance judgment.",
+  "old": {
+    "hit1": 5,
+    "hit5": 7,
+    "hit10": 8
+  },
+  "frozen": {
+    "hit1": 4,
+    "hit5": 5,
+    "hit10": 7
+  },
+  "adapted": {
+    "hit1": 4,
+    "hit5": 6,
+    "hit10": 8
+  },
+  "anchored": {
+    "hit1": 5,
+    "hit5": 6,
+    "hit10": 6
+  },
+  "results": [
+    {
+      "query": "أشعر أن الحاجة إلى الرزق إذا اشتدت تقتل رجائي وعقلي وإيماني وقدرتي على الاحتمال.",
+      "oldIds": [
+        3907
+      ],
+      "newIds": [
+        2918
+      ],
+      "old": 3,
+      "frozen": 7,
+      "adapted": 9,
+      "anchored": 13,
+      "first": 6532,
+      "selected": [
+        6532,
+        2922,
+        5060,
+        5580,
+        2395
+      ]
+    },
+    {
+      "query": "هل جمال رسائل العشق في كثرة العبارات أم في فلسفة الشعور وما يوحيه القلب؟",
+      "oldIds": [
+        25
+      ],
+      "newIds": [
+        21
+      ],
+      "old": 7,
+      "frozen": 9,
+      "adapted": 5,
+      "anchored": 5,
+      "first": 4557,
+      "selected": [
+        4557,
+        4688,
+        53,
+        6804,
+        21
+      ]
+    },
+    {
+      "query": "ما أشد عذاب الإنسان الصادق عندما يحب إنسانا لا يعرف إلا الكذب!",
+      "oldIds": [
+        2022
+      ],
+      "newIds": [
+        1612
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 1612,
+      "selected": [
+        1612
+      ]
+    },
+    {
+      "query": "كيف يصبر المؤمن على المصيبة دون أن يعترض على حكمة ربه في الألم والسرور؟",
+      "oldIds": [
+        8332,
+        11318
+      ],
+      "newIds": [
+        6393,
+        8496
+      ],
+      "old": 3,
+      "frozen": 11,
+      "adapted": 9,
+      "anchored": 11,
+      "first": 6302,
+      "selected": [
+        6302,
+        6645,
+        190,
+        6060,
+        6109
+      ]
+    },
+    {
+      "query": "كأن الفقر يجمع في النفس معنى الحياة والموت معا، فهل قال الرافعي شيئا بهذا المعنى؟",
+      "oldIds": [
+        7569
+      ],
+      "newIds": [
+        5907
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 5907,
+      "selected": [
+        5907,
+        2783,
+        5784,
+        6125,
+        5959
+      ]
+    },
+    {
+      "query": "لماذا يحوي الإنسان غرائز مختلفة ومتضادة مثل الطمع والقناعة؟",
+      "oldIds": [
+        3385
+      ],
+      "newIds": [
+        2584
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 2584,
+      "selected": [
+        2584,
+        5782,
+        6109
+      ]
+    },
+    {
+      "query": "لماذا كل يوم مع الحبيب كأنه اليوم الأول من المحبة ولا تبلى الذكريات؟",
+      "oldIds": [
+        988
+      ],
+      "newIds": [
+        818
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 818,
+      "selected": [
+        818,
+        544,
+        44,
+        603,
+        308
+      ]
+    },
+    {
+      "query": "أرى أن العبودية لله وحده، وأن أشرف تعلق للقلب في الدنيا هو الحب.",
+      "oldIds": [
+        8488
+      ],
+      "newIds": [
+        6502
+      ],
+      "old": 1,
+      "frozen": 2,
+      "adapted": 4,
+      "anchored": 1,
+      "first": 6736,
+      "selected": [
+        6736,
+        590,
+        8221,
+        6502,
+        6504
+      ]
+    }
+  ]
+}

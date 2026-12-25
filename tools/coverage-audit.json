@@ -1,0 +1,2901 @@
+{
+  "method": "Coverage of normalized Arabic letters against the actual public-domain publisher EPUBs, by union of matched source intervals. Excludes publisher metadata, headings and explanatory footnotes. Original coverage is an estimate: fuzzy alignment can expand a few letters; vol.3 uses alignments before recovered gap extension. The boundary heuristic does not establish semantic completeness; punctuation conventions, poetry and dialogue can produce false positives.",
+  "books": [
+    {
+      "book": "أوراق الورد",
+      "active_passages": 993,
+      "source_chapters": 52,
+      "source_arabic_letters": 161303,
+      "original_covered_letters_estimate": 143002,
+      "corrected_covered_letters": 143002,
+      "original_coverage_percent": 88.654,
+      "corrected_coverage_percent": 88.654,
+      "original_missing_letters_estimate": 18301,
+      "wholly_unrepresented_chapters": [
+        "فاتحة",
+        "ما نفع رقة روحي؟",
+        "قال القمر …",
+        "مني السلام",
+        "كتاب رضا",
+        "كذب مصور",
+        "متى يا حبيب القلب",
+        "في الأحلام",
+        "يا قلبي!",
+        "يوم النوى"
+      ],
+      "boundary": {
+        "mapped": 993,
+        "starts_mid": 313,
+        "ends_mid": 358,
+        "both_mid": 126,
+        "either_mid": 545,
+        "original_no_terminal": 304
+      },
+      "chapters": [
+        {
+          "chapter": "فاتحة",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 764,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "صدر من التاريخ",
+          "path": "Content/preface-1-2.xhtml",
+          "letters": 9779,
+          "original_covered": 9316,
+          "corrected_covered": 9316
+        },
+        {
+          "chapter": "المقدمة",
+          "path": "Content/preface-1-3.xhtml",
+          "letters": 5116,
+          "original_covered": 4863,
+          "corrected_covered": 4863
+        },
+        {
+          "chapter": "وزدت أنك أنت",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 1997,
+          "original_covered": 1577,
+          "corrected_covered": 1577
+        },
+        {
+          "chapter": "زجاجة العطر",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 1861,
+          "original_covered": 1767,
+          "corrected_covered": 1767
+        },
+        {
+          "chapter": "ما نفع رقة روحي؟",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 320,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "رسم الحبيبة",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 2988,
+          "original_covered": 2963,
+          "corrected_covered": 2963
+        },
+        {
+          "chapter": "البلاغة تتنهد",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 3286,
+          "original_covered": 3155,
+          "corrected_covered": 3155
+        },
+        {
+          "chapter": "رسالة للتمزيق …",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 4774,
+          "original_covered": 4309,
+          "corrected_covered": 4309
+        },
+        {
+          "chapter": "القمر",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 3141,
+          "original_covered": 2849,
+          "corrected_covered": 2849
+        },
+        {
+          "chapter": "قال القمر …",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 650,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "نظراتها",
+          "path": "Content/chapter-1-12.xhtml",
+          "letters": 2790,
+          "original_covered": 2295,
+          "corrected_covered": 2295
+        },
+        {
+          "chapter": "استمداد فلسفة",
+          "path": "Content/chapter-1-13.xhtml",
+          "letters": 3105,
+          "original_covered": 3051,
+          "corrected_covered": 3051
+        },
+        {
+          "chapter": "صرخة ألم",
+          "path": "Content/chapter-1-14.xhtml",
+          "letters": 2875,
+          "original_covered": 2670,
+          "corrected_covered": 2670
+        },
+        {
+          "chapter": "… وألم الحب",
+          "path": "Content/chapter-1-15.xhtml",
+          "letters": 2801,
+          "original_covered": 2573,
+          "corrected_covered": 2573
+        },
+        {
+          "chapter": "مني السلام",
+          "path": "Content/chapter-1-16.xhtml",
+          "letters": 338,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الحبيبات والمصائب …",
+          "path": "Content/chapter-1-17.xhtml",
+          "letters": 4051,
+          "original_covered": 3766,
+          "corrected_covered": 3766
+        },
+        {
+          "chapter": "رسالة الابتسامة",
+          "path": "Content/chapter-1-18.xhtml",
+          "letters": 4409,
+          "original_covered": 3460,
+          "corrected_covered": 3460
+        },
+        {
+          "chapter": "جواب الزهرة الذابلة",
+          "path": "Content/chapter-1-19.xhtml",
+          "letters": 1388,
+          "original_covered": 1165,
+          "corrected_covered": 1165
+        },
+        {
+          "chapter": "يا للجلال",
+          "path": "Content/chapter-1-20.xhtml",
+          "letters": 3467,
+          "original_covered": 2668,
+          "corrected_covered": 2668
+        },
+        {
+          "chapter": "الأشواق",
+          "path": "Content/chapter-1-21.xhtml",
+          "letters": 3315,
+          "original_covered": 3079,
+          "corrected_covered": 3079
+        },
+        {
+          "chapter": "كتاب رضا",
+          "path": "Content/chapter-1-22.xhtml",
+          "letters": 325,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "رواية القلم",
+          "path": "Content/chapter-1-23.xhtml",
+          "letters": 2685,
+          "original_covered": 2376,
+          "corrected_covered": 2376
+        },
+        {
+          "chapter": "نار الكلمة",
+          "path": "Content/chapter-1-24.xhtml",
+          "letters": 3010,
+          "original_covered": 2906,
+          "corrected_covered": 2906
+        },
+        {
+          "chapter": "المتوحشة …!",
+          "path": "Content/chapter-1-25.xhtml",
+          "letters": 3752,
+          "original_covered": 3721,
+          "corrected_covered": 3721
+        },
+        {
+          "chapter": "أما قبلُ",
+          "path": "Content/chapter-1-26.xhtml",
+          "letters": 3507,
+          "original_covered": 3184,
+          "corrected_covered": 3184
+        },
+        {
+          "chapter": "جواب غريب",
+          "path": "Content/chapter-1-27.xhtml",
+          "letters": 4875,
+          "original_covered": 4676,
+          "corrected_covered": 4676
+        },
+        {
+          "chapter": "كذب مصور",
+          "path": "Content/chapter-1-28.xhtml",
+          "letters": 180,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "لماذا … لماذا؟",
+          "path": "Content/chapter-1-29.xhtml",
+          "letters": 4805,
+          "original_covered": 4631,
+          "corrected_covered": 4631
+        },
+        {
+          "chapter": "كتاب لم تكتبه …",
+          "path": "Content/chapter-1-30.xhtml",
+          "letters": 2038,
+          "original_covered": 2038,
+          "corrected_covered": 2038
+        },
+        {
+          "chapter": "قالت وقلت",
+          "path": "Content/chapter-1-31.xhtml",
+          "letters": 2556,
+          "original_covered": 2097,
+          "corrected_covered": 2097
+        },
+        {
+          "chapter": "الغضبى",
+          "path": "Content/chapter-1-32.xhtml",
+          "letters": 3895,
+          "original_covered": 3279,
+          "corrected_covered": 3279
+        },
+        {
+          "chapter": "هدية شتم …",
+          "path": "Content/chapter-1-33.xhtml",
+          "letters": 2371,
+          "original_covered": 2312,
+          "corrected_covered": 2312
+        },
+        {
+          "chapter": "متى يا حبيب القلب",
+          "path": "Content/chapter-1-34.xhtml",
+          "letters": 511,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "صلاة في المحراب الأخضر",
+          "path": "Content/chapter-1-35.xhtml",
+          "letters": 6810,
+          "original_covered": 6653,
+          "corrected_covered": 6653
+        },
+        {
+          "chapter": "شجرات الشتاء",
+          "path": "Content/chapter-1-36.xhtml",
+          "letters": 2711,
+          "original_covered": 2512,
+          "corrected_covered": 2512
+        },
+        {
+          "chapter": "رسالة الطيف",
+          "path": "Content/chapter-1-37.xhtml",
+          "letters": 4571,
+          "original_covered": 4181,
+          "corrected_covered": 4181
+        },
+        {
+          "chapter": "في العتاب",
+          "path": "Content/chapter-1-38.xhtml",
+          "letters": 3400,
+          "original_covered": 3351,
+          "corrected_covered": 3351
+        },
+        {
+          "chapter": "في الأحلام",
+          "path": "Content/chapter-1-39.xhtml",
+          "letters": 387,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "في معاني التنهدات",
+          "path": "Content/chapter-1-40.xhtml",
+          "letters": 1329,
+          "original_covered": 71,
+          "corrected_covered": 71
+        },
+        {
+          "chapter": "أليس كذلك",
+          "path": "Content/chapter-1-41.xhtml",
+          "letters": 3628,
+          "original_covered": 3459,
+          "corrected_covered": 3459
+        },
+        {
+          "chapter": "النجوى",
+          "path": "Content/chapter-1-42.xhtml",
+          "letters": 6628,
+          "original_covered": 5232,
+          "corrected_covered": 5232
+        },
+        {
+          "chapter": "هل أخطأت …؟",
+          "path": "Content/chapter-1-43.xhtml",
+          "letters": 2215,
+          "original_covered": 2084,
+          "corrected_covered": 2084
+        },
+        {
+          "chapter": "قلت وقالت",
+          "path": "Content/chapter-1-44.xhtml",
+          "letters": 5513,
+          "original_covered": 4840,
+          "corrected_covered": 4840
+        },
+        {
+          "chapter": "يا قلبي!",
+          "path": "Content/chapter-1-45.xhtml",
+          "letters": 433,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "البحر",
+          "path": "Content/chapter-1-46.xhtml",
+          "letters": 3239,
+          "original_covered": 2827,
+          "corrected_covered": 2827
+        },
+        {
+          "chapter": "فلسفة المرض",
+          "path": "Content/chapter-1-47.xhtml",
+          "letters": 5104,
+          "original_covered": 4972,
+          "corrected_covered": 4972
+        },
+        {
+          "chapter": "يوم النوى",
+          "path": "Content/chapter-1-48.xhtml",
+          "letters": 484,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الهجر",
+          "path": "Content/chapter-1-49.xhtml",
+          "letters": 3854,
+          "original_covered": 3716,
+          "corrected_covered": 3716
+        },
+        {
+          "chapter": "من قلمها",
+          "path": "Content/chapter-1-50.xhtml",
+          "letters": 5244,
+          "original_covered": 4771,
+          "corrected_covered": 4771
+        },
+        {
+          "chapter": "وهم الجمال",
+          "path": "Content/chapter-1-51.xhtml",
+          "letters": 6611,
+          "original_covered": 6287,
+          "corrected_covered": 6287
+        },
+        {
+          "chapter": "والسلام عليها",
+          "path": "Content/chapter-1-52.xhtml",
+          "letters": 1417,
+          "original_covered": 1300,
+          "corrected_covered": 1300
+        }
+      ]
+    },
+    {
+      "book": "وحي القلم",
+      "active_passages": 9158,
+      "source_chapters": 162,
+      "source_arabic_letters": 1173631,
+      "original_covered_letters_estimate": 1102968,
+      "corrected_covered_letters": 1107305,
+      "original_coverage_percent": 93.979,
+      "corrected_coverage_percent": 94.349,
+      "original_missing_letters_estimate": 70663,
+      "wholly_unrepresented_chapters": [
+        "نص كتاب الأستاذ الإمام",
+        "السَّمكة (١)"
+      ],
+      "boundary": {
+        "mapped": 9158,
+        "starts_mid": 4655,
+        "ends_mid": 5250,
+        "both_mid": 3034,
+        "either_mid": 6871,
+        "original_no_terminal": 4411,
+        "exact_duplicate": 183,
+        "near_duplicate": 429
+      },
+      "chapters": [
+        {
+          "chapter": "نص كتاب الأستاذ الإمام",
+          "path": "Content/preface-1-2.xhtml",
+          "letters": 259,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "صدر الكتاب",
+          "path": "Content/preface-1-3.xhtml",
+          "letters": 3212,
+          "original_covered": 3135,
+          "corrected_covered": 3135
+        },
+        {
+          "chapter": "اليمامتان",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 11431,
+          "original_covered": 9792,
+          "corrected_covered": 9792
+        },
+        {
+          "chapter": "اجتلاء العيد",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 3612,
+          "original_covered": 1632,
+          "corrected_covered": 1632
+        },
+        {
+          "chapter": "المعنى السياسي في العيد",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 2479,
+          "original_covered": 2278,
+          "corrected_covered": 2278
+        },
+        {
+          "chapter": "الربيع",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 2420,
+          "original_covered": 270,
+          "corrected_covered": 270
+        },
+        {
+          "chapter": "عرش الورد",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 4158,
+          "original_covered": 3965,
+          "corrected_covered": 3965
+        },
+        {
+          "chapter": "أيها البحر!",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 2959,
+          "original_covered": 1535,
+          "corrected_covered": 1535
+        },
+        {
+          "chapter": "في الربيع الأزرق",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 3249,
+          "original_covered": 2975,
+          "corrected_covered": 2975
+        },
+        {
+          "chapter": "حديث قِطَّين",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 8410,
+          "original_covered": 8193,
+          "corrected_covered": 8193
+        },
+        {
+          "chapter": "بين خروفين",
+          "path": "Content/chapter-1-12.xhtml",
+          "letters": 11310,
+          "original_covered": 10602,
+          "corrected_covered": 10602
+        },
+        {
+          "chapter": "الطفولتان",
+          "path": "Content/chapter-1-13.xhtml",
+          "letters": 8806,
+          "original_covered": 7979,
+          "corrected_covered": 7979
+        },
+        {
+          "chapter": "أحلام في الشارع",
+          "path": "Content/chapter-1-14.xhtml",
+          "letters": 7883,
+          "original_covered": 6935,
+          "corrected_covered": 6935
+        },
+        {
+          "chapter": "أحلام في قصر",
+          "path": "Content/chapter-1-15.xhtml",
+          "letters": 6069,
+          "original_covered": 6014,
+          "corrected_covered": 6014
+        },
+        {
+          "chapter": "بنت الباشا",
+          "path": "Content/chapter-1-16.xhtml",
+          "letters": 6082,
+          "original_covered": 5362,
+          "corrected_covered": 5362
+        },
+        {
+          "chapter": "ورقة ورد",
+          "path": "Content/chapter-1-17.xhtml",
+          "letters": 4578,
+          "original_covered": 3864,
+          "corrected_covered": 3864
+        },
+        {
+          "chapter": "سُمُوُّ الحُبِّ",
+          "path": "Content/chapter-1-18.xhtml",
+          "letters": 11434,
+          "original_covered": 10649,
+          "corrected_covered": 10649
+        },
+        {
+          "chapter": "قصَّةُ زواجٍ وفلسفةُ المَهْر",
+          "path": "Content/chapter-1-19.xhtml",
+          "letters": 11364,
+          "original_covered": 10779,
+          "corrected_covered": 10779
+        },
+        {
+          "chapter": "ذيلُ القصَّة وفلسفةُ المال",
+          "path": "Content/chapter-1-20.xhtml",
+          "letters": 8863,
+          "original_covered": 8315,
+          "corrected_covered": 8315
+        },
+        {
+          "chapter": "زوجة إمام",
+          "path": "Content/chapter-1-21.xhtml",
+          "letters": 10523,
+          "original_covered": 10027,
+          "corrected_covered": 10027
+        },
+        {
+          "chapter": "زوجة إمام – بقية الخبر",
+          "path": "Content/chapter-1-22.xhtml",
+          "letters": 8462,
+          "original_covered": 7900,
+          "corrected_covered": 7900
+        },
+        {
+          "chapter": "قبحٌ جميلٌ",
+          "path": "Content/chapter-1-23.xhtml",
+          "letters": 10930,
+          "original_covered": 10391,
+          "corrected_covered": 10391
+        },
+        {
+          "chapter": "الطائشة (١)",
+          "path": "Content/chapter-1-24.xhtml",
+          "letters": 10302,
+          "original_covered": 9604,
+          "corrected_covered": 9604
+        },
+        {
+          "chapter": "الطائشة (٢)",
+          "path": "Content/chapter-1-25.xhtml",
+          "letters": 8419,
+          "original_covered": 7987,
+          "corrected_covered": 7987
+        },
+        {
+          "chapter": "دموعٌ منْ رسائلِ الطائشةِ",
+          "path": "Content/chapter-1-26.xhtml",
+          "letters": 4819,
+          "original_covered": 3470,
+          "corrected_covered": 3470
+        },
+        {
+          "chapter": "فلسفة الطائشة",
+          "path": "Content/chapter-1-27.xhtml",
+          "letters": 9506,
+          "original_covered": 9253,
+          "corrected_covered": 9253
+        },
+        {
+          "chapter": "تربية لؤلؤية",
+          "path": "Content/chapter-1-28.xhtml",
+          "letters": 9475,
+          "original_covered": 9357,
+          "corrected_covered": 9357
+        },
+        {
+          "chapter": "س، أ، ع",
+          "path": "Content/chapter-1-29.xhtml",
+          "letters": 9117,
+          "original_covered": 8824,
+          "corrected_covered": 8824
+        },
+        {
+          "chapter": "استنوق الجمل",
+          "path": "Content/chapter-1-30.xhtml",
+          "letters": 7334,
+          "original_covered": 7024,
+          "corrected_covered": 7024
+        },
+        {
+          "chapter": "أرملة حكومة …",
+          "path": "Content/chapter-1-31.xhtml",
+          "letters": 8244,
+          "original_covered": 7855,
+          "corrected_covered": 7855
+        },
+        {
+          "chapter": "رؤيا في السماء",
+          "path": "Content/chapter-1-32.xhtml",
+          "letters": 7830,
+          "original_covered": 7078,
+          "corrected_covered": 7078
+        },
+        {
+          "chapter": "بنتُهُ الصغيرة (١)",
+          "path": "Content/chapter-1-33.xhtml",
+          "letters": 8871,
+          "original_covered": 8550,
+          "corrected_covered": 8550
+        },
+        {
+          "chapter": "بنتُهُ الصغيرةُ (٢)",
+          "path": "Content/chapter-1-34.xhtml",
+          "letters": 9472,
+          "original_covered": 8958,
+          "corrected_covered": 8958
+        },
+        {
+          "chapter": "الأجنَبيَّة",
+          "path": "Content/chapter-1-35.xhtml",
+          "letters": 10444,
+          "original_covered": 9877,
+          "corrected_covered": 9877
+        },
+        {
+          "chapter": "قصيدةٌ مترجمةٌ عن الشيطان",
+          "path": "Content/chapter-1-36.xhtml",
+          "letters": 4859,
+          "original_covered": 2445,
+          "corrected_covered": 2445
+        },
+        {
+          "chapter": "قصيدة مترجمة عن المَلَك",
+          "path": "Content/chapter-1-37.xhtml",
+          "letters": 4116,
+          "original_covered": 1271,
+          "corrected_covered": 1271
+        },
+        {
+          "chapter": "الجمال البائس (١)",
+          "path": "Content/chapter-1-38.xhtml",
+          "letters": 5682,
+          "original_covered": 5124,
+          "corrected_covered": 5124
+        },
+        {
+          "chapter": "الجمال البائس (٢)",
+          "path": "Content/chapter-1-39.xhtml",
+          "letters": 7188,
+          "original_covered": 6495,
+          "corrected_covered": 6495
+        },
+        {
+          "chapter": "الجمال البائس (٣)",
+          "path": "Content/chapter-1-40.xhtml",
+          "letters": 7519,
+          "original_covered": 7085,
+          "corrected_covered": 7085
+        },
+        {
+          "chapter": "الجمال البائس (٤)",
+          "path": "Content/chapter-1-41.xhtml",
+          "letters": 6954,
+          "original_covered": 6660,
+          "corrected_covered": 6660
+        },
+        {
+          "chapter": "الجمال البائس (٥)",
+          "path": "Content/chapter-1-42.xhtml",
+          "letters": 9511,
+          "original_covered": 8803,
+          "corrected_covered": 8803
+        },
+        {
+          "chapter": "عربةُ اللُّقَطَاءِ",
+          "path": "Content/chapter-1-43.xhtml",
+          "letters": 8584,
+          "original_covered": 7787,
+          "corrected_covered": 7787
+        },
+        {
+          "chapter": "الله أكبر",
+          "path": "Content/chapter-1-44.xhtml",
+          "letters": 7257,
+          "original_covered": 6953,
+          "corrected_covered": 6953
+        },
+        {
+          "chapter": "في اللهب ولا تحترق",
+          "path": "Content/chapter-1-45.xhtml",
+          "letters": 6558,
+          "original_covered": 5846,
+          "corrected_covered": 5846
+        },
+        {
+          "chapter": "المشكلة (١)",
+          "path": "Content/chapter-1-46.xhtml",
+          "letters": 8236,
+          "original_covered": 7789,
+          "corrected_covered": 7789
+        },
+        {
+          "chapter": "المشكلة (٢)",
+          "path": "Content/chapter-1-47.xhtml",
+          "letters": 7533,
+          "original_covered": 7102,
+          "corrected_covered": 7102
+        },
+        {
+          "chapter": "المشكلة (٣)",
+          "path": "Content/chapter-1-48.xhtml",
+          "letters": 9226,
+          "original_covered": 9063,
+          "corrected_covered": 9063
+        },
+        {
+          "chapter": "المشكلة (٤)",
+          "path": "Content/chapter-1-49.xhtml",
+          "letters": 7718,
+          "original_covered": 7603,
+          "corrected_covered": 7603
+        },
+        {
+          "chapter": "الإشراق الإلهي وفلسفة الإسلام",
+          "path": "Content/chapter-1-51.xhtml",
+          "letters": 8248,
+          "original_covered": 8081,
+          "corrected_covered": 8081
+        },
+        {
+          "chapter": "حقيقةُ المسلم",
+          "path": "Content/chapter-1-52.xhtml",
+          "letters": 5805,
+          "original_covered": 5668,
+          "corrected_covered": 5668
+        },
+        {
+          "chapter": "وحي الهجرة",
+          "path": "Content/chapter-1-53.xhtml",
+          "letters": 6520,
+          "original_covered": 6465,
+          "corrected_covered": 6465
+        },
+        {
+          "chapter": "فلسفةُ قصة",
+          "path": "Content/chapter-1-54.xhtml",
+          "letters": 7068,
+          "original_covered": 6595,
+          "corrected_covered": 6595
+        },
+        {
+          "chapter": "فوقَ الآدميَّة الإسراءُ والمعراج",
+          "path": "Content/chapter-1-55.xhtml",
+          "letters": 8627,
+          "original_covered": 8265,
+          "corrected_covered": 8265
+        },
+        {
+          "chapter": "الإنسانية العليا",
+          "path": "Content/chapter-1-56.xhtml",
+          "letters": 9296,
+          "original_covered": 9127,
+          "corrected_covered": 9127
+        },
+        {
+          "chapter": "سموُّ الفقر في المُصلِح الاجتماعيِّ الأعظم (١)",
+          "path": "Content/chapter-1-57.xhtml",
+          "letters": 7142,
+          "original_covered": 6855,
+          "corrected_covered": 6855
+        },
+        {
+          "chapter": "سمو الفقر في المصلح الاجتماعي الأعظم (٢)",
+          "path": "Content/chapter-1-58.xhtml",
+          "letters": 7330,
+          "original_covered": 7206,
+          "corrected_covered": 7206
+        },
+        {
+          "chapter": "درسٌ من النبوَّة",
+          "path": "Content/chapter-1-59.xhtml",
+          "letters": 7570,
+          "original_covered": 7290,
+          "corrected_covered": 7290
+        },
+        {
+          "chapter": "شهرٌ للثورة: فلسفة الصيام",
+          "path": "Content/chapter-1-60.xhtml",
+          "letters": 7440,
+          "original_covered": 7279,
+          "corrected_covered": 7279
+        },
+        {
+          "chapter": "ثباتُ الأخلاق",
+          "path": "Content/chapter-1-61.xhtml",
+          "letters": 7495,
+          "original_covered": 7161,
+          "corrected_covered": 7161
+        },
+        {
+          "chapter": "قلتُ لنفسي وقالَتْ لي …",
+          "path": "Content/chapter-1-62.xhtml",
+          "letters": 8003,
+          "original_covered": 7652,
+          "corrected_covered": 7652
+        },
+        {
+          "chapter": "الانتحار (١)",
+          "path": "Content/chapter-1-63.xhtml",
+          "letters": 10195,
+          "original_covered": 9733,
+          "corrected_covered": 9733
+        },
+        {
+          "chapter": "الانتحار (٢)",
+          "path": "Content/chapter-1-64.xhtml",
+          "letters": 9579,
+          "original_covered": 8980,
+          "corrected_covered": 8980
+        },
+        {
+          "chapter": "الانتحار (٣)",
+          "path": "Content/chapter-1-65.xhtml",
+          "letters": 8765,
+          "original_covered": 8164,
+          "corrected_covered": 8164
+        },
+        {
+          "chapter": "الانتحار (٤)",
+          "path": "Content/chapter-1-66.xhtml",
+          "letters": 7950,
+          "original_covered": 7835,
+          "corrected_covered": 7835
+        },
+        {
+          "chapter": "الانتحار (٥)",
+          "path": "Content/chapter-1-67.xhtml",
+          "letters": 9725,
+          "original_covered": 9033,
+          "corrected_covered": 9033
+        },
+        {
+          "chapter": "الانتحار (٦)",
+          "path": "Content/chapter-1-68.xhtml",
+          "letters": 10006,
+          "original_covered": 9599,
+          "corrected_covered": 9599
+        },
+        {
+          "chapter": "وحي القبور",
+          "path": "Content/chapter-1-69.xhtml",
+          "letters": 4490,
+          "original_covered": 4378,
+          "corrected_covered": 4378
+        },
+        {
+          "chapter": "عروس تُزفُّ إلى قبرها",
+          "path": "Content/chapter-1-70.xhtml",
+          "letters": 4430,
+          "original_covered": 4186,
+          "corrected_covered": 4186
+        },
+        {
+          "chapter": "موت أُمٍّ",
+          "path": "Content/chapter-1-71.xhtml",
+          "letters": 4524,
+          "original_covered": 3914,
+          "corrected_covered": 3914
+        },
+        {
+          "chapter": "قصة أب",
+          "path": "Content/chapter-1-72.xhtml",
+          "letters": 6464,
+          "original_covered": 5626,
+          "corrected_covered": 5626
+        },
+        {
+          "chapter": "السَّمكة (١)",
+          "path": "Content/chapter-1-73.xhtml",
+          "letters": 10252,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الزاهدان (٢)",
+          "path": "Content/chapter-1-74.xhtml",
+          "letters": 7096,
+          "original_covered": 6812,
+          "corrected_covered": 6812
+        },
+        {
+          "chapter": "إبليسُ يُعَلِّم (٣)",
+          "path": "Content/chapter-1-75.xhtml",
+          "letters": 7352,
+          "original_covered": 6432,
+          "corrected_covered": 6432
+        },
+        {
+          "chapter": "الدنيا والدرهم (٤)",
+          "path": "Content/chapter-1-76.xhtml",
+          "letters": 6896,
+          "original_covered": 6636,
+          "corrected_covered": 6636
+        },
+        {
+          "chapter": "دُعابة إبليس",
+          "path": "Content/chapter-1-77.xhtml",
+          "letters": 7895,
+          "original_covered": 7552,
+          "corrected_covered": 7552
+        },
+        {
+          "chapter": "الشيطان …",
+          "path": "Content/chapter-1-78.xhtml",
+          "letters": 11308,
+          "original_covered": 10453,
+          "corrected_covered": 10453
+        },
+        {
+          "chapter": "تاريخ يتكلم …",
+          "path": "Content/chapter-1-79.xhtml",
+          "letters": 11390,
+          "original_covered": 10577,
+          "corrected_covered": 10577
+        },
+        {
+          "chapter": "كُفْر الذُّبابة …",
+          "path": "Content/chapter-1-80.xhtml",
+          "letters": 9322,
+          "original_covered": 8959,
+          "corrected_covered": 8959
+        },
+        {
+          "chapter": "يا شبابَ العرب!",
+          "path": "Content/chapter-1-81.xhtml",
+          "letters": 2806,
+          "original_covered": 1275,
+          "corrected_covered": 1275
+        },
+        {
+          "chapter": "لَوْ …!",
+          "path": "Content/chapter-1-82.xhtml",
+          "letters": 6015,
+          "original_covered": 5667,
+          "corrected_covered": 5667
+        },
+        {
+          "chapter": "في محنة فلسطين",
+          "path": "Content/chapter-1-83.xhtml",
+          "letters": 2727,
+          "original_covered": 1279,
+          "corrected_covered": 1279
+        },
+        {
+          "chapter": "قصة الأيدي المتوضِّئة …",
+          "path": "Content/chapter-1-84.xhtml",
+          "letters": 6901,
+          "original_covered": 6676,
+          "corrected_covered": 6676
+        },
+        {
+          "chapter": "نجوى التمثال",
+          "path": "Content/chapter-1-85.xhtml",
+          "letters": 2166,
+          "original_covered": 1767,
+          "corrected_covered": 1767
+        },
+        {
+          "chapter": "فاتح الجوِّ المصري",
+          "path": "Content/chapter-1-86.xhtml",
+          "letters": 3088,
+          "original_covered": 2580,
+          "corrected_covered": 2580
+        },
+        {
+          "chapter": "أجنحة المدافع المصرية",
+          "path": "Content/chapter-1-87.xhtml",
+          "letters": 3931,
+          "original_covered": 3689,
+          "corrected_covered": 3689
+        },
+        {
+          "chapter": "أحاديث الباشا",
+          "path": "Content/chapter-1-88.xhtml",
+          "letters": 4106,
+          "original_covered": 4015,
+          "corrected_covered": 4015
+        },
+        {
+          "chapter": "البك والباشا",
+          "path": "Content/chapter-1-89.xhtml",
+          "letters": 3602,
+          "original_covered": 3455,
+          "corrected_covered": 3455
+        },
+        {
+          "chapter": "ساكنو الثياب …",
+          "path": "Content/chapter-1-90.xhtml",
+          "letters": 4273,
+          "original_covered": 4140,
+          "corrected_covered": 4140
+        },
+        {
+          "chapter": "الأخلاق المحاربة",
+          "path": "Content/chapter-1-91.xhtml",
+          "letters": 3894,
+          "original_covered": 3722,
+          "corrected_covered": 3722
+        },
+        {
+          "chapter": "خضع يخضع …",
+          "path": "Content/chapter-1-92.xhtml",
+          "letters": 4771,
+          "original_covered": 4720,
+          "corrected_covered": 4720
+        },
+        {
+          "chapter": "فلْنتعصبْ …!",
+          "path": "Content/chapter-1-93.xhtml",
+          "letters": 5505,
+          "original_covered": 5212,
+          "corrected_covered": 5212
+        },
+        {
+          "chapter": "وزن الماضي",
+          "path": "Content/chapter-1-94.xhtml",
+          "letters": 3956,
+          "original_covered": 3823,
+          "corrected_covered": 3823
+        },
+        {
+          "chapter": "المعجم السياسي",
+          "path": "Content/chapter-1-95.xhtml",
+          "letters": 3906,
+          "original_covered": 3808,
+          "corrected_covered": 3808
+        },
+        {
+          "chapter": "اللسان المُرَقَّع",
+          "path": "Content/chapter-1-96.xhtml",
+          "letters": 3697,
+          "original_covered": 3697,
+          "corrected_covered": 3697
+        },
+        {
+          "chapter": "سِرُّ القُبَّعة",
+          "path": "Content/chapter-1-97.xhtml",
+          "letters": 4571,
+          "original_covered": 4389,
+          "corrected_covered": 4389
+        },
+        {
+          "chapter": "سعد زغلول",
+          "path": "Content/chapter-1-98.xhtml",
+          "letters": 3492,
+          "original_covered": 3433,
+          "corrected_covered": 3433
+        },
+        {
+          "chapter": "حماسة الشعب",
+          "path": "Content/chapter-1-99.xhtml",
+          "letters": 4029,
+          "original_covered": 3925,
+          "corrected_covered": 3925
+        },
+        {
+          "chapter": "الجمهور",
+          "path": "Content/chapter-1-100.xhtml",
+          "letters": 5066,
+          "original_covered": 4898,
+          "corrected_covered": 4898
+        },
+        {
+          "chapter": "المجنون (١)",
+          "path": "Content/chapter-1-101.xhtml",
+          "letters": 7312,
+          "original_covered": 6501,
+          "corrected_covered": 6501
+        },
+        {
+          "chapter": "المجنون (٢)",
+          "path": "Content/chapter-1-102.xhtml",
+          "letters": 7532,
+          "original_covered": 6556,
+          "corrected_covered": 6556
+        },
+        {
+          "chapter": "المجنون (٣)",
+          "path": "Content/chapter-1-103.xhtml",
+          "letters": 7527,
+          "original_covered": 6616,
+          "corrected_covered": 6616
+        },
+        {
+          "chapter": "المجنون (٤)",
+          "path": "Content/chapter-1-104.xhtml",
+          "letters": 8989,
+          "original_covered": 7972,
+          "corrected_covered": 7972
+        },
+        {
+          "chapter": "المجنون (٥)",
+          "path": "Content/chapter-1-105.xhtml",
+          "letters": 9112,
+          "original_covered": 8125,
+          "corrected_covered": 8125
+        },
+        {
+          "chapter": "المجنون (٦)",
+          "path": "Content/chapter-1-106.xhtml",
+          "letters": 11059,
+          "original_covered": 10271,
+          "corrected_covered": 10271
+        },
+        {
+          "chapter": "السمُوُّ الروحي الأعظم والجمال الفني في البلاغة النبوية",
+          "path": "Content/chapter-1-108.xhtml",
+          "letters": 27479,
+          "original_covered": 27479,
+          "corrected_covered": 27479
+        },
+        {
+          "chapter": "قرآن الفجر",
+          "path": "Content/chapter-1-109.xhtml",
+          "letters": 3810,
+          "original_covered": 3810,
+          "corrected_covered": 3810
+        },
+        {
+          "chapter": "اللغة والدين والعادات باعتبارها من مقوِّمات الاستقلال",
+          "path": "Content/chapter-1-110.xhtml",
+          "letters": 6974,
+          "original_covered": 6974,
+          "corrected_covered": 6974
+        },
+        {
+          "chapter": "تجديدُ الإسلام رسالةُ الأزهر في القرن العشرين",
+          "path": "Content/chapter-1-111.xhtml",
+          "letters": 7814,
+          "original_covered": 7814,
+          "corrected_covered": 7814
+        },
+        {
+          "chapter": "الأسد",
+          "path": "Content/chapter-1-112.xhtml",
+          "letters": 7718,
+          "original_covered": 7709,
+          "corrected_covered": 7718
+        },
+        {
+          "chapter": "أمراء للبيع",
+          "path": "Content/chapter-1-113.xhtml",
+          "letters": 7723,
+          "original_covered": 7713,
+          "corrected_covered": 7723
+        },
+        {
+          "chapter": "العجوزان (١)",
+          "path": "Content/chapter-1-114.xhtml",
+          "letters": 5775,
+          "original_covered": 5763,
+          "corrected_covered": 5775
+        },
+        {
+          "chapter": "العجوزان (٢)",
+          "path": "Content/chapter-1-115.xhtml",
+          "letters": 5234,
+          "original_covered": 5234,
+          "corrected_covered": 5234
+        },
+        {
+          "chapter": "العجوزان (٣)",
+          "path": "Content/chapter-1-116.xhtml",
+          "letters": 6394,
+          "original_covered": 6394,
+          "corrected_covered": 6394
+        },
+        {
+          "chapter": "العجوزان (٤)",
+          "path": "Content/chapter-1-117.xhtml",
+          "letters": 8024,
+          "original_covered": 8005,
+          "corrected_covered": 8024
+        },
+        {
+          "chapter": "السطر الأخير من القصة",
+          "path": "Content/chapter-1-118.xhtml",
+          "letters": 7865,
+          "original_covered": 7865,
+          "corrected_covered": 7865
+        },
+        {
+          "chapter": "عاصفة القَدَر",
+          "path": "Content/chapter-1-119.xhtml",
+          "letters": 13140,
+          "original_covered": 13140,
+          "corrected_covered": 13140
+        },
+        {
+          "chapter": "القلب المسكين (١)",
+          "path": "Content/chapter-1-120.xhtml",
+          "letters": 5287,
+          "original_covered": 5218,
+          "corrected_covered": 5287
+        },
+        {
+          "chapter": "القلب المسكين (٢)",
+          "path": "Content/chapter-1-121.xhtml",
+          "letters": 5551,
+          "original_covered": 5551,
+          "corrected_covered": 5551
+        },
+        {
+          "chapter": "القلب المسكين (٣)",
+          "path": "Content/chapter-1-122.xhtml",
+          "letters": 5366,
+          "original_covered": 5366,
+          "corrected_covered": 5366
+        },
+        {
+          "chapter": "القلب المسكين (٤)",
+          "path": "Content/chapter-1-123.xhtml",
+          "letters": 4770,
+          "original_covered": 4770,
+          "corrected_covered": 4770
+        },
+        {
+          "chapter": "القلب المسكين (٥)",
+          "path": "Content/chapter-1-124.xhtml",
+          "letters": 5293,
+          "original_covered": 5293,
+          "corrected_covered": 5293
+        },
+        {
+          "chapter": "القلب المسكين (٦)",
+          "path": "Content/chapter-1-125.xhtml",
+          "letters": 5749,
+          "original_covered": 5658,
+          "corrected_covered": 5749
+        },
+        {
+          "chapter": "القلب المسكين (٧)",
+          "path": "Content/chapter-1-126.xhtml",
+          "letters": 5280,
+          "original_covered": 5274,
+          "corrected_covered": 5280
+        },
+        {
+          "chapter": "القلب المسكين (٨)",
+          "path": "Content/chapter-1-127.xhtml",
+          "letters": 9044,
+          "original_covered": 8907,
+          "corrected_covered": 9044
+        },
+        {
+          "chapter": "القلب المسكين (٩)",
+          "path": "Content/chapter-1-128.xhtml",
+          "letters": 5867,
+          "original_covered": 5820,
+          "corrected_covered": 5867
+        },
+        {
+          "chapter": "انتصار الحب",
+          "path": "Content/chapter-1-129.xhtml",
+          "letters": 2688,
+          "original_covered": 2638,
+          "corrected_covered": 2688
+        },
+        {
+          "chapter": "قنبلة بالبارود لا بالماء المقطر …",
+          "path": "Content/chapter-1-130.xhtml",
+          "letters": 3074,
+          "original_covered": 3020,
+          "corrected_covered": 3074
+        },
+        {
+          "chapter": "شيطان وشيطانة …",
+          "path": "Content/chapter-1-131.xhtml",
+          "letters": 8549,
+          "original_covered": 8549,
+          "corrected_covered": 8549
+        },
+        {
+          "chapter": "نهضة الأقطار العربية",
+          "path": "Content/chapter-1-132.xhtml",
+          "letters": 7165,
+          "original_covered": 7124,
+          "corrected_covered": 7165
+        },
+        {
+          "chapter": "لا تجني الصحافةُ على الأدب ولكن على فنِّيَّته",
+          "path": "Content/chapter-1-133.xhtml",
+          "letters": 8733,
+          "original_covered": 8733,
+          "corrected_covered": 8733
+        },
+        {
+          "chapter": "صعاليك الصحافة (١)",
+          "path": "Content/chapter-1-134.xhtml",
+          "letters": 5168,
+          "original_covered": 5168,
+          "corrected_covered": 5168
+        },
+        {
+          "chapter": "صعاليك الصحافة (٢)",
+          "path": "Content/chapter-1-135.xhtml",
+          "letters": 5501,
+          "original_covered": 5483,
+          "corrected_covered": 5501
+        },
+        {
+          "chapter": "صعاليك الصحافة (٣)",
+          "path": "Content/chapter-1-136.xhtml",
+          "letters": 7009,
+          "original_covered": 7009,
+          "corrected_covered": 7009
+        },
+        {
+          "chapter": "صعاليك الصحافة (٤)",
+          "path": "Content/chapter-1-137.xhtml",
+          "letters": 5910,
+          "original_covered": 5910,
+          "corrected_covered": 5910
+        },
+        {
+          "chapter": "أبو حنيفة ولكن بغير فقه!",
+          "path": "Content/chapter-1-138.xhtml",
+          "letters": 6076,
+          "original_covered": 6076,
+          "corrected_covered": 6076
+        },
+        {
+          "chapter": "الأدب والأديب",
+          "path": "Content/chapter-1-139.xhtml",
+          "letters": 12191,
+          "original_covered": 12191,
+          "corrected_covered": 12191
+        },
+        {
+          "chapter": "سِرُّ النبوغ في الأدب",
+          "path": "Content/chapter-1-140.xhtml",
+          "letters": 15295,
+          "original_covered": 15295,
+          "corrected_covered": 15295
+        },
+        {
+          "chapter": "نقد الشعر وفلسفته",
+          "path": "Content/chapter-1-141.xhtml",
+          "letters": 15440,
+          "original_covered": 15410,
+          "corrected_covered": 15440
+        },
+        {
+          "chapter": "فيلسوفٌ وفلاسفة …",
+          "path": "Content/chapter-1-142.xhtml",
+          "letters": 4782,
+          "original_covered": 4782,
+          "corrected_covered": 4782
+        },
+        {
+          "chapter": "شيطاني وشيطان طاغور …",
+          "path": "Content/chapter-1-143.xhtml",
+          "letters": 6798,
+          "original_covered": 6798,
+          "corrected_covered": 6798
+        },
+        {
+          "chapter": "فلسفة القصة ولماذا لا أكتب فيها …؟",
+          "path": "Content/chapter-1-144.xhtml",
+          "letters": 1641,
+          "original_covered": 1641,
+          "corrected_covered": 1641
+        },
+        {
+          "chapter": "شعر صبري",
+          "path": "Content/chapter-1-145.xhtml",
+          "letters": 12982,
+          "original_covered": 12888,
+          "corrected_covered": 12982
+        },
+        {
+          "chapter": "حافظ إبراهيم",
+          "path": "Content/chapter-1-146.xhtml",
+          "letters": 17737,
+          "original_covered": 17694,
+          "corrected_covered": 17737
+        },
+        {
+          "chapter": "كلمات عن حافظ",
+          "path": "Content/chapter-1-147.xhtml",
+          "letters": 9162,
+          "original_covered": 9162,
+          "corrected_covered": 9162
+        },
+        {
+          "chapter": "شوقي",
+          "path": "Content/chapter-1-148.xhtml",
+          "letters": 21759,
+          "original_covered": 21464,
+          "corrected_covered": 21759
+        },
+        {
+          "chapter": "بعد شوقي",
+          "path": "Content/chapter-1-149.xhtml",
+          "letters": 6462,
+          "original_covered": 6372,
+          "corrected_covered": 6462
+        },
+        {
+          "chapter": "الشعر العربي في خمسين سنة",
+          "path": "Content/chapter-1-150.xhtml",
+          "letters": 27767,
+          "original_covered": 27325,
+          "corrected_covered": 27767
+        },
+        {
+          "chapter": "الشيخ الخُضَرِي",
+          "path": "Content/chapter-1-151.xhtml",
+          "letters": 6976,
+          "original_covered": 6775,
+          "corrected_covered": 6976
+        },
+        {
+          "chapter": "رأي جديد في كتب الأدب القديمة",
+          "path": "Content/chapter-1-152.xhtml",
+          "letters": 8295,
+          "original_covered": 7895,
+          "corrected_covered": 8295
+        },
+        {
+          "chapter": "أمير الشعر في العصر القديم",
+          "path": "Content/chapter-1-153.xhtml",
+          "letters": 5076,
+          "original_covered": 4925,
+          "corrected_covered": 5076
+        },
+        {
+          "chapter": "البؤساء",
+          "path": "Content/chapter-1-154.xhtml",
+          "letters": 3256,
+          "original_covered": 3227,
+          "corrected_covered": 3256
+        },
+        {
+          "chapter": "المَلَّاح التَّائِه",
+          "path": "Content/chapter-1-155.xhtml",
+          "letters": 7228,
+          "original_covered": 7053,
+          "corrected_covered": 7228
+        },
+        {
+          "chapter": "المقتطف والمتنبي",
+          "path": "Content/chapter-1-156.xhtml",
+          "letters": 2993,
+          "original_covered": 2929,
+          "corrected_covered": 2993
+        },
+        {
+          "chapter": "محمد",
+          "path": "Content/chapter-1-157.xhtml",
+          "letters": 1957,
+          "original_covered": 1863,
+          "corrected_covered": 1957
+        },
+        {
+          "chapter": "ديوان الأعشاب",
+          "path": "Content/chapter-1-158.xhtml",
+          "letters": 5061,
+          "original_covered": 4880,
+          "corrected_covered": 5061
+        },
+        {
+          "chapter": "النجاح وكتاب سر النجاح",
+          "path": "Content/chapter-1-159.xhtml",
+          "letters": 3747,
+          "original_covered": 3600,
+          "corrected_covered": 3747
+        },
+        {
+          "chapter": "أبو تمام الشاعر",
+          "path": "Content/chapter-1-160.xhtml",
+          "letters": 6684,
+          "original_covered": 6468,
+          "corrected_covered": 6682
+        },
+        {
+          "chapter": "القديم والجديد",
+          "path": "Content/chapter-1-161.xhtml",
+          "letters": 5647,
+          "original_covered": 5551,
+          "corrected_covered": 5647
+        },
+        {
+          "chapter": "المرأة والميراث",
+          "path": "Content/chapter-1-162.xhtml",
+          "letters": 4738,
+          "original_covered": 4567,
+          "corrected_covered": 4738
+        },
+        {
+          "chapter": "كلمة مؤمنة في رد كلمة كافرة",
+          "path": "Content/chapter-1-163.xhtml",
+          "letters": 10898,
+          "original_covered": 10382,
+          "corrected_covered": 10898
+        },
+        {
+          "chapter": "القتل أنفى للقتل (١)",
+          "path": "Content/chapter-1-164.xhtml",
+          "letters": 1561,
+          "original_covered": 1422,
+          "corrected_covered": 1551
+        },
+        {
+          "chapter": "القتل أنفى للقتل (٢)",
+          "path": "Content/chapter-1-165.xhtml",
+          "letters": 1985,
+          "original_covered": 1763,
+          "corrected_covered": 1975
+        }
+      ]
+    },
+    {
+      "book": "كتاب المساكين",
+      "active_passages": 1069,
+      "source_chapters": 19,
+      "source_arabic_letters": 191186,
+      "original_covered_letters_estimate": 177260,
+      "corrected_covered_letters": 177260,
+      "original_coverage_percent": 92.716,
+      "corrected_coverage_percent": 92.716,
+      "original_missing_letters_estimate": 13926,
+      "wholly_unrepresented_chapters": [
+        "فاتحة",
+        "تمهيد",
+        "صفحة من كمال النبوةوأخلاق سيد الخلق"
+      ],
+      "boundary": {
+        "mapped": 1069,
+        "starts_mid": 442,
+        "ends_mid": 437,
+        "both_mid": 177,
+        "either_mid": 702,
+        "original_no_terminal": 444
+      },
+      "chapters": [
+        {
+          "chapter": "فاتحة",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 5070,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "تمهيد",
+          "path": "Content/dedication-1-2.xhtml",
+          "letters": 99,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "صفحة من كمال النبوةوأخلاق سيد الخلق",
+          "path": "Content/preface-1-3.xhtml",
+          "letters": 260,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "صفحة من الغيب",
+          "path": "Content/preface-1-4.xhtml",
+          "letters": 319,
+          "original_covered": 307,
+          "corrected_covered": 307
+        },
+        {
+          "chapter": "صفحة من الحكمة",
+          "path": "Content/preface-1-5.xhtml",
+          "letters": 180,
+          "original_covered": 175,
+          "corrected_covered": 175
+        },
+        {
+          "chapter": "مقدمة الطبعة الثانية",
+          "path": "Content/preface-1-6.xhtml",
+          "letters": 6127,
+          "original_covered": 6009,
+          "corrected_covered": 6009
+        },
+        {
+          "chapter": "مقدمة الطبعة الأولى",
+          "path": "Content/preface-1-7.xhtml",
+          "letters": 10637,
+          "original_covered": 10366,
+          "corrected_covered": 10366
+        },
+        {
+          "chapter": "غرض الكتاب",
+          "path": "Content/preface-1-8.xhtml",
+          "letters": 3372,
+          "original_covered": 3204,
+          "corrected_covered": 3204
+        },
+        {
+          "chapter": "الشيخ علي",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 10545,
+          "original_covered": 10251,
+          "corrected_covered": 10251
+        },
+        {
+          "chapter": "في وحي الروح",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 9816,
+          "original_covered": 9592,
+          "corrected_covered": 9592
+        },
+        {
+          "chapter": "الفقر والفقير",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 16500,
+          "original_covered": 16040,
+          "corrected_covered": 16040
+        },
+        {
+          "chapter": "مِسكينة! مِسكينة!",
+          "path": "Content/chapter-1-12.xhtml",
+          "letters": 9940,
+          "original_covered": 9870,
+          "corrected_covered": 9870
+        },
+        {
+          "chapter": "لؤم المال ووهم التعاسة",
+          "path": "Content/chapter-1-13.xhtml",
+          "letters": 16622,
+          "original_covered": 16065,
+          "corrected_covered": 16065
+        },
+        {
+          "chapter": "وهم الحياة والسعادة",
+          "path": "Content/chapter-1-14.xhtml",
+          "letters": 17694,
+          "original_covered": 17162,
+          "corrected_covered": 17162
+        },
+        {
+          "chapter": "سحق اللؤلؤة",
+          "path": "Content/chapter-1-15.xhtml",
+          "letters": 40462,
+          "original_covered": 39366,
+          "corrected_covered": 39366
+        },
+        {
+          "chapter": "الحظ",
+          "path": "Content/chapter-1-16.xhtml",
+          "letters": 12165,
+          "original_covered": 11907,
+          "corrected_covered": 11907
+        },
+        {
+          "chapter": "الحرب",
+          "path": "Content/chapter-1-17.xhtml",
+          "letters": 14044,
+          "original_covered": 10361,
+          "corrected_covered": 10361
+        },
+        {
+          "chapter": "الجمال والحب",
+          "path": "Content/chapter-1-18.xhtml",
+          "letters": 10223,
+          "original_covered": 9747,
+          "corrected_covered": 9747
+        },
+        {
+          "chapter": "الدين ولادة ثانية",
+          "path": "Content/chapter-1-19.xhtml",
+          "letters": 7111,
+          "original_covered": 6838,
+          "corrected_covered": 6838
+        }
+      ]
+    },
+    {
+      "book": "حديث القمر",
+      "active_passages": 517,
+      "source_chapters": 10,
+      "source_arabic_letters": 91400,
+      "original_covered_letters_estimate": 84579,
+      "corrected_covered_letters": 84579,
+      "original_coverage_percent": 92.537,
+      "corrected_coverage_percent": 92.537,
+      "original_missing_letters_estimate": 6821,
+      "wholly_unrepresented_chapters": [
+        "غرض الكتاب"
+      ],
+      "boundary": {
+        "mapped": 517,
+        "starts_mid": 183,
+        "ends_mid": 235,
+        "both_mid": 75,
+        "either_mid": 343,
+        "original_no_terminal": 189
+      },
+      "chapters": [
+        {
+          "chapter": "غرض الكتاب",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 3419,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الفصل الأول",
+          "path": "Content/chapter-1-2.xhtml",
+          "letters": 7680,
+          "original_covered": 7566,
+          "corrected_covered": 7566
+        },
+        {
+          "chapter": "الفصل الثاني",
+          "path": "Content/chapter-1-3.xhtml",
+          "letters": 7986,
+          "original_covered": 7752,
+          "corrected_covered": 7752
+        },
+        {
+          "chapter": "الفصل الثالث",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 10203,
+          "original_covered": 9989,
+          "corrected_covered": 9989
+        },
+        {
+          "chapter": "الفصل الرابع",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 4819,
+          "original_covered": 4697,
+          "corrected_covered": 4697
+        },
+        {
+          "chapter": "الفصل الخامس",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 10988,
+          "original_covered": 10882,
+          "corrected_covered": 10882
+        },
+        {
+          "chapter": "الفصل السادس",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 10750,
+          "original_covered": 10641,
+          "corrected_covered": 10641
+        },
+        {
+          "chapter": "الفصل السابع",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 14987,
+          "original_covered": 14697,
+          "corrected_covered": 14697
+        },
+        {
+          "chapter": "الفصل الثامن",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 11544,
+          "original_covered": 9508,
+          "corrected_covered": 9508
+        },
+        {
+          "chapter": "الفصل الأخير",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 9024,
+          "original_covered": 8847,
+          "corrected_covered": 8847
+        }
+      ]
+    },
+    {
+      "book": "رسائل الأحزان",
+      "active_passages": 497,
+      "source_chapters": 20,
+      "source_arabic_letters": 90177,
+      "original_covered_letters_estimate": 83120,
+      "corrected_covered_letters": 83120,
+      "original_coverage_percent": 92.174,
+      "corrected_coverage_percent": 92.174,
+      "original_missing_letters_estimate": 7057,
+      "wholly_unrepresented_chapters": [
+        "بعد ما كنتَ وكنَّا؟",
+        "الرسالة الثالثة",
+        "الرسالة الخامسة"
+      ],
+      "boundary": {
+        "mapped": 497,
+        "starts_mid": 243,
+        "ends_mid": 275,
+        "both_mid": 137,
+        "either_mid": 381,
+        "original_no_terminal": 265
+      },
+      "chapters": [
+        {
+          "chapter": "المقدمة",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 7210,
+          "original_covered": 6999,
+          "corrected_covered": 6999
+        },
+        {
+          "chapter": "الذكرى",
+          "path": "Content/chapter-1-2.xhtml",
+          "letters": 3025,
+          "original_covered": 3017,
+          "corrected_covered": 3017
+        },
+        {
+          "chapter": "بعد ما كنتَ وكنَّا؟",
+          "path": "Content/chapter-1-3.xhtml",
+          "letters": 200,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الرسالة الأولى",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 7189,
+          "original_covered": 6978,
+          "corrected_covered": 6978
+        },
+        {
+          "chapter": "الرسالة الثانية",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 5874,
+          "original_covered": 5481,
+          "corrected_covered": 5481
+        },
+        {
+          "chapter": "الرسالة الثالثة",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 1711,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الرسالة الرابعة",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 6511,
+          "original_covered": 6388,
+          "corrected_covered": 6388
+        },
+        {
+          "chapter": "الرسالة الخامسة",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 1764,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "الرسالة السادسة",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 6344,
+          "original_covered": 6325,
+          "corrected_covered": 6325
+        },
+        {
+          "chapter": "الرسالة السابعة",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 7212,
+          "original_covered": 6739,
+          "corrected_covered": 6739
+        },
+        {
+          "chapter": "الرسالة الثامنة",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 5392,
+          "original_covered": 4825,
+          "corrected_covered": 4825
+        },
+        {
+          "chapter": "الرسالة التاسعة",
+          "path": "Content/chapter-1-12.xhtml",
+          "letters": 5983,
+          "original_covered": 5926,
+          "corrected_covered": 5926
+        },
+        {
+          "chapter": "الرسالة العاشرة",
+          "path": "Content/chapter-1-13.xhtml",
+          "letters": 8506,
+          "original_covered": 8376,
+          "corrected_covered": 8376
+        },
+        {
+          "chapter": "الرسالة الحادية عشرة",
+          "path": "Content/chapter-1-14.xhtml",
+          "letters": 4579,
+          "original_covered": 4427,
+          "corrected_covered": 4427
+        },
+        {
+          "chapter": "الرسالة الثانية عشرة",
+          "path": "Content/chapter-1-15.xhtml",
+          "letters": 4916,
+          "original_covered": 4442,
+          "corrected_covered": 4442
+        },
+        {
+          "chapter": "الرسالة الثالثة عشرة",
+          "path": "Content/chapter-1-16.xhtml",
+          "letters": 2538,
+          "original_covered": 2442,
+          "corrected_covered": 2442
+        },
+        {
+          "chapter": "الرسالة الرابعة عشرة",
+          "path": "Content/chapter-1-17.xhtml",
+          "letters": 5766,
+          "original_covered": 5566,
+          "corrected_covered": 5566
+        },
+        {
+          "chapter": "الرسالة الخامسة عشرة",
+          "path": "Content/chapter-1-18.xhtml",
+          "letters": 2254,
+          "original_covered": 2040,
+          "corrected_covered": 2040
+        },
+        {
+          "chapter": "خاتمة الكتاب",
+          "path": "Content/chapter-1-19.xhtml",
+          "letters": 3000,
+          "original_covered": 2946,
+          "corrected_covered": 2946
+        },
+        {
+          "chapter": "تنبيه",
+          "path": "Content/chapter-1-20.xhtml",
+          "letters": 203,
+          "original_covered": 203,
+          "corrected_covered": 203
+        }
+      ]
+    },
+    {
+      "book": "تحت راية القرآن",
+      "active_passages": 1497,
+      "source_chapters": 48,
+      "source_arabic_letters": 384898,
+      "original_covered_letters_estimate": 222994,
+      "corrected_covered_letters": 222994,
+      "original_coverage_percent": 57.936,
+      "corrected_coverage_percent": 57.936,
+      "original_missing_letters_estimate": 161904,
+      "wholly_unrepresented_chapters": [
+        "تنبيه"
+      ],
+      "boundary": {
+        "mapped": 1497,
+        "starts_mid": 1382,
+        "ends_mid": 911,
+        "both_mid": 839,
+        "either_mid": 1454,
+        "original_no_terminal": 678
+      },
+      "chapters": [
+        {
+          "chapter": "تنبيه",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 850,
+          "original_covered": 0,
+          "corrected_covered": 0
+        },
+        {
+          "chapter": "بين يدي الكتاب",
+          "path": "Content/preface-1-2.xhtml",
+          "letters": 4692,
+          "original_covered": 2728,
+          "corrected_covered": 2728
+        },
+        {
+          "chapter": "المذهبان القديم والجديد",
+          "path": "Content/chapter-1-3.xhtml",
+          "letters": 9537,
+          "original_covered": 5495,
+          "corrected_covered": 5495
+        },
+        {
+          "chapter": "الميراث العربي",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 5030,
+          "original_covered": 3180,
+          "corrected_covered": 3180
+        },
+        {
+          "chapter": "الجملة القرآنية",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 7184,
+          "original_covered": 3892,
+          "corrected_covered": 3892
+        },
+        {
+          "chapter": "ما وراء الأكمة",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 8217,
+          "original_covered": 5986,
+          "corrected_covered": 5986
+        },
+        {
+          "chapter": "الرأي العام في العربية الفصحى",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 10501,
+          "original_covered": 7152,
+          "corrected_covered": 7152
+        },
+        {
+          "chapter": "تمصير اللغة",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 13796,
+          "original_covered": 10135,
+          "corrected_covered": 10135
+        },
+        {
+          "chapter": "جِلْدَةُ هِرَّة",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 2659,
+          "original_covered": 1005,
+          "corrected_covered": 1005
+        },
+        {
+          "chapter": "مقالات الأدب العربي في الجامعة المصرية",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 1855,
+          "original_covered": 883,
+          "corrected_covered": 883
+        },
+        {
+          "chapter": "مقال الجريدة الأول",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 5996,
+          "original_covered": 3774,
+          "corrected_covered": 3774
+        },
+        {
+          "chapter": "مقال الجريدة الثاني",
+          "path": "Content/chapter-1-12.xhtml",
+          "letters": 4432,
+          "original_covered": 2514,
+          "corrected_covered": 2514
+        },
+        {
+          "chapter": "الدكتور طه حسين وما يقرره",
+          "path": "Content/chapter-1-13.xhtml",
+          "letters": 5588,
+          "original_covered": 1714,
+          "corrected_covered": 1714
+        },
+        {
+          "chapter": "التاريخ",
+          "path": "Content/chapter-1-14.xhtml",
+          "letters": 9359,
+          "original_covered": 4549,
+          "corrected_covered": 4549
+        },
+        {
+          "chapter": "أسلوب طه حسين",
+          "path": "Content/chapter-1-15.xhtml",
+          "letters": 3024,
+          "original_covered": 1953,
+          "corrected_covered": 1953
+        },
+        {
+          "chapter": "القنبلة الأولى",
+          "path": "Content/chapter-1-16.xhtml",
+          "letters": 694,
+          "original_covered": 491,
+          "corrected_covered": 491
+        },
+        {
+          "chapter": "رسائل الأحزان",
+          "path": "Content/chapter-1-17.xhtml",
+          "letters": 11278,
+          "original_covered": 6227,
+          "corrected_covered": 6227
+        },
+        {
+          "chapter": "إلى الجامعة المصرية",
+          "path": "Content/chapter-1-18.xhtml",
+          "letters": 2094,
+          "original_covered": 1177,
+          "corrected_covered": 1177
+        },
+        {
+          "chapter": "وإلى الجامعة أيضًا",
+          "path": "Content/chapter-1-19.xhtml",
+          "letters": 2786,
+          "original_covered": 1048,
+          "corrected_covered": 1048
+        },
+        {
+          "chapter": "وشهد شاهد من أهلها",
+          "path": "Content/chapter-1-20.xhtml",
+          "letters": 4276,
+          "original_covered": 2577,
+          "corrected_covered": 2577
+        },
+        {
+          "chapter": "فلسفة كمضغ الماء",
+          "path": "Content/chapter-1-21.xhtml",
+          "letters": 3984,
+          "original_covered": 2093,
+          "corrected_covered": 2093
+        },
+        {
+          "chapter": "قال إنما أوتيته على «علم»!",
+          "path": "Content/chapter-1-22.xhtml",
+          "letters": 15430,
+          "original_covered": 8628,
+          "corrected_covered": 8628
+        },
+        {
+          "chapter": "أستاذ الآداب والقرآن",
+          "path": "Content/chapter-1-23.xhtml",
+          "letters": 12851,
+          "original_covered": 8651,
+          "corrected_covered": 8651
+        },
+        {
+          "chapter": "للتاريخ",
+          "path": "Content/chapter-1-24.xhtml",
+          "letters": 1972,
+          "original_covered": 956,
+          "corrected_covered": 956
+        },
+        {
+          "chapter": "كتاب الشعر الجاهلي",
+          "path": "Content/chapter-1-25.xhtml",
+          "letters": 6004,
+          "original_covered": 2891,
+          "corrected_covered": 2891
+        },
+        {
+          "chapter": "فلما أدركه الغرق …",
+          "path": "Content/chapter-1-26.xhtml",
+          "letters": 3092,
+          "original_covered": 1310,
+          "corrected_covered": 1310
+        },
+        {
+          "chapter": "موقف حرج لوزارة المعارف",
+          "path": "Content/chapter-1-27.xhtml",
+          "letters": 11948,
+          "original_covered": 7682,
+          "corrected_covered": 7682
+        },
+        {
+          "chapter": "طه حسين ابن الجامعة البكر!",
+          "path": "Content/chapter-1-28.xhtml",
+          "letters": 13418,
+          "original_covered": 7866,
+          "corrected_covered": 7866
+        },
+        {
+          "chapter": "عصبية طه حسين على الإسلام",
+          "path": "Content/chapter-1-29.xhtml",
+          "letters": 15960,
+          "original_covered": 10046,
+          "corrected_covered": 10046
+        },
+        {
+          "chapter": "قد تبين الرشد من الغي",
+          "path": "Content/chapter-1-30.xhtml",
+          "letters": 13194,
+          "original_covered": 7841,
+          "corrected_covered": 7841
+        },
+        {
+          "chapter": "واضرب لهم مثلًا",
+          "path": "Content/chapter-1-31.xhtml",
+          "letters": 14917,
+          "original_covered": 10345,
+          "corrected_covered": 10345
+        },
+        {
+          "chapter": "وشعر طه هو طه الشعر",
+          "path": "Content/chapter-1-32.xhtml",
+          "letters": 14895,
+          "original_covered": 9739,
+          "corrected_covered": 9739
+        },
+        {
+          "chapter": "خنفساء ذات لون أبيض",
+          "path": "Content/chapter-1-33.xhtml",
+          "letters": 13886,
+          "original_covered": 8285,
+          "corrected_covered": 8285
+        },
+        {
+          "chapter": "أعمالهم كرماد اشتدت به الريح",
+          "path": "Content/chapter-1-34.xhtml",
+          "letters": 14151,
+          "original_covered": 7842,
+          "corrected_covered": 7842
+        },
+        {
+          "chapter": "قال دمنة",
+          "path": "Content/chapter-1-35.xhtml",
+          "letters": 13984,
+          "original_covered": 8688,
+          "corrected_covered": 8688
+        },
+        {
+          "chapter": "حرية التفكير أم حرية التكفير",
+          "path": "Content/chapter-1-36.xhtml",
+          "letters": 14432,
+          "original_covered": 7811,
+          "corrected_covered": 7811
+        },
+        {
+          "chapter": "ذو الأقفال",
+          "path": "Content/chapter-1-37.xhtml",
+          "letters": 12722,
+          "original_covered": 7326,
+          "corrected_covered": 7326
+        },
+        {
+          "chapter": "فيلسوفة النمل",
+          "path": "Content/chapter-1-38.xhtml",
+          "letters": 15175,
+          "original_covered": 7634,
+          "corrected_covered": 7634
+        },
+        {
+          "chapter": "مسلم لفظًا لا معنى",
+          "path": "Content/chapter-1-39.xhtml",
+          "letters": 14065,
+          "original_covered": 9098,
+          "corrected_covered": 9098
+        },
+        {
+          "chapter": "رأيي في الحضارة الغربية",
+          "path": "Content/chapter-1-40.xhtml",
+          "letters": 7540,
+          "original_covered": 3926,
+          "corrected_covered": 3926
+        },
+        {
+          "chapter": "المُجدِّد الجريء",
+          "path": "Content/chapter-1-41.xhtml",
+          "letters": 12936,
+          "original_covered": 7301,
+          "corrected_covered": 7301
+        },
+        {
+          "chapter": "الجامعة في مجلس النواب",
+          "path": "Content/chapter-1-42.xhtml",
+          "letters": 1779,
+          "original_covered": 1147,
+          "corrected_covered": 1147
+        },
+        {
+          "chapter": "جلسة يوم الإثنين",
+          "path": "Content/chapter-1-43.xhtml",
+          "letters": 2354,
+          "original_covered": 1734,
+          "corrected_covered": 1734
+        },
+        {
+          "chapter": "مسألة طه حسين",
+          "path": "Content/chapter-1-44.xhtml",
+          "letters": 3733,
+          "original_covered": 2268,
+          "corrected_covered": 2268
+        },
+        {
+          "chapter": "خطبة الأستاذ القاياتي",
+          "path": "Content/chapter-1-45.xhtml",
+          "letters": 6101,
+          "original_covered": 2352,
+          "corrected_covered": 2352
+        },
+        {
+          "chapter": "بيان رئيس الحكومة",
+          "path": "Content/chapter-1-46.xhtml",
+          "letters": 6907,
+          "original_covered": 1606,
+          "corrected_covered": 1606
+        },
+        {
+          "chapter": "كلمة جريدة الأهرام الغراء",
+          "path": "Content/chapter-1-47.xhtml",
+          "letters": 3075,
+          "original_covered": 1118,
+          "corrected_covered": 1118
+        },
+        {
+          "chapter": "جلسة يوم الثلاثاء",
+          "path": "Content/chapter-1-48.xhtml",
+          "letters": 545,
+          "original_covered": 330,
+          "corrected_covered": 330
+        }
+      ]
+    },
+    {
+      "book": "السحاب الأحمر",
+      "active_passages": 556,
+      "source_chapters": 11,
+      "source_arabic_letters": 91417,
+      "original_covered_letters_estimate": 87018,
+      "corrected_covered_letters": 87018,
+      "original_coverage_percent": 95.188,
+      "corrected_coverage_percent": 95.188,
+      "original_missing_letters_estimate": 4399,
+      "wholly_unrepresented_chapters": [],
+      "boundary": {
+        "mapped": 556,
+        "starts_mid": 190,
+        "ends_mid": 216,
+        "both_mid": 72,
+        "either_mid": 334,
+        "original_no_terminal": 207
+      },
+      "chapters": [
+        {
+          "chapter": "مقدمة الطبعة الأولى",
+          "path": "Content/preface-1-1.xhtml",
+          "letters": 3759,
+          "original_covered": 3125,
+          "corrected_covered": 3125
+        },
+        {
+          "chapter": "كلمة",
+          "path": "Content/preface-1-2.xhtml",
+          "letters": 2645,
+          "original_covered": 2640,
+          "corrected_covered": 2640
+        },
+        {
+          "chapter": "القمر الطالع",
+          "path": "Content/chapter-1-3.xhtml",
+          "letters": 5393,
+          "original_covered": 5242,
+          "corrected_covered": 5242
+        },
+        {
+          "chapter": "النجمة الهاوية",
+          "path": "Content/chapter-1-4.xhtml",
+          "letters": 3341,
+          "original_covered": 2869,
+          "corrected_covered": 2869
+        },
+        {
+          "chapter": "السجين",
+          "path": "Content/chapter-1-5.xhtml",
+          "letters": 11244,
+          "original_covered": 10988,
+          "corrected_covered": 10988
+        },
+        {
+          "chapter": "الربيطة",
+          "path": "Content/chapter-1-6.xhtml",
+          "letters": 16351,
+          "original_covered": 15169,
+          "corrected_covered": 15169
+        },
+        {
+          "chapter": "المنافق",
+          "path": "Content/chapter-1-7.xhtml",
+          "letters": 8061,
+          "original_covered": 7772,
+          "corrected_covered": 7772
+        },
+        {
+          "chapter": "الصّغيران",
+          "path": "Content/chapter-1-8.xhtml",
+          "letters": 11287,
+          "original_covered": 11020,
+          "corrected_covered": 11020
+        },
+        {
+          "chapter": "الشيخ علي",
+          "path": "Content/chapter-1-9.xhtml",
+          "letters": 10212,
+          "original_covered": 9777,
+          "corrected_covered": 9777
+        },
+        {
+          "chapter": "الشيخ أحمد",
+          "path": "Content/chapter-1-10.xhtml",
+          "letters": 9703,
+          "original_covered": 9414,
+          "corrected_covered": 9414
+        },
+        {
+          "chapter": "الشيخ محمد عبده",
+          "path": "Content/chapter-1-11.xhtml",
+          "letters": 9421,
+          "original_covered": 9002,
+          "corrected_covered": 9002
+        }
+      ]
+    }
+  ],
+  "largest_gaps": [
+    {
+      "book": "وحي القلم",
+      "chapter": "السَّمكة (١)",
+      "path": "Content/chapter-1-73.xhtml",
+      "missing_arabic_letters": 10252,
+      "sample": "حدَّث أحمد بن مسكين الفقيه البغدادي قال: حصَلْت في مدينة «بَلْخ» سنة ثلاثين ومائتين، وعالمها يومئذٍ شيخ خُراسان أبو عبد الرحمن الز"
+    },
+    {
+      "book": "كتاب المساكين",
+      "chapter": "فاتحة",
+      "path": "Content/preface-1-1.xhtml",
+      "missing_arabic_letters": 5070,
+      "sample": "كان الرافعي — رحمه الله — شاعر النفس، مرهف الحس، رقيق القلب، قوي العاطفة، يرى المنظر الأليم فتنفعل به نفسه ويتحرك خاطره ويتفطر قلب"
+    },
+    {
+      "book": "كتاب المساكين",
+      "chapter": "الحرب",
+      "path": "Content/chapter-1-17.xhtml",
+      "missing_arabic_letters": 3485,
+      "sample": "قال «الشيخ علي»: وهذا آخِر قول الشيخ علي. على الكوكب الهاوي حسناء أفقرتها الحرب، وكيف تتلقاها الحقيقة؟ طَرِيدَةُ بُؤْسٍ مَلَّ مِنْ"
+    },
+    {
+      "book": "حديث القمر",
+      "chapter": "غرض الكتاب",
+      "path": "Content/preface-1-1.xhtml",
+      "missing_arabic_letters": 3419,
+      "sample": "هذه مقالة صرفت فيها وجه الحديث إلى القمر وبعثت إلى الكون في أشعة الفجر كلماتها. ولقد كان القمر بضيائه كأنه ينبوع يتفجر في نفسي، فك"
+    },
+    {
+      "book": "حديث القمر",
+      "chapter": "الفصل الثامن",
+      "path": "Content/chapter-1-9.xhtml",
+      "missing_arabic_letters": 1871,
+      "sample": "الشرق المريض يا من لهذا المريض المدنَف العاني مردِّد النفس من آنٍ إلى آنٍ إذا رأى الليل ظن القبرَ شقَّ له وظن أنجمَه آثار أكفان وي"
+    },
+    {
+      "book": "وحي القلم",
+      "chapter": "قصيدةٌ مترجمةٌ عن الشيطان",
+      "path": "Content/chapter-1-36.xhtml",
+      "missing_arabic_letters": 1801,
+      "sample": "وللأخلاق المهزومة سلاح من الدين قد صَدِئ؛ وسلاحٌ من الحياء مكسور! يا لحوم البحر! سلخك من ثيابك جزار … ••• الشاطئ كبير كبير، يسع ال"
+    },
+    {
+      "book": "رسائل الأحزان",
+      "chapter": "الرسالة الخامسة",
+      "path": "Content/chapter-1-8.xhtml",
+      "missing_arabic_letters": 1764,
+      "sample": "فَجْرُ الهوى من ثَغْرها البسَّامِ مُتطايرُ اللَّمحاتِ فوق ظلامي رفَّت عليَّ ظِلالُه وتنفَّست بندى الشبابِ على فؤادي الظامي ذهبت هم"
+    },
+    {
+      "book": "رسائل الأحزان",
+      "chapter": "الرسالة الثالثة",
+      "path": "Content/chapter-1-6.xhtml",
+      "missing_arabic_letters": 1711,
+      "sample": "حسناءُ، خالقُها أتَمَّ جمالَها سألَتْهُ مُعجِزةَ الهوى فأنالها لما حَبَاها اللهُ جلَّ جلالُه بالحسن منفردًا أجلَّ جلالَها تُضنِي ا"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "بيان رئيس الحكومة",
+      "path": "Content/chapter-1-46.xhtml",
+      "missing_arabic_letters": 1429,
+      "sample": "وإني أفهم أن يُظهر المجلس استياءه من الكتاب، أو أن يترك لوزير المعارف الحرية في اتخاذ إجراءات علاوة على ما اتخذ من قبل، أما أن يقر"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "الدكتور طه حسين وما يقرره",
+      "path": "Content/chapter-1-13.xhtml",
+      "missing_arabic_letters": 1318,
+      "sample": "وإذا كان الأمر كذلك فليتفضل علينا الأستاذ ويقل لنا: مَنْ مِنْ ملوك المسلمين وحكامهم هو الذي أمر بوأد الشعر الوثني واليهودي والنصرا"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "بيان رئيس الحكومة",
+      "path": "Content/chapter-1-46.xhtml",
+      "missing_arabic_letters": 1251,
+      "sample": "رئيس مجلس الوزراء : هذه المسألة من اختصاص السلطة التنفيذية، وللمجلس الحق في إبداء رغبات بخصوصها، فتبحث الحكومة هذه الرغبات لترى إذ"
+    },
+    {
+      "book": "أوراق الورد",
+      "chapter": "في معاني التنهدات",
+      "path": "Content/chapter-1-40.xhtml",
+      "missing_arabic_letters": 1197,
+      "sample": "القلب وحده مكان المستحيل! ••• رغبتي كأنها حكم من أحكام الشوق النافذة على قلبي. حكم عليه بأن يظل أبدًا يريد ويشتهي. أي حكم عليه بأن"
+    },
+    {
+      "book": "وحي القلم",
+      "chapter": "الربيع",
+      "path": "Content/chapter-1-7.xhtml",
+      "missing_arabic_letters": 1060,
+      "sample": "ويكون الهواء كأنه من شفاهٍ متحابة يتنفس بعضها على بعض. ويعود كل شيء يلتمع؛ لأن الحياة كلها ينبض فيها عِرق النور، ويرجع كل حي يغني؛"
+    },
+    {
+      "book": "وحي القلم",
+      "chapter": "اليمامتان",
+      "path": "Content/chapter-1-4.xhtml",
+      "missing_arabic_letters": 892,
+      "sample": "على فُسطاطِ الأمير يمامةٌ جاثمةٌ تَحْضُنُ بيضَها تركها الأمير تصنع الحياة، وذهب هو يصنع الموت! هي كأسعد امرأة؛ ترى وتلمس أحلامها إ"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "الدكتور طه حسين وما يقرره",
+      "path": "Content/chapter-1-13.xhtml",
+      "missing_arabic_letters": 892,
+      "sample": "قضايا تخمينية أو تصورية إنما يرتكن على أساس لا هو بالمأمون ولا هو محل للثقة والاعتبار. وإذا كانت هذه هي المبادئ الأولية المسلَّم ب"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "وشهد شاهد من أهلها",
+      "path": "Content/chapter-1-20.xhtml",
+      "missing_arabic_letters": 888,
+      "sample": "يحتج الدكتور هيكل لمذهب أناتول فرانس بأستاذ الجامعة الذي عبر عنه بأنه «أساتذة الجامعة»، ومنذ أيام احتج بعض المبشِّرين المسيحيين بأ"
+    },
+    {
+      "book": "وحي القلم",
+      "chapter": "قصيدة مترجمة عن المَلَك",
+      "path": "Content/chapter-1-37.xhtml",
+      "missing_arabic_letters": 877,
+      "sample": "هي الطهر والعفة، هي الوفاء والأَنَفة، هي الصبر والعزيمة، وهي كل فضائل الأم. فما هو طريقها الجديد في الحياة الفاضلة، إلا طريقها الق"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "بيان رئيس الحكومة",
+      "path": "Content/chapter-1-46.xhtml",
+      "missing_arabic_letters": 853,
+      "sample": "فإذا رأى المجلس مع ذلك ضرورة لتبليغ النيابة فلا مانع من أن يبدي هذه الرغبة، على أن تكون من ضمن الإجراءات التي تتخذها الحكومة. الرئ"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "تنبيه",
+      "path": "Content/preface-1-1.xhtml",
+      "missing_arabic_letters": 850,
+      "sample": "نلفت القراء إلى أننا في هذا الكتاب إنما نعمل على إسقاط فكرة خطرة، وإذا هي قامت اليوم بفلان الذي نعرفه فقد تكون غدًا فيمن لا نعرفه،"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "رسائل الأحزان",
+      "path": "Content/chapter-1-17.xhtml",
+      "missing_arabic_letters": 811,
+      "sample": "قال: فأين هو؟ قلت: اسمع؛ هذا هو التوقيع: «فعلوا هذا، نعم فعلوه، فعلوه؛ أقسم لقد فعلوه، فعلوه …» أفمن يكتب هذا الهراء ونحوه يرتقي ب"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "جِلْدَةُ هِرَّة",
+      "path": "Content/chapter-1-9.xhtml",
+      "missing_arabic_letters": 801,
+      "sample": "وأنت فإذا كنت محاميًا أفلا يكون من واجبك أن تلبس اللصَّ إذا دافعت يومًا عن لص، فتقف الوقفة الشريفة وإن فكرك وذكاءك ومنطقك كل ذلك ي"
+    },
+    {
+      "book": "أوراق الورد",
+      "chapter": "فاتحة",
+      "path": "Content/preface-1-1.xhtml",
+      "missing_arabic_letters": 764,
+      "sample": "إنه ليس معي إلا ظلالها، ولكنها ظلال حية تروح وتجيء في ذاكرتي، وكل ما كان ومضى هو في هذه الظلال الحية كائن لا يفنى، وكما يرى الشاعر"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "حرية التفكير أم حرية التكفير",
+      "path": "Content/chapter-1-36.xhtml",
+      "missing_arabic_letters": 763,
+      "sample": "فقد قالت العلماء: إن خير ما يكون الخير إذا هو جاء بعد شر ما كان من الشر. قال البركان: أيها الزلزال، لا تغتر بالفلسفة والخيال، فإن "
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "فيلسوفة النمل",
+      "path": "Content/chapter-1-38.xhtml",
+      "missing_arabic_letters": 761,
+      "sample": "الفحل عن الوحدة والشخصية فيما يقلده، وإن غفل فأين تذهب شخصيته هو؟ وما هي هذه الشخصية الشعرية عند طه؟ يقول في صفحة ١٦٠ في ترجمة مهل"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "كتاب الشعر الجاهلي",
+      "path": "Content/chapter-1-25.xhtml",
+      "missing_arabic_letters": 751,
+      "sample": "نطالب فضيلتكم والحكومة بذلك حرصًا على أبناء الدولة أن يتفشى هذا الداء فيهم، وهم رجال المستقبل وسيكون بيدهم الحل والعقد في مهام الأ"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "الدكتور طه حسين وما يقرره",
+      "path": "Content/chapter-1-13.xhtml",
+      "missing_arabic_letters": 728,
+      "sample": "وإذا كان الأمر كذلك كان من المستحيل أن يقرر بطريقة علمية وعلى وجه الجزم واليقين بعدم تسرب شعر أهل هاتِهِ الديانات إلينا، وأن الموج"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "رسائل الأحزان",
+      "path": "Content/chapter-1-17.xhtml",
+      "missing_arabic_letters": 713,
+      "sample": "هن ثلاثة أيها الفاضل: فإما طبيعة في النفس مبنية على المكابرة والمراء، لا تبالي معها أن تحذف العقل وتسقط الخلق وتمتهن الكرامة وتقول"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "رأيي في الحضارة الغربية",
+      "path": "Content/chapter-1-40.xhtml",
+      "missing_arabic_letters": 709,
+      "sample": "ولكن الشأن حين تتناسخ الأجيال خلقًا بعد خلق ويظهر على هذه الأرض الإنسان الميكانيكي الوارث أخلاقه وطباعه من الآلات أكثر مما يرثها م"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "حرية التفكير أم حرية التكفير",
+      "path": "Content/chapter-1-36.xhtml",
+      "missing_arabic_letters": 685,
+      "sample": "ولكن هذا كله قد وقع في درس طه حسين! يقول الأستاذ المدير في حكمه الذهبية: «أترى لو أنك تفكر تحت وصاية الغير هل أنت تفكر؟ فإذا تعلقت"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "ذو الأقفال",
+      "path": "Content/chapter-1-37.xhtml",
+      "missing_arabic_letters": 651,
+      "sample": "وهل يجوز في رأي شيخ الأزهر أن تنفق الجامعة على تعليم الكفر من أوقاف المسلمين، ثم تعود فتنفق من هذه الأموال على شراء الكفر من صاحبه"
+    },
+    {
+      "book": "أوراق الورد",
+      "chapter": "قال القمر …",
+      "path": "Content/chapter-1-11.xhtml",
+      "missing_arabic_letters": 650,
+      "sample": "يا ليلُ، هيجتَ أشواقًا أداريها فسلْ بها البدرَ: إن البدر يَدريها رأى حقيقةَ هذا الحس غامضة فجاء يظهرها للناس تشبيهًا في صورة من جم"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "عصبية طه حسين على الإسلام",
+      "path": "Content/chapter-1-29.xhtml",
+      "missing_arabic_letters": 647,
+      "sample": "سيدعي عليه ويغض منه فقيد غرضه بها ليقول للناس: انظروا فإنه … وافهموا فإنه … وأما عصبية الرجل على أئمة المسلمين فقد مر من ذلك نبذ، "
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "أعمالهم كرماد اشتدت به الريح",
+      "path": "Content/chapter-1-34.xhtml",
+      "missing_arabic_letters": 641,
+      "sample": "قال دمنة: ثم إن الفيلسوفة أرادت أن تَسْبح وترى الأرض حتى تنتهي إلى مصر فترى آثار الفرعون تتْخمون، فلما جاوزت البحر ووقعت في الأرض "
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "فلما أدركه الغرق …",
+      "path": "Content/chapter-1-26.xhtml",
+      "missing_arabic_letters": 638,
+      "sample": "ألا تنطق عبارة الكتاب أنه ما كُتب إلا لغرضين: أولهما أن «تُبلِّغه» الجامعة الحكومة كأنه حل حاسم للمشكلة معها؛ والثاني أن «تنشره» ا"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "خنفساء ذات لون أبيض",
+      "path": "Content/chapter-1-33.xhtml",
+      "missing_arabic_letters": 624,
+      "sample": "وفي صفحة ١٥٢ بعد أن روى مطلع قصيدة لعبيد بن الأبرص: «لولا أننا نؤثر الإيجاز ونحرص عليه لروينا لك هذا الشعر ووضعنا يدك على موضع الت"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "خنفساء ذات لون أبيض",
+      "path": "Content/chapter-1-33.xhtml",
+      "missing_arabic_letters": 622,
+      "sample": "وإذا نحن وضعنا هذه الساعة في ثوب هذا المتشرد وكانت عاملة محررة ثم وضعناها يومًا آخر وهي معطلة خربة، فهل هذا اليوم عنده إلا كهذا ال"
+    },
+    {
+      "book": "وحي القلم",
+      "chapter": "الربيع",
+      "path": "Content/chapter-1-7.xhtml",
+      "missing_arabic_letters": 604,
+      "sample": "يقف الشاعر بإزاء جمال الطبيعة، فلا يملك إلا أن يتدفق ويهتز ويطرَب. لأن السر الذي انبثق هنا في الأرض، يريد أن ينبثق هناك في النفس. "
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "خطبة الأستاذ القاياتي",
+      "path": "Content/chapter-1-45.xhtml",
+      "missing_arabic_letters": 603,
+      "sample": "إذا كان قد ارتد بكتابه ثم رجع إلى الإسلام بعد ذلك فهو مسلم، ولكن التوبة لا تغفر الذنب ولا تعفي من العقوبة؛ وقد كنت أريد أن أقترح ا"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "طه حسين ابن الجامعة البكر!",
+      "path": "Content/chapter-1-28.xhtml",
+      "missing_arabic_letters": 592,
+      "sample": "قال طه في صفحة ١٠٢: «وهناك لون من ألوان القصص كان الناس يتحدثون به ويميلون إليه ميلًا شديدًا ويروون فيه الأكاذيب والأعاجيب، وهو أخ"
+    },
+    {
+      "book": "تحت راية القرآن",
+      "chapter": "خطبة الأستاذ القاياتي",
+      "path": "Content/chapter-1-45.xhtml",
+      "missing_arabic_letters": 580,
+      "sample": "إننا لا نتكلم في هذا إلا بباعث المحافظة على الدين، وليس ذلك بالأمر الذي يهم المسلم دون غيره، فإن كرامة الأديان على السواء يجب أن ت"
+    }
+  ],
+  "boundary_examples": [
+    {
+      "id": 3,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "الشاعر الخالص للحب. الموقوف الضلوع على الهوى! ••• ",
+      "excerpt": "وأما بعد، فإننا لا نعرف في تاريخ الأدب العربي كله رسالة كتبت من هذا الطراز، على كثرة كتاب العربية وكتبها، وعلى ما أبدعوا في فنوان الترسل، وعلى أن هذه العربية من",
+      "after": " حتى لو أمكن أن ترسل لغات الأمم ألفاظها تستبق في ا"
+    },
+    {
+      "id": 6,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "وهند، والمهذب ولذة، وذو الرمة ومية، وقابوس ومنية، ",
+      "excerpt": "والمخبل السعدي والميلاء، ووضاح اليمن وأم البنين، وبشر وهند، وابن أبي ربيعة والثريا (وثريات كثيرة …) والأحوص وسلامة، ونصيب وزينب، وأبو العتاهية وعتبة، وابن الأحن",
+      "after": " … اشتهر من شعراء الغزل خاصة كثيرون، منهم: ابن أدي"
+    },
+    {
+      "id": 20,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "سيب؛ لأن الشعر أيسر عملًا وأخف مؤنة في هذا الباب؛ ",
+      "excerpt": "إذ يعين بقوافيه على الإبداع في المعاني فإن القافية كثيرًا ما تخترع المعنى وتلهمه الشاعر، ثم الشعر يصحبه الوزن واللحن فيعين بنسقه أيضًا كما يعين بقوافيه، ثم تجيء",
+      "after": " بخلاف الكتابة: فلا يجدي فيها السطران والأسطر القل"
+    },
+    {
+      "id": 21,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "ات اليسيرة فيجيء كل ذلك على أتمه وأحسنه ويقوم به، ",
+      "excerpt": "بخلاف الكتابة: فلا يجدي فيها السطران والأسطر القليلة في رسالة تصف الحب، وما ستر هناك يفضح هنا، وما أعان في الشعر يخذلُ في النثر، والشعر إجمال والكتابة تفصيل:",
+      "after": " وأنت فاعمد إلى بيتين من رائع الغزل كقول ابن الطثر"
+    },
+    {
+      "id": 30,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "س عليها، ثم رسالة أخرى منه فكتبت منية إلى حبيبها: ",
+      "excerpt": "من سن سنة فليرض بأن يُحكم عليه بها؛ ومن سأل مسألة فليرض من العطية بقدر بذله، لكل عمل ثواب، ولكل فعل جزاء، ومن بدأ بالظلم كان أظلم، ومن انتصر فقد أنصف، والعفو أق",
+      "after": " الموت أروح من الهوى، اليأس أول سبب الراحة، السحر "
+    },
+    {
+      "id": 34,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "رة، وأرادا أن يخطبا الناس لإقامة صلاة الجمعة؟ ••• ",
+      "excerpt": "على أن بلغاء الكتاب في كل عصر تناولوا في ترسلهم فن (الإخوانيات) وأجروا فيه رسائل المودة والشوق والصداقة والاستعطاف والعتاب والاعتذار والاستزارة لمجالس اللذات وا",
+      "after": " وأنت تجد رسائلهم منثورة في كتب الأدب ومن أبدعها ق"
+    },
+    {
+      "id": 41,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "ستحكم كما يمس الدم الحي عروقه التي يدور فيها. ••• ",
+      "excerpt": "ولم نقف على اسم كتاب أفرد لرسائل الحب، ولو أنهم كتبوا فيها لجمعت كغيرها وأفردت بالتدوين، بيد أن للقيان الأديبات المتظرفات ضربًا من رسائل الحب يكتبنها بالذهب وال",
+      "after": " ويتخذن لها الزنابير الحريرية تربطها، ويطيبنها بال"
+    },
+    {
+      "id": 42,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "صيني وضروب الديباج، ويجعلن ظروفها طرائف المناديل؛ ",
+      "excerpt": "ويتخذن لها الزنابير الحريرية تربطها، ويطيبنها بالمسك والذرائر، ولا يكتبن فيها إلا «نتف الألفاظ المهلكة",
+      "after": " … وملح المكاتبة، وطرائف المعاتبة، وجميل المطالبة،"
+    },
+    {
+      "id": 47,
+      "book": "أوراق الورد",
+      "chapter": "صدر من التاريخ",
+      "before": "ما هي في اللسان، وليس الكتاب إلا رسولًا لا رسالة، ",
+      "excerpt": "وقد نقل صاحب الأغاني في ترجمة «عريب» الحسناء الفاتنة المغنية الشاعرة الكاتبة البليغة المتعشقة التي تكاد تشبه الأديبة الفرنسية الشهيرة المتسمية (جورج ساند) في عش",
+      "after": " فمد عينه إليها «فكاتبها فأجابته» وقال أيضًا: إنها"
+    },
+    {
+      "id": 58,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "اح من يتناولها إذا تابع إلحاحه عليها ولو بالتنهد، ",
+      "excerpt": "ثم في بناء عقدها على أن تتحلل أو تذوي إن لم يمسكها مع بنائها الرفيق حذر من أن تكون في يده",
+      "after": " … لأنها على يده فن لا وردة. ثم دنت الشاعرة الجميل"
+    },
+    {
+      "id": 61,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "اء حائط من البلور: فالآلام دائمًا بمنزلة من القلب ",
+      "excerpt": "المحب والأشواق منه أبدًا على أسباب؛ ومن أحب مرة فما اهتدى إلى حبيب ينتهي منه إذا سلاه، وإنما ابتدأ في جمال هذا الحبيب أشواق الحياة التي لا تنتهي، وعرف من الحب ط",
+      "after": " إذ ليس ذلك اتصالًا بين المسافات المكونة للأبعاد أ"
+    },
+    {
+      "id": 68,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "هذا الإنسان لا يعطي الدنيا إلا من سبيل حرمانه هو، ",
+      "excerpt": "وكأنما يحترق قلبه ليسطع بالنور والدفء على القلوب المظلمة الباردة التي لا يكون الحب فيها إلا خديعة مسولة من الطبيعة بين الجنسين حين تعمد إلى حسابها العجيب في جعل",
+      "after": " فاسم الفضيلة عندهم غفلة، والسمو كبرياء، والصبر بل"
+    },
+    {
+      "id": 69,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "انية الحياة، نحلوها أسماء من طباعهم لا من طباعها؛ ",
+      "excerpt": "فاسم الفضيلة عندهم غفلة، والسمو كبرياء، والصبر بلادة، والأنفة حماقة، والروحانية ضعف، والعفة خيبة، والحب اسمه الفسق",
+      "after": " …! ••• وصاحب هذه الرسائل يرى نفسه في الحب كأنما و"
+    },
+    {
+      "id": 70,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "روحانية ضعف، والعفة خيبة، والحب اسمه الفسق …! ••• ",
+      "excerpt": "وصاحب هذه الرسائل يرى نفسه في الحب كأنما وضع على هامش الناس، منطلقًا غير مقيد، عزيزًا غير ذليل؛",
+      "after": " فهو كالسطر الذي يُكتب على هامش الصفحة يستعرض ما م"
+    },
+    {
+      "id": 71,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "لى هامش الناس، منطلقًا غير مقيد، عزيزًا غير ذليل؛ ",
+      "excerpt": "فهو كالسطر الذي يُكتب على هامش الصفحة يستعرض ما ملأها بين أعلاها وأسفلها، وله الشرح والتعليق وما في معناهما، إلى التهكم والضحك والسخرية، ومن ثم فرسائله كذلك على",
+      "after": " إذ هو يشبه أن يكون روح اللحم والدم في اللغة، ويتو"
+    },
+    {
+      "id": 72,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "الكتاب في أوربا، ولا طلاوة لرسائلهم وقصصهم بغيره؛ ",
+      "excerpt": "إذ هو يشبه أن يكون روح اللحم والدم في اللغة، ويتوخون التأثير من أقرب الطرق إليه، فيمسون شهوات القراء بالحادثة والوصف والعبارة كما يدر لعاب الجائع على ألفاظ الطع",
+      "after": " … وإنما نحن نرى أن لحياة الحب — حتى يكون حبًّا صح"
+    },
+    {
+      "id": 78,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": " يمين ولا شمال، وما هي إلا أن تمضي أمام أمام. ••• ",
+      "excerpt": "إنك لا ترى في هذه الرسائل ما ينزع به الكلام ذلك المنزَعَ الذي أشرنا إليه آنفًا، ولا ما يتوسع به كتّاب أوربا من الحشو الذي يوجه على عِلل مختلفة بين التاريخ والاج",
+      "after": " ولقد كانت حوادث صاحبنا في حبه كالسحب الرقيقة في س"
+    },
+    {
+      "id": 79,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": "نا خالص للجمال بذاته، واقع من الحب في خاص معانيه، ",
+      "excerpt": "ولقد كانت حوادث صاحبنا في حبه كالسحب الرقيقة في سماواتها، عمرَ ساعة من الشفق، وتأتي وعليها ألوانها الإلهية أصباغًا واقعة كما تتفق، ثم لا يكون الجمال والتناسب مع",
+      "after": " ولعمري لمن كتب في الحب والجمال بقلم لقد كتب صاحب "
+    },
+    {
+      "id": 80,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": " الحب والجمال بقلم لقد كتب صاحب هذه الرسائل بقلب؛ ",
+      "excerpt": "ولو تحيا الابتسامة والدمعة لكانتا سرور ذلك الحب وحزنه كما وقعا في حياة الكاتب وأيامه من صاحبته، فهما لا يتجاوزان البث والتشاجي، وتباريح الصبابة، وتسليم الابتسام",
+      "after": " وعلى ما طال بينهما من زمن الحب فهي كأنها لم تزد ل"
+    },
+    {
+      "id": 81,
+      "book": "أوراق الورد",
+      "chapter": "المقدمة",
+      "before": " الدمعة للدمعة، ولكليهما من روح صاحبه داعٍ ومجيب، ",
+      "excerpt": "وعلى ما طال بينهما من زمن الحب فهي كأنها لم تزد له على أن سَنحت مَسح الغزال وولت",
+      "after": " … ••• وكان القدر ينقي حوادث هذا الغرام كما تنقى ا"
+    }
+  ],
+  "unmapped_corrected_ids": [],
+  "summary": {
+    "source_letters": 2184012,
+    "original_covered_letters_estimate": 1900941,
+    "corrected_covered_letters": 1905278,
+    "boundary": {
+      "mapped": 14287,
+      "starts_mid": 7408,
+      "ends_mid": 7682,
+      "both_mid": 4460,
+      "either_mid": 10630,
+      "original_no_terminal": 6498,
+      "exact_duplicate": 183,
+      "near_duplicate": 429
+    }
+  }
+}

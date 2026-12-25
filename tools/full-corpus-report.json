@@ -1,0 +1,84 @@
+{
+  "method": "All seven public-domain editions in publisher spine order; source text with exact nonoverlapping paragraph/sentence offsets; footnote and heading metadata omitted from quoted body; external author and heading ranges retained but not suggested.",
+  "documents": 8594,
+  "searchable": 8492,
+  "chapters": 322,
+  "arabic_letters": 2183872,
+  "books": {
+    "ward": {
+      "chapters": 52,
+      "arabic_letters": 161303,
+      "passages": 824,
+      "excluded_context": 12,
+      "over_1000": 1,
+      "under_80": 30,
+      "sentence_segments": 13
+    },
+    "wahy": {
+      "chapters": 162,
+      "arabic_letters": 1173631,
+      "passages": 4898,
+      "excluded_context": 19,
+      "over_1000": 42,
+      "under_80": 199,
+      "sentence_segments": 263
+    },
+    "masakin": {
+      "chapters": 19,
+      "arabic_letters": 191101,
+      "passages": 710,
+      "excluded_context": 47,
+      "over_1000": 6,
+      "under_80": 35,
+      "sentence_segments": 73
+    },
+    "qamar": {
+      "chapters": 10,
+      "arabic_letters": 91400,
+      "passages": 311,
+      "excluded_context": 2,
+      "over_1000": 5,
+      "under_80": 3,
+      "sentence_segments": 21
+    },
+    "ahzan": {
+      "chapters": 20,
+      "arabic_letters": 90177,
+      "passages": 300,
+      "excluded_context": 2,
+      "over_1000": 6,
+      "under_80": 6,
+      "sentence_segments": 58
+    },
+    "raya": {
+      "chapters": 48,
+      "arabic_letters": 384898,
+      "passages": 1165,
+      "excluded_context": 11,
+      "over_1000": 51,
+      "under_80": 57,
+      "sentence_segments": 141
+    },
+    "sahab": {
+      "chapters": 11,
+      "arabic_letters": 91362,
+      "passages": 386,
+      "excluded_context": 9,
+      "over_1000": 1,
+      "under_80": 11,
+      "sentence_segments": 16
+    }
+  },
+  "coverage_of_indexed_body": "100% of extracted Arabic letters; range union verified without overlaps",
+  "source_reference": "Publisher body; explanatory footnotes, title/byline metadata not treated as author prose. Known external-authored sections are retained but not suggested.",
+  "median_chars": 288.0,
+  "max_chars": 7078,
+  "over_1000": 112,
+  "under_80": 341,
+  "mapped_prior_rows": 14282,
+  "new_without_prior_overlap": 718,
+  "new_at_least_half_prior_coverage": 7609,
+  "searchable_arabic_letters": 2177509,
+  "context_only_arabic_letters": 6363,
+  "searchable_coverage_percent": 99.708637
+}

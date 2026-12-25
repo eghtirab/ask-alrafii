@@ -1,0 +1,42 @@
+name: Semantic engine checks
+on:
+  push:
+    branches: [semantic-engine-v2]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: semantic-engine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  local-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check local model and cache
+        run: |
+          node tools/test-full-corpus.mjs
+          node tools/test-corpus.mjs
+          node tools/test-worker.mjs
+          node tools/test-full-new-text.mjs
+          node tools/test-offline-cache.mjs
+      - name: Install Chromium test driver
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check Arabic mobile layout and offline reload
+        run: python tools/browser-test.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: mobile-preview
+          path: /tmp/rafii-mobile-v3.png

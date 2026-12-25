@@ -1,0 +1,237 @@
+{
+  "cases": 10,
+  "method": "Exploratory prior reference queries. New targets are source-overlap mapped ranges, not identical passage IDs; not independent literary relevance judgment.",
+  "old": {
+    "hit1": 3,
+    "hit5": 7,
+    "hit10": 7
+  },
+  "frozen": {
+    "hit1": 4,
+    "hit5": 6,
+    "hit10": 9
+  },
+  "adapted": {
+    "hit1": 4,
+    "hit5": 6,
+    "hit10": 7
+  },
+  "anchored": {
+    "hit1": 4,
+    "hit5": 5,
+    "hit10": 7
+  },
+  "results": [
+    {
+      "query": "هل تكفي المعرفة والذكاء إذا كان الإنسان لا يحول أفكاره إلى أفعال؟",
+      "oldIds": [
+        3580,
+        5692
+      ],
+      "newIds": [
+        2697,
+        4202
+      ],
+      "old": 31,
+      "frozen": 15,
+      "adapted": 16,
+      "anchored": 18,
+      "first": 8436,
+      "selected": [
+        8436,
+        2842,
+        6317,
+        4990,
+        1546
+      ]
+    },
+    {
+      "query": "لماذا الخشية من نهاية حياتنا تجعلنا نرى كل ما حولنا مخيفا؟",
+      "oldIds": [
+        7778
+      ],
+      "newIds": [
+        6042
+      ],
+      "old": 3,
+      "frozen": 9,
+      "adapted": 17,
+      "anchored": 17,
+      "first": 6076,
+      "selected": [
+        6076,
+        6986,
+        4322,
+        6193,
+        2803
+      ]
+    },
+    {
+      "query": "هل يُمكن أن تكون المعاناة مثل الأرض التي تخفي داخلها بذور النمو؟",
+      "oldIds": [
+        271
+      ],
+      "newIds": [
+        206
+      ],
+      "old": 3,
+      "frozen": 5,
+      "adapted": 5,
+      "anchored": 6,
+      "first": 2492,
+      "selected": [
+        2492,
+        6416,
+        5972,
+        6451,
+        206
+      ]
+    },
+    {
+      "query": "هل الإنصاف الحقيقي يستثني أصحاب القرابة والنسب؟",
+      "oldIds": [
+        4890
+      ],
+      "newIds": [
+        3663
+      ],
+      "old": 11,
+      "frozen": 10,
+      "adapted": 13,
+      "anchored": 14,
+      "first": 7539,
+      "selected": [
+        7539,
+        5532,
+        5621,
+        4519,
+        6494
+      ]
+    },
+    {
+      "query": "لِمَ أشعر بفرح حين أهب للآخرين شيئا من مالي أكثر من فرحي حين أحصل على المال؟",
+      "oldIds": [
+        5463
+      ],
+      "newIds": [
+        4087
+      ],
+      "old": 1,
+      "frozen": 3,
+      "adapted": 3,
+      "anchored": 3,
+      "first": 5799,
+      "selected": [
+        5799,
+        6129,
+        4087
+      ]
+    },
+    {
+      "query": "هل الثراء هو الحياة حقا أم أنه سراب يخدع الإنسان؟",
+      "oldIds": [
+        7931
+      ],
+      "newIds": [
+        6129
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 6129,
+      "selected": [
+        6129,
+        6081,
+        2593,
+        6119,
+        5799
+      ]
+    },
+    {
+      "query": "أخاف أن أعيش علاقة تسلبني حريتي وتسمّي الإهانة محبة",
+      "oldIds": [
+        2693
+      ],
+      "newIds": [
+        2098
+      ],
+      "old": 5,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 2098,
+      "selected": [
+        2098,
+        1538,
+        8386,
+        117,
+        4700
+      ]
+    },
+    {
+      "query": "هل يصبح أقرب ما في الحب إلى اليقين هو الارتياب وأقرب ما فيه إلى الصدق الاتهام؟",
+      "oldIds": [
+        6186
+      ],
+      "newIds": [
+        4519
+      ],
+      "old": 2,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 4519,
+      "selected": [
+        4519,
+        3950
+      ]
+    },
+    {
+      "query": "كيف يختلف إحساسنا بالساعات عندما نفرح أو نحزن مع من نحب؟",
+      "oldIds": [
+        121,
+        1134
+      ],
+      "newIds": [
+        88,
+        942
+      ],
+      "old": 17,
+      "frozen": 9,
+      "adapted": 7,
+      "anchored": 8,
+      "first": 5854,
+      "selected": [
+        5854,
+        1113,
+        4497,
+        4508,
+        2074
+      ]
+    },
+    {
+      "query": "لماذا أشعر أن تلاوة القرآن تنعش نفسي كما يسقي المطر شجرة؟",
+      "oldIds": [
+        5587,
+        3321
+      ],
+      "newIds": [
+        4141,
+        2544
+      ],
+      "old": 1,
+      "frozen": 1,
+      "adapted": 1,
+      "anchored": 1,
+      "first": 4141,
+      "selected": [
+        4141,
+        1893,
+        7457,
+        7010,
+        8239
+      ]
+    }
+  ]
+}

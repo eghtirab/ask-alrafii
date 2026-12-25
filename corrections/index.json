@@ -1,0 +1,371 @@
+{
+  "version": 2,
+  "first_id": 0,
+  "last_id": 14398,
+  "reviewed": 14399,
+  "corrected": 14287,
+  "excluded": 112,
+  "volume_reassignments": 2944,
+  "active_by_book": {
+    "أوراق الورد": 993,
+    "وحي القلم — الجزء 1": 2155,
+    "وحي القلم — الجزء 2": 2256,
+    "وحي القلم — الجزء 3": 4747,
+    "كتاب المساكين": 1069,
+    "حديث القمر": 517,
+    "رسائل الأحزان": 497,
+    "تحت راية القرآن": 1497,
+    "السحاب الأحمر": 556
+  },
+  "books": [
+    {
+      "source": {
+        "title": "أوراق الورد",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/19618179/",
+        "edition": "2012",
+        "epub_sha256": "4e9785e8c1168eb98c11152f2d95263971490e7d1dcbe3dadec437516b2b8fa7",
+        "rights": "Public domain text"
+      },
+      "first_id": 0,
+      "last_id": 992,
+      "reviewed": 993,
+      "corrected": 993,
+      "excluded": 0,
+      "exact_normalized": 992,
+      "fuzzy_aligned": 1,
+      "display_changed": 760,
+      "letters_or_extent_changed": 1,
+      "chapter_changed": 203,
+      "chapters": 52,
+      "reassigned_volume": 0
+    },
+    {
+      "source": {
+        "title": "وحي القلم — الجزء 1",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/61379142/",
+        "edition": "2014",
+        "epub_sha256": "f7ba8a1381fad09f19579c5bb50a1dd5b9c633af45e9e41367f1e7dbcd010927",
+        "rights": "Public domain text"
+      },
+      "first_id": 993,
+      "last_id": 4176,
+      "reviewed": 3184,
+      "corrected": 3182,
+      "excluded": 2,
+      "exact_normalized": 2783,
+      "fuzzy_aligned": 399,
+      "display_changed": 3131,
+      "letters_or_extent_changed": 400,
+      "chapter_changed": 2205,
+      "chapters": 161,
+      "reassigned_volume": 1027
+    },
+    {
+      "source": {
+        "title": "وحي القلم — الجزء 2",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/61379142/",
+        "edition": "2014",
+        "epub_sha256": "f7ba8a1381fad09f19579c5bb50a1dd5b9c633af45e9e41367f1e7dbcd010927",
+        "rights": "Public domain text"
+      },
+      "first_id": 4177,
+      "last_id": 7323,
+      "reviewed": 3147,
+      "corrected": 3146,
+      "excluded": 1,
+      "exact_normalized": 2479,
+      "fuzzy_aligned": 667,
+      "display_changed": 2992,
+      "letters_or_extent_changed": 673,
+      "chapter_changed": 2472,
+      "chapters": 161,
+      "reassigned_volume": 1917
+    },
+    {
+      "source": {
+        "title": "كتاب المساكين",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/80383953/",
+        "edition": "2014",
+        "epub_sha256": "870786090666a132e475d81812ba01c66c134b4924437051c2bb0078a79b3d3e",
+        "rights": "Public domain text"
+      },
+      "first_id": 7324,
+      "last_id": 8392,
+      "reviewed": 1069,
+      "corrected": 1069,
+      "excluded": 0,
+      "exact_normalized": 1069,
+      "fuzzy_aligned": 0,
+      "display_changed": 1046,
+      "letters_or_extent_changed": 0,
+      "chapter_changed": 952,
+      "chapters": 17,
+      "reassigned_volume": 0
+    },
+    {
+      "source": {
+        "title": "حديث القمر",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/62581958/",
+        "edition": "2012",
+        "epub_sha256": "b872c8ba12e6c01e560243c4fba9cfa547d2e49dbcdd0e1bddb605b4abf8f8b7",
+        "rights": "Public domain text"
+      },
+      "first_id": 8393,
+      "last_id": 8909,
+      "reviewed": 517,
+      "corrected": 517,
+      "excluded": 0,
+      "exact_normalized": 517,
+      "fuzzy_aligned": 0,
+      "display_changed": 428,
+      "letters_or_extent_changed": 5,
+      "chapter_changed": 0,
+      "chapters": 10,
+      "reassigned_volume": 0
+    },
+    {
+      "source": {
+        "title": "رسائل الأحزان",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/42928303/",
+        "edition": "2012",
+        "epub_sha256": "e05a5961cafaf9e1caf212b9469e666e9f729acb5a32aca0708511e84770fae6",
+        "rights": "Public domain text"
+      },
+      "first_id": 8910,
+      "last_id": 9406,
+      "reviewed": 497,
+      "corrected": 497,
+      "excluded": 0,
+      "exact_normalized": 442,
+      "fuzzy_aligned": 55,
+      "display_changed": 494,
+      "letters_or_extent_changed": 55,
+      "chapter_changed": 0,
+      "chapters": 20,
+      "reassigned_volume": 0
+    },
+    {
+      "source": {
+        "title": "تحت راية القرآن",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/60724057/",
+        "edition": "2014",
+        "epub_sha256": "7c43213e53564a873702865d43a1cc7de8004ec05d5a8d0587c40f8b5f56e96a",
+        "rights": "Public domain text"
+      },
+      "first_id": 9407,
+      "last_id": 10903,
+      "reviewed": 1497,
+      "corrected": 1497,
+      "excluded": 0,
+      "exact_normalized": 1063,
+      "fuzzy_aligned": 434,
+      "display_changed": 1413,
+      "letters_or_extent_changed": 436,
+      "chapter_changed": 785,
+      "chapters": 48,
+      "reassigned_volume": 0
+    },
+    {
+      "source": {
+        "title": "السحاب الأحمر",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/64285973/",
+        "edition": "2012",
+        "epub_sha256": "a664cf0f3709c1d6e3d5b23382b72ac425cebdb0c54d658cee455970b78eae7b",
+        "rights": "Public domain text"
+      },
+      "first_id": 10904,
+      "last_id": 11459,
+      "reviewed": 556,
+      "corrected": 556,
+      "excluded": 0,
+      "exact_normalized": 556,
+      "fuzzy_aligned": 0,
+      "display_changed": 541,
+      "letters_or_extent_changed": 0,
+      "chapter_changed": 521,
+      "chapters": 11,
+      "reassigned_volume": 0
+    },
+    {
+      "version": 1,
+      "source": {
+        "title": "وحي القلم — الجزء 3",
+        "publisher": "هنداوي / صفحات",
+        "url": "https://www.safahat.org/books/61379142/",
+        "edition": "2014",
+        "epub_sha256": "f7ba8a1381fad09f19579c5bb50a1dd5b9c633af45e9e41367f1e7dbcd010927",
+        "rights": "Public domain text; publisher edition identified in the EPUB."
+      },
+      "first_id": 11460,
+      "last_id": 14398,
+      "reviewed": 2939,
+      "corrected": 2830,
+      "excluded": 109,
+      "chapters": 58,
+      "coverage": "All non-whitespace source text after each chapter title is covered by exact contiguous excerpts; unalignable OCR records are retained only in archive.",
+      "display_changed": 2830,
+      "chapter_changed": 2830,
+      "reassigned_volume": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "ward-01.json",
+      "sha256": "bbaa3ef304996d86b52252447882ab311641237e645df4c8fe85c0d1ca76a7d7",
+      "count": 650,
+      "original_book": "أوراق الورد"
+    },
+    {
+      "path": "ward-02.json",
+      "sha256": "3262dd233ebf9ce713ea00042765ab257c3b0e27e850157e303ef8ae0b87fb48",
+      "count": 343,
+      "original_book": "أوراق الورد"
+    },
+    {
+      "path": "wahy1-01.json",
+      "sha256": "aefff1a32c794f1e7fd4ae3adffc03156390e2744d150536157d00772c2b05a9",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 1"
+    },
+    {
+      "path": "wahy1-02.json",
+      "sha256": "aa40040ae1daaa20c5e1c828c26ebe155c5365b744f30e961371e7d71a607dbe",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 1"
+    },
+    {
+      "path": "wahy1-03.json",
+      "sha256": "46a57de7c3a298f7f13939f3e2c8af31532c8623af7424affde4e4b7a37abf69",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 1"
+    },
+    {
+      "path": "wahy1-04.json",
+      "sha256": "95f7c45fef84c5f4cde36af7d8f934bc8c51086e748481433d55e509e7bee84f",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 1"
+    },
+    {
+      "path": "wahy1-05.json",
+      "sha256": "0f1e18030450dbb3f1910a7c13a6ba2191d3f4bddd6e9d2070b7055f45331fd2",
+      "count": 584,
+      "original_book": "وحي القلم — الجزء 1"
+    },
+    {
+      "path": "wahy2-01.json",
+      "sha256": "5720145843487e4b9889a6bece4e350b21da64b30173bebfc517383c4a6eabc5",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 2"
+    },
+    {
+      "path": "wahy2-02.json",
+      "sha256": "994ab5ae361671882e08844d3f55a72895895032dc09b8533800a52a2beba32e",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 2"
+    },
+    {
+      "path": "wahy2-03.json",
+      "sha256": "fd50b4b097b535ef53cbc382e845d42abb0eee8f828dc188e1a668d81c6a0bd4",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 2"
+    },
+    {
+      "path": "wahy2-04.json",
+      "sha256": "83d199bdc60dd8afe1c98bb365c2b8e575bb0df83852ea71ecc97aa372eb701f",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 2"
+    },
+    {
+      "path": "wahy2-05.json",
+      "sha256": "8d9d447ce82ede001217b9f65ed7dabbb84dc13ba66020397114fa27715521d0",
+      "count": 547,
+      "original_book": "وحي القلم — الجزء 2"
+    },
+    {
+      "path": "masakin-01.json",
+      "sha256": "e7e771d0ecc254676307d32d6aa228b42491b215011d56c2cf0e1c9e5336289d",
+      "count": 650,
+      "original_book": "كتاب المساكين"
+    },
+    {
+      "path": "masakin-02.json",
+      "sha256": "90474b4a35aec854be5180809bb3d8b4acebe14500295dafdaf57ace8685addc",
+      "count": 419,
+      "original_book": "كتاب المساكين"
+    },
+    {
+      "path": "qamar-01.json",
+      "sha256": "5c4804af330b10d80c867fbd533b43429d5e79f8880e9286bcd5eefffc430919",
+      "count": 517,
+      "original_book": "حديث القمر"
+    },
+    {
+      "path": "ahzan-01.json",
+      "sha256": "ff32accf0d9fda8b8d269266a492c3f3fcc5819461744fe9adef225d8ed0c73f",
+      "count": 497,
+      "original_book": "رسائل الأحزان"
+    },
+    {
+      "path": "raya-01.json",
+      "sha256": "00409e63ce0670e7f9a2e4cb520ac48481c58ac6ae7ddaecd702a9f6b7f2b5e2",
+      "count": 650,
+      "original_book": "تحت راية القرآن"
+    },
+    {
+      "path": "raya-02.json",
+      "sha256": "61ae3dc60395be8c8011545bca5d150adc9cc0a96b5c09f2eb90b00996f1e156",
+      "count": 650,
+      "original_book": "تحت راية القرآن"
+    },
+    {
+      "path": "raya-03.json",
+      "sha256": "c7981bd13b2edbd55025f57b1175c682258795c01d9d0e3f9a27872e4255433b",
+      "count": 197,
+      "original_book": "تحت راية القرآن"
+    },
+    {
+      "path": "sahab-01.json",
+      "sha256": "41cc4f111777e6e74cf233c5d1154099f97556dd219bb8730f1c0e8dfdec2756",
+      "count": 556,
+      "original_book": "السحاب الأحمر"
+    },
+    {
+      "path": "wahy3-01.json",
+      "sha256": "e9ce94fe7c455822b824217399e5044ec37af1cf83df95ffc717d11267c1e894",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 3"
+    },
+    {
+      "path": "wahy3-02.json",
+      "sha256": "822a0ff812db23a85580f638ccfa691e099f1d5137b2fc2b2c518ea8749f12ef",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 3"
+    },
+    {
+      "path": "wahy3-03.json",
+      "sha256": "504472d5b845ed7ab44981adfaa7c4c7331ba828d053c487020f7592d0271133",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 3"
+    },
+    {
+      "path": "wahy3-04.json",
+      "sha256": "334f9e2c698bef64f6f2c8dc7c1d8541626c98467bd7872d8fd7850d98d6bf2a",
+      "count": 650,
+      "original_book": "وحي القلم — الجزء 3"
+    },
+    {
+      "path": "wahy3-05.json",
+      "sha256": "3edfdf439536c4e2eb275eb71e470e70a2349aaa1224303b52794e1c4f5d36d1",
+      "count": 339,
+      "original_book": "وحي القلم — الجزء 3"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Rafii Meaning Cards Binary Index",
+  "documents": 8594,
+  "active_documents": 8492,
+  "record_bytes": 24,
+  "concepts": 64,
+  "metaphors": 16,
+  "situations": 12,
+  "antonym_pairs": 26,
+  "causal_edges": 29,
+  "gradation_chains": 12,
+  "cards_sha256": "83a21871851db6d9249c6646a4afb2050b160cfcf58c66077dcbe9f600db00ac",
+  "full_corpus_sha256": "781f9b4ad5bae9a126d1d427f4bf1755bdb44dd1422da85a10406706ca38991e"
+}
