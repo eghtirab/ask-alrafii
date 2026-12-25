@@ -161,7 +161,7 @@ async function cascade(id,query,candidates){
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length){note.textContent=cascadeFailText(d);return}
   cascadeNote=null;note.remove();render(ids);
   const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
-  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(debugMode&&sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
+  if(debugMode&&d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(debugMode&&sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='من كتب الرافعي';
  }catch(e){if(id===current)note.textContent=debugMode?('تعذّر الاتصال؛ هذه نتائج البحث في المؤلفات. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'):'هذه نتائج البحث في المؤلفات.'}
