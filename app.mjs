@@ -32,9 +32,9 @@ function render(ids){
 }
 worker.onmessage=({data:m})=>{
  if(m.id!==current)return;
- if(m.kind==='ready'){hasModel=m.student;status('المكتبة جاهزة — '+m.documents.toLocaleString('ar')+' اقتباسًا متاحًا');$('meta').textContent=m.student?'محرك الرافعي الخاص جاهز دون خدمات خارجية':'البحث المحلي الاحتياطي جاهز';setBusy(false);prepareOffline()}
+ if(m.kind==='ready'){hasModel=m.student;status('المكتبة جاهزة');$('meta').textContent='';setBusy(false);prepareOffline()}
  if(m.kind==='progress')status(m.message);
- if(m.kind==='results'){rows=new Map(m.candidates.map(x=>[x.id,x]));mode=m.mode;lastAnalysis=m.analysis;render(m.selected);$('meta').textContent=modeName(mode)+(m.refined?' • استكشاف المعنى المختار':'')+(debugMode?' • وضع التصحيح':'');setBusy(false);if(!m.refined)cascade(m.id,activeQuery,m.candidates)}
+ if(m.kind==='results'){rows=new Map(m.candidates.map(x=>[x.id,x]));mode=m.mode;lastAnalysis=m.analysis;render(m.selected);$('meta').textContent=debugMode?modeName(mode)+(m.refined?' • استكشاف المعنى المختار':'')+' • وضع التصحيح':'';setBusy(false);if(!m.refined)cascade(m.id,activeQuery,m.candidates)}
  if(m.kind==='context'){const p=quotePanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('div','','المقاطع المجاورة في الفصل، كما وردت في الفهرس:'));for(const c of m.context)p.append(el('p',c.id===m.quoteId?'current':'',c.text))}
  if(m.kind==='chapter'){const p=chapterPanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('h3','',m.chapter.title));const body=el('p','chapter-text');body.append(document.createTextNode(m.chapter.text.slice(0,m.start)),el('mark','chapter-highlight',m.chapter.text.slice(m.start,m.end)),document.createTextNode(m.chapter.text.slice(m.end)));p.append(body);const mark=p.querySelector('mark');if(mark)mark.scrollIntoView({block:'nearest'});}
  if(m.kind==='error'){status('تعذر إتمام البحث. '+(current===0?'أعد تحميل الصفحة.':'جرّب مرة أخرى.'));setBusy(current===0);console.warn(m.message)}
@@ -44,9 +44,9 @@ const CASCADE_URL='https://ask-rafii-proxy.eghtirab.workers.dev/';
 // Owner link (?owner=TOKEN) stores the token once and strips it from the
 // URL; cascade calls then carry it and skip the visitor rate limit.
 try{const u=new URL(location.href),t=u.searchParams.get('owner');if(t){localStorage.setItem('rafii-owner',t);u.searchParams.delete('owner');history.replaceState(null,'',u)}}catch{}
-const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم على النماذج؛ هذه نتائج البحث المحلي وذاكرة الدروس.','all-layers-failed':'النماذج اللغوية مزدحمة الآن؛ هذه نتائج البحث المحلي.','bad-request':'تعذّر إرسال السؤال للنماذج؛ هذه نتائج البحث المحلي.'}[d?.reason]||'تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.');
+const cascadeFailText=d=>debugMode?({'rate-limit':'بلغتَ حدّ أسئلة اليوم؛ هذه نتائج البحث في المؤلفات.','all-layers-failed':'هذه نتائج البحث في المؤلفات.','bad-request':'هذه نتائج البحث في المؤلفات.'}[d?.reason]||'هذه نتائج البحث في المؤلفات.'):'هذه نتائج البحث في المؤلفات.';
 async function cascade(id,query,candidates){
- const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
+ const note=cascadeNote||el('div','nearby','جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
  // Visible diagnostics (2026-12-25): device failure note must carry
  // status/attempts/bytes/owner so one screenshot settles the cause.
  let diagAttempts=0,diagBytes=0,diagOwner=false;
@@ -107,7 +107,7 @@ async function cascade(id,query,candidates){
   };
   let d=await postJob();
   if(d&&d.pending&&d.job){
-   note.textContent='جارٍ صقل فهم المعنى بنموذج لغوي… انتظر قليلاً';
+   note.textContent='جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً';
    let r=await pollJob(d.job,90000);
    if(r===null)return;
    if(r.pending){
@@ -127,18 +127,18 @@ async function cascade(id,query,candidates){
   const ids=d.ids.filter(x=>rows.has(x));if(!ids.length){note.textContent=cascadeFailText(d);return}
   cascadeNote=null;note.remove();render(ids);
   const sourceName={gemini:'Gemini',groq:'Groq',gemma:'Gemma',cloudflare:'Cloudflare',openrouter:'OpenRouter',memory:'ذاكرة الدروس','memory-lessons':'ذاكرة الدروس'}[d.source];
-  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
-  else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
-  $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
- }catch(e){if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'}
+  if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(debugMode&&sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
+  else if(debugMode&&sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
+  $('meta').textContent='من كتب الرافعي';
+ }catch(e){if(id===current)note.textContent=debugMode?('تعذّر الاتصال؛ هذه نتائج البحث في المؤلفات. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'):'هذه نتائج البحث في المؤلفات.'}
 }
-function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
+function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ البحث في مؤلفات الرافعي… انتظر قليلاً');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
  try{const reg=await navigator.serviceWorker.register('./service-worker.js');reg.update().catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(sessionStorage.getItem('rafii-sw-reloaded'))return;sessionStorage.setItem('rafii-sw-reloaded','1');location.reload()});
-  const ready=await navigator.serviceWorker.ready;if(ready.active)$('offline-status').textContent='المكتبة محفوظة على هذا الجهاز للعمل دون إنترنت.'}
- catch{$('offline-status').textContent='يحتاج فتح الصفحة مجددًا إلى اتصال بالإنترنت.'}
+  const ready=await navigator.serviceWorker.ready;if(ready.active&&debugMode)$('offline-status').textContent='المكتبة محفوظة على هذا الجهاز.'}
+ catch{if(debugMode)$('offline-status').textContent='يحتاج فتح الصفحة مجددًا إلى اتصال بالإنترنت.'}
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(busy)return;$('q').value=c.textContent;ask()});
