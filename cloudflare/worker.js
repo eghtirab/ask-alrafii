@@ -33,7 +33,7 @@ async function hash(s) {
   return [...new Uint8Array(h)].map(v => v.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 function prompt(query, cands, pick, shown = []) {
-  const listing = cands.map((c, i) => `${i + 1}. [${c.book} / ${c.chapter}] ${String(c.text).slice(0, 280)}`).join('\n');
+  const listing = cands.map((c, i) => `${i + 1}. [${c.book} / ${c.chapter}] ${String(c.text).slice(0, 500)}`).join('\n');
   const expand = shown.length
     ? `\nتنبيه توسعة: المقاطع (${shown.join('، ')}) سبق أن قُدّمت لزوّار سألوا بمعنى مشابه. لا تكرر الجواب السابق كما هو؛ وسّع عنه: فضّل مقاطع إضافية مناسبة لم تُعرض من قبل، ولا تُبقِ من السابق إلا ما كان فعلاً الأفضل بلا منازع.`
     : '';
@@ -166,7 +166,7 @@ async function exactAnswer(env, query, candidates, ip) {
   } catch { return null; }
 }
 export async function ask(env, query, candidates, ip = 'anon', owner = false) {
-  const cands = candidates.slice(0, 30).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
+  const cands = candidates.slice(0, 50).map(c => ({ id: c.id, book: String(c.book || '').slice(0, 80), chapter: String(c.chapter || '').slice(0, 120), text: String(c.text || '').slice(0, 4000) }));
   if (!query || cands.length < 3) return { ok: false, reason: 'bad-request' };
   const localIds = new Set(cands.map(c => c.id));
   const qhash = await hash(norm(query));
@@ -192,7 +192,7 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
     if (rateUsed >= RATE_LIMIT)
       return memoryAnswer(similar, localIds, rotateSeed, RATE_ANSWER_SIM) || { ok: false, reason: 'rate-limit' };
   }
-  // seed pool: previous answers' quotations join even if local top-20
+  // seed pool: previous answers' quotations join even if local pool
   // missed them — this raises the candidate ceiling itself.
   const seedPicks = [];
   for (const l of similar) for (const p of l.picks || [])
@@ -201,9 +201,9 @@ export async function ask(env, query, candidates, ip = 'anon', owner = false) {
   // model and phone connections dropped during the long wait (diag
   // 2026-12-25: memory answers ~0.2s fine, new questions ~12s failed).
   // Strong layers take the pool directly (prompt truncates each
-  // candidate to 280 chars); CF remains a standalone layer when no
-  // strong layer exists. Pool capped at 30, lesson seeds protected.
-  let pool = [...cands.slice(0, Math.max(0, 30 - seedPicks.length)), ...seedPicks];
+  // candidate to 500 chars); CF remains a standalone layer when no
+  // strong layer exists. Pool capped at 50, lesson seeds protected.
+  let pool = [...cands.slice(0, Math.max(0, 50 - seedPicks.length)), ...seedPicks];
   const strong = layers.filter(([n, f]) => n !== 'cloudflare' && f(env));
   const willCallHosted = Boolean(env.AI || strong.length);
   if (!willCallHosted)

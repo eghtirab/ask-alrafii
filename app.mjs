@@ -60,13 +60,13 @@ async function cascade(id,query,candidates){
   // the only truncated-display risk, accepted at 1200 (long quote).
   // Diversified nomination (Ibrahim 2026-12-25): same-theme questions
   // kept nominating the same ~20 texts. From the local ranked 70, keep
-  // top 5 by relevance, then MMR-select to 30 penalising same
+  // top 5 by relevance, then MMR-select to 50 (Ibrahim 2026-12-25: 50 texts) penalising same
   // book/chapter repeats and near-duplicate wording, so the hosted
   // model sees a wider, varied pool instead of one chapter's echoes.
   // Binding guard (Ibrahim): diversity ONLY among genuinely relevant
-  // candidates — eligible = top-60 ranked AND score >= 45% of top.
+  // candidates — eligible = top-70 ranked AND score >= 45% of top.
   // Never promote weak/off-theme material for diversity's sake; if
-  // fewer than 30 are eligible, pool stays smaller rather than fill
+  // fewer than 50 are eligible, pool stays smaller rather than fill
   // with unrelated texts. Penalties mild, top-5 never dropped.
   const wordsOf=t=>new Set(String(t||'').replace(/[\u064b-\u0652]/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2));
   const candWords=candidates.map(x=>wordsOf(x.chunk.text));
@@ -75,9 +75,9 @@ async function cascade(id,query,candidates){
   const take=i=>{picked.push(candidates[i]);pickedIdx.add(i)};
   for(let i=0;i<Math.min(5,candidates.length);i++)take(i);
   const topScore=candidates[0]?.score||1;
-  while(picked.length<Math.min(30,candidates.length)){
+  while(picked.length<Math.min(50,candidates.length)){
    let best=-1,bestVal=-Infinity;
-   for(let i=0;i<Math.min(60,candidates.length);i++){
+   for(let i=0;i<Math.min(70,candidates.length);i++){
     if(pickedIdx.has(i))continue;
     if((candidates[i].score||0)<0.45*topScore)continue;
     const c=candidates[i];let pen=0;

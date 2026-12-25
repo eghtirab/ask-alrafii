@@ -159,7 +159,7 @@ assert.ok(appSrc.includes("slice(0,1200)"), 'candidate text capped 1200 for payl
 assert.ok(appSrc.includes('owner.length>200'), 'corrupt owner token ignored');
 assert.ok(appSrc.includes('status=') && appSrc.includes('attempts=') && appSrc.includes('bytes=') && appSrc.includes('owner='), 'failure note carries diagnostics');
 assert.ok(appSrc.includes('e.status=xhr.status'), 'xhr error carries status');
-assert.ok(appSrc.includes('Math.min(30,candidates.length)') && appSrc.includes('overlap('), 'diversified MMR nomination to 30');
+assert.ok(appSrc.includes('Math.min(50,candidates.length)') && appSrc.includes('overlap('), 'diversified MMR nomination to 50');
 // owner-only visit counter: visitor loads count (repeats too), owner
 // opens never count, stats readable only with the owner token
 const kv4 = new Map(); const LESSONS4 = { get: async (k, t) => { const v = kv4.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv4.set(k, v) };
