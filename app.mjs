@@ -60,7 +60,9 @@ async function cascade(id,query,candidates){
 function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
- try{await navigator.serviceWorker.register('./service-worker.js');const reg=await navigator.serviceWorker.ready;if(reg.active)$('offline-status').textContent='المكتبة محفوظة على هذا الجهاز للعمل دون إنترنت.'}
+ try{const reg=await navigator.serviceWorker.register('./service-worker.js');reg.update().catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(sessionStorage.getItem('rafii-sw-reloaded'))return;sessionStorage.setItem('rafii-sw-reloaded','1');location.reload()});
+  const ready=await navigator.serviceWorker.ready;if(ready.active)$('offline-status').textContent='المكتبة محفوظة على هذا الجهاز للعمل دون إنترنت.'}
  catch{$('offline-status').textContent='يحتاج فتح الصفحة مجددًا إلى اتصال بالإنترنت.'}
 }
 $('form').onsubmit=e=>{e.preventDefault();ask()};

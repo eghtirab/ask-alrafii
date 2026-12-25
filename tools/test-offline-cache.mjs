@@ -12,12 +12,17 @@ const caches={
  async keys(){return [...stores.keys()]},async delete(n){return stores.delete(n)}
 };
 await caches.open('rafii-offline-v4.0');await caches.open('other-app');
-const ctx=vm.createContext({self:{registration:{scope},addEventListener:(name,fn)=>events[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{claimed=true}}},URL,Set,caches,fetch:async()=>{external++;if(offline)throw Error('offline');throw Error('unexpected network')}});
+const ctx=vm.createContext({self:{registration:{scope},addEventListener:(name,fn)=>events[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{claimed=true}}},URL,Set,caches,fetch:async(req)=>{external++;if(offline)throw Error('offline');return new Response('FRESH:'+req.url)}});
 vm.runInContext(await fs.readFile(new URL('service-worker.js',root),'utf8'),ctx);
 let pending;events.install({waitUntil:p=>pending=p});await pending;
 events.activate({waitUntil:p=>pending=p});await pending;assert.ok(claimed);assert.ok(stores.has('other-app'));assert.ok(!stores.has('rafii-offline-v4.0'));
 offline=true;for(const file of ["./","./index.html","./app.mjs","./worker.mjs","./engine.mjs","./rafii-network.mjs","./proposition-engine.mjs","./student.mjs","./retrieval-v3.mjs","./corpus.mjs","./full-corpus.mjs","./full-latent.json","./full-student-encoder.json","./full-student-docs.bin","./full-meaning-cards.json","./full-meaning-cards.bin","./full-propositions.json","./full-propositions.bin","./full-distilled.json","./full-distilled.bin","./full-corpus/index.json","./full-corpus/chapters-01.json","./full-corpus/chapters-02.json","./full-corpus/chapters-03.json","./full-corpus/chapters-04.json","./full-corpus/chapters-05.json","./full-corpus/chapters-06.json","./full-corpus/chapters-07.json","./full-corpus/chapters-08.json","./full-corpus/chapters-09.json","./full-corpus/chapters-10.json","./full-corpus/chapters-11.json","./full-corpus/chapters-12.json","./full-corpus/chapters-13.json","./full-corpus/chapters-14.json","./full-corpus/chapters-15.json","./full-corpus/chapters-16.json"]){
  let r;events.fetch({request:{method:'GET',url:key(file)},respondWith:p=>r=p});const got=await r;assert.equal(got.status,200);assert.ok((await got.arrayBuffer()).byteLength>0);
 }
-assert.equal(external,0);let captured=false;events.fetch({request:{method:'POST',url:key('./')},respondWith:()=>captured=true});assert.equal(captured,false);events.fetch({request:{method:'GET',url:'https://foreign.test/'},respondWith:()=>captured=true});assert.equal(captured,false);
-console.log('PASS: atomic offline asset cache (v6.1), offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');
+assert.ok(external>0); // network-first shell files attempted network, fell back to cache offline
+offline=false;let freshRes;events.fetch({request:{method:'GET',url:key('./app.mjs')},respondWith:p=>freshRes=p});
+assert.ok((await (await freshRes).text()).startsWith('FRESH:')); // fresh network beats stale cache
+let dataRes;const beforeData=external;events.fetch({request:{method:'GET',url:key('./full-distilled.bin')},respondWith:p=>dataRes=p});
+await dataRes;assert.equal(external,beforeData); // large data stays cache-first
+let captured=false;events.fetch({request:{method:'POST',url:key('./')},respondWith:()=>captured=true});assert.equal(captured,false);events.fetch({request:{method:'GET',url:'https://foreign.test/'},respondWith:()=>captured=true});assert.equal(captured,false);
+console.log('PASS: atomic offline asset cache (v6.2), network-first shell with offline fallback, cache-first data, offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');
