@@ -3,16 +3,42 @@ const URL_='https://ask-rafii-proxy.eghtirab.workers.dev/';
 const out=document.getElementById('out');
 const log=s=>{out.textContent+=s+'\n'};
 const dummy=[1,2,3].map(i=>({id:i,book:'كتاب',chapter:'فصل',text:'نص تجريبي '+i}));
-function xhr(method,body){return new Promise(res=>{const t0=Date.now(),x=new XMLHttpRequest();x.open(method,URL_);x.timeout=30000;if(body)x.setRequestHeader('Content-Type','text/plain');x.onload=()=>res('status='+x.status+' ms='+(Date.now()-t0)+' body='+String(x.responseText).slice(0,300));x.onerror=()=>res('onerror ms='+(Date.now()-t0)+' status='+x.status);x.ontimeout=()=>res('ontimeout ms='+(Date.now()-t0));try{x.send(body||null)}catch(e){res('throw '+e.name+': '+e.message)}})}
+function xhr(method,body,url){return new Promise(res=>{const t0=Date.now(),x=new XMLHttpRequest();x.open(method,url||URL_);x.timeout=30000;if(body)x.setRequestHeader('Content-Type','text/plain');x.onload=()=>res({text:'status='+x.status+' ms='+(Date.now()-t0)+' body='+String(x.responseText).slice(0,300),body:String(x.responseText)});x.onerror=()=>res({text:'onerror NetworkError ms='+(Date.now()-t0)+' status='+x.status});x.ontimeout=()=>res({text:'ontimeout TimeoutError ms='+(Date.now()-t0)});try{x.send(body||null)}catch(e){res({text:'throw '+e.name+': '+e.message})}})}
+const bigText=('هذا نص عربي تجريبي طويل لاختبار حمولة كبيرة تشبه مرشحي البحث الحقيقيين في كتب الرافعي، فيه كلام عن القلب والشوق والحزن والسكينة واليقين. ').repeat(8).slice(0,1000);
+const bigCands=Array.from({length:20},(_,i)=>({id:1000+i,book:'كتاب تجريبي',chapter:'فصل '+(i+1),text:bigText}));
+async function largePost(label){
+ log('--- '+label+' XHR POST large (20x1000)');
+ const q='قلبي متعب من طول الانتظار وأشتاق لسكينة لا تزول '+Date.now();
+ const r=await xhr('POST',JSON.stringify({query:q,candidates:bigCands}));
+ log(r.text);
+ let d=null;try{d=JSON.parse(r.body||'')}catch{}
+ if(d&&d.pending&&d.job){
+  log('pending job, polling...');
+  for(let i=0;i<30;i++){
+   await new Promise(s=>setTimeout(s,2000));
+   const p=await xhr('GET',null,URL_+'?job='+encodeURIComponent(d.job));
+   let pd=null;try{pd=JSON.parse(p.body||'')}catch{}
+   log('poll '+(i+1)+' '+p.text.slice(0,200)+(pd?' pending='+!!pd.pending+' source='+(pd.source||'-'):''));
+   if(pd&&!pd.pending)break;
+  }
+ }
+}
 document.getElementById('b').onclick=async()=>{
  out.textContent='';log('UA: '+navigator.userAgent);log('--- 1) XHR GET');
- log(await xhr('GET'));
+ log((await xhr('GET')).text);
  log('--- 2) XHR POST');
- log(await xhr('POST',JSON.stringify({query:'سلام لا يعقبه التفات',candidates:dummy})));
+ log((await xhr('POST',JSON.stringify({query:'سلام لا يعقبه التفات',candidates:dummy}))).text);
  log('--- 3) fetch POST');
  const t0=Date.now();
  try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query:'سلام لا يعقبه التفات',candidates:dummy})});log('ok='+r.ok+' status='+r.status+' ms='+(Date.now()-t0)+' body='+(await r.text()).slice(0,300))}
  catch(e){log('fetch error '+e.name+': '+e.message+' ms='+(Date.now()-t0))}
+ await largePost('4)');
+ log('--- 5) register service worker then large POST');
+ try{
+  if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.register('./service-worker.js');await navigator.serviceWorker.ready;log('SW ready scope='+reg.scope+' controller='+!!navigator.serviceWorker.controller)}
+  else log('SW unsupported');
+ }catch(e){log('SW error '+e.name+': '+e.message)}
+ await largePost('5)');
  log('--- انتهى');
 };
 </script></body></html>
