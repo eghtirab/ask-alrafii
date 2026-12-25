@@ -52,14 +52,21 @@ async function cascade(id,query,candidates){
   let d=null;
   for(let attempt=0;attempt<3&&!d;attempt++){
    try{
-    // Simple request (text/plain, no custom headers) to avoid CORS
-    // preflight, which fails on some device browsers/networks; the
-    // owner token rides in the JSON body instead of a header.
+    // XMLHttpRequest, not fetch: the device in-app WebView throws
+    // TypeError on fetch to workers.dev consistently (2026-12-25).
+    // Simple request (text/plain, no custom headers) avoids CORS
+    // preflight; the owner token rides in the JSON body.
     let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
-    // No abort-signal timeout: some in-app WebViews throw TypeError on
-    // it synchronously. Timeout via Promise.race instead, no signal.
-    const call=(async()=>{const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query,candidates:pool,owner})});return r.json()})();
-    d=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>{const e=new Error('cascade timeout');e.name='TimeoutError';rej(e)},60000))]);
+    d=await new Promise((resolve,reject)=>{
+     const xhr=new XMLHttpRequest();
+     xhr.open('POST',CASCADE_URL,true);
+     xhr.setRequestHeader('Content-Type','text/plain');
+     xhr.timeout=60000;
+     xhr.onload=()=>{try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
+     xhr.onerror=()=>{const e=new Error('cascade network error');e.name='NetworkError';reject(e)};
+     xhr.ontimeout=()=>{const e=new Error('cascade timeout');e.name='TimeoutError';reject(e)};
+     xhr.send(JSON.stringify({query,candidates:pool,owner}));
+    });
    }catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
   }
   if(id!==current)return;

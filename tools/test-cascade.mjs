@@ -111,4 +111,9 @@ assert.equal(rBodyOwner.ok, true, 'owner via body bypasses full rate limit');
 assert.equal(kv2.get(`rate:${day}:7.7.7.13`), '60', 'body-owner question not counted');
 const rBodyWrong = await post({ query: 'حسابات المثلثات والهندسة الفراغية المعقدة', candidates: cands, owner: 'wrong' });
 assert.equal(rBodyWrong.ok, false); assert.equal(rBodyWrong.reason, 'rate-limit', 'wrong body owner still limited at cap');
+// page cascade must use XMLHttpRequest (device WebView fetch TypeError)
+import { readFileSync } from 'node:fs';
+const appSrc = readFileSync(new URL('../app.mjs', import.meta.url), 'utf8');
+assert.ok(appSrc.includes('new XMLHttpRequest()'), 'cascade uses XMLHttpRequest');
+assert.ok(!appSrc.includes('fetch(CASCADE_URL'), 'cascade does not use fetch');
 console.log('test-cascade PASS');
