@@ -55,9 +55,11 @@ async function cascade(id,query,candidates){
     // Simple request (text/plain, no custom headers) to avoid CORS
     // preflight, which fails on some device browsers/networks; the
     // owner token rides in the JSON body instead of a header.
-    const owner=localStorage.getItem('rafii-owner')||undefined;
-    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query,candidates:pool,owner}),signal:AbortSignal.timeout(60000)});
-    d=await r.json();
+    let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
+    // No abort-signal timeout: some in-app WebViews throw TypeError on
+    // it synchronously. Timeout via Promise.race instead, no signal.
+    const call=(async()=>{const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query,candidates:pool,owner})});return r.json()})();
+    d=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>{const e=new Error('cascade timeout');e.name='TimeoutError';rej(e)},60000))]);
    }catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
   }
   if(id!==current)return;
