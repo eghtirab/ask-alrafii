@@ -65,7 +65,7 @@ const meta = {
   version: 1,
   documents: N,
   record_bytes: REC,
-  full_corpus_sha256: data.manifestSha,
+  full_corpus_sha256: crypto.createHash('sha256').update(fs.readFileSync('full-corpus/index.json')).digest('hex'),
   propositions_sha256: sha,
   speech_acts: SPEECH_ACTS,
   response_types: RESPONSE_TYPES
