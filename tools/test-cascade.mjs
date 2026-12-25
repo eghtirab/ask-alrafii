@@ -152,4 +152,9 @@ assert.ok(rNeverDropJson.errors[0].includes('kv exploded'), 'error message surfa
 assert.ok(appSrc.includes('attempt<5'), 'page POST retries 5 attempts');
 assert.ok(appSrc.includes('1000*Math.pow(2,attempt)'), 'page backoff 1/2/4/8s');
 assert.ok(appSrc.includes('pollJob(d.job,90000)') && appSrc.includes('pollJob(d.job,60000)'), 'page re-POSTs and polls 60s more after 90s timeout');
+// visible diagnostics + payload guard (v6.15)
+assert.ok(appSrc.includes("slice(0,1200)"), 'candidate text capped 1200 for payload');
+assert.ok(appSrc.includes('owner.length>200'), 'corrupt owner token ignored');
+assert.ok(appSrc.includes('status=') && appSrc.includes('attempts=') && appSrc.includes('bytes=') && appSrc.includes('owner='), 'failure note carries diagnostics');
+assert.ok(appSrc.includes('e.status=xhr.status'), 'xhr error carries status');
 console.log('test-cascade PASS');

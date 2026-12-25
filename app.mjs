@@ -47,8 +47,14 @@ try{const u=new URL(location.href),t=u.searchParams.get('owner');if(t){localStor
 const cascadeFailText=d=>({'rate-limit':'بلغتَ حدّ أسئلة اليوم على النماذج؛ هذه نتائج البحث المحلي وذاكرة الدروس.','all-layers-failed':'النماذج اللغوية مزدحمة الآن؛ هذه نتائج البحث المحلي.','bad-request':'تعذّر إرسال السؤال للنماذج؛ هذه نتائج البحث المحلي.'}[d?.reason]||'تعذّر صقل المعنى هذه المرة؛ هذه نتائج البحث المحلي.');
 async function cascade(id,query,candidates){
  const note=cascadeNote||el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');cascadeNote=note;if(!note.isConnected)$('out').prepend(note);
+ // Visible diagnostics (2026-12-25): device failure note must carry
+ // status/attempts/bytes/owner so one screenshot settles the cause.
+ let diagAttempts=0,diagBytes=0,diagOwner=false;
  try{
-  const pool=candidates.slice(0,20).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:x.chunk.text}));
+  // Candidate text capped at 1200 chars for the Worker payload only;
+  // display renders full local text from rows. Lesson extra picks are
+  // the only truncated-display risk, accepted at 1200 (long quote).
+  const pool=candidates.slice(0,20).map(x=>({id:x.id,book:x.chunk.book,chapter:x.chunk.chapter,text:String(x.chunk.text||'').slice(0,1200)}));
   // XMLHttpRequest, not fetch: the device in-app WebView throws
   // TypeError on fetch to workers.dev consistently (2026-12-25).
   // Simple request (text/plain, no custom headers) avoids CORS
@@ -58,12 +64,16 @@ async function cascade(id,query,candidates){
    xhr.open(method,url,true);
    if(body)xhr.setRequestHeader('Content-Type','text/plain');
    xhr.timeout=timeout;
-   xhr.onload=()=>{try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
-   xhr.onerror=()=>{const e=new Error('cascade network error');e.name='NetworkError';reject(e)};
-   xhr.ontimeout=()=>{const e=new Error('cascade timeout');e.name='TimeoutError';reject(e)};
+   const fail=(name,msg)=>{const e=new Error(msg);e.name=name;e.status=xhr.status;e.body=String(xhr.responseText||'').slice(0,120);reject(e)};
+   xhr.onload=()=>{try{resolve(JSON.parse(xhr.responseText))}catch(e){fail('ParseError','cascade bad response')}};
+   xhr.onerror=()=>fail('NetworkError','cascade network error');
+   xhr.ontimeout=()=>fail('TimeoutError','cascade timeout');
    xhr.send(body?JSON.stringify(body):null);
   });
   let owner;try{owner=localStorage.getItem('rafii-owner')||undefined}catch{owner=undefined}
+  if(owner&&owner.length>200)owner=undefined; // corrupt-storage guard
+  diagOwner=Boolean(owner);
+  diagBytes=new Blob([JSON.stringify({query,candidates:pool,owner})]).size;
   // Edge intermittently drops connections even on instant POSTs
   // (measured 2026-12-25: one job answered in 3.2s, the next POST
   // disconnected immediately; same on two phone browsers). So the
@@ -71,6 +81,7 @@ async function cascade(id,query,candidates){
   const postJob=async()=>{
    let lastErr=null;
    for(let attempt=0;attempt<5;attempt++){
+    diagAttempts++;
     try{return await xhrJSON('POST',CASCADE_URL,{query,candidates:pool,owner},30000)}
     catch(e){lastErr=e;if(attempt<4)await new Promise(r=>setTimeout(r,1000*Math.pow(2,attempt)))}
    }
@@ -119,7 +130,7 @@ async function cascade(id,query,candidates){
   if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
- }catch(e){if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي. ('+(e?.name||'Error')+')'}
+ }catch(e){if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'}
 }
 function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){

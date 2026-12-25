@@ -25,4 +25,4 @@ assert.ok((await (await freshRes).text()).startsWith('FRESH:')); // fresh networ
 let dataRes;const beforeData=external;events.fetch({request:{method:'GET',url:key('./full-distilled.bin')},respondWith:p=>dataRes=p});
 await dataRes;assert.equal(external,beforeData); // large data stays cache-first
 let captured=false;events.fetch({request:{method:'POST',url:key('./')},respondWith:()=>captured=true});assert.equal(captured,false);events.fetch({request:{method:'GET',url:'https://foreign.test/'},respondWith:()=>captured=true});assert.equal(captured,false);
-console.log('PASS: atomic offline asset cache (v6.14), network-first shell with offline fallback, cache-first data, offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');
+console.log('PASS: atomic offline asset cache (v6.15), network-first shell with offline fallback, cache-first data, offline reads for all application/model/meaning-cards files, scoped cleanup, no intercepted POST or external origin.');
