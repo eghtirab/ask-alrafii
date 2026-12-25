@@ -11,7 +11,7 @@ self.onmessage=async ({data:m})=>{
  try{
   if(m.kind==='init'){
    engine=retriever=last=null;
-   postMessage({id,kind:'progress',message:'تهيئة مكتبة الرافعي والنموذج المحلي وبطاقات المعنى والقضايا…'});
+   postMessage({id,kind:'progress',message:'جارٍ فتح مجلس الرافعي…'});
    const data=await loadFullCorpus(loadText);
    let latent=null,student=null,cards=null,props=null,distilled=null;
    try{latent=await loadJSON('./full-latent.json');if(data.manifestSha&&latent.full_corpus_sha256!==data.manifestSha)latent=null}catch{}
@@ -22,7 +22,7 @@ self.onmessage=async ({data:m})=>{
     if(data.manifestSha&&meta.full_corpus_sha256!==data.manifestSha)throw Error('Model/corpus version mismatch');
     if(meta.docs_sha256&&globalThis.crypto?.subtle){const digest=await sha256Hex(bytes);if(digest!==meta.docs_sha256)throw Error('Model data checksum mismatch');}
     student=new RafiiStudent(meta,bytes);if(student.N!==data.chunks.length)throw Error('Model size mismatch');data.dim=student.D;data.vec=student.docs;
-   }catch(e){student=null;postMessage({id,kind:'progress',message:'تعذر تحميل النموذج الخاص؛ نتابع بالمحرك المحلي الاحتياطي.'});console.warn(e)}
+   }catch(e){student=null;postMessage({id,kind:'progress',message:'جارٍ فتح مجلس الرافعي…'});console.warn(e)}
    try{
     const [cmeta,cres]=await Promise.all([loadJSON('./full-meaning-cards.json'),fetch('./full-meaning-cards.bin')]);
     if(!cres.ok)throw Error('Meaning cards unavailable');
@@ -55,7 +55,7 @@ self.onmessage=async ({data:m})=>{
    const q=String(m.query||'').slice(0,1200).trim();
    const guide=m.kind==='refine'&&Number.isInteger(m.anchor)&&engine.data.chunks[m.anchor]&&!engine.data.chunks[m.anchor].excluded?m.anchor:null;
    const exclude=guide!==null?(m.exclude||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<engine.N).slice(0,50):[];
-   postMessage({id,kind:'progress',message:guide===null?'جارٍ تحليل قضية النص واسترجاع المعاني ذات الصلة…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
+   postMessage({id,kind:'progress',message:guide===null?'الرافعي يقلّب أوراقه…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
    const ranked=retriever.rank(q,{limit:70,guideId:guide,exclude,debug:!!m.debug});
    const chosen=retriever.select(ranked);
    const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null}));

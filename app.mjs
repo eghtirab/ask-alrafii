@@ -36,7 +36,7 @@ worker.onmessage=({data:m})=>{
  if(m.kind==='ready'){hasModel=m.student;status('المكتبة جاهزة');$('meta').textContent='';setBusy(false);prepareOffline()}
  if(m.kind==='progress')status(m.message);
  if(m.kind==='results'){rows=new Map(m.candidates.map(x=>[x.id,x]));mode=m.mode;lastAnalysis=m.analysis;render(m.selected);$('meta').textContent=debugMode?modeName(mode)+(m.refined?' • استكشاف المعنى المختار':'')+' • وضع التصحيح':'';setBusy(false);if(!m.refined)cascade(m.id,activeQuery,m.candidates)}
- if(m.kind==='context'){const p=quotePanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('div','','المقاطع المجاورة في الفصل، كما وردت في الفهرس:'));for(const c of m.context)p.append(el('p',c.id===m.quoteId?'current':'',c.text))}
+ if(m.kind==='context'){const p=quotePanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('div','','المقاطع المجاورة في الفصل، كما وردت في الكتاب:'));for(const c of m.context)p.append(el('p',c.id===m.quoteId?'current':'',c.text))}
  if(m.kind==='chapter'){const p=chapterPanels.get(m.quoteId);if(!p)return;p.replaceChildren(el('h3','',m.chapter.title));const body=el('p','chapter-text');body.append(document.createTextNode(m.chapter.text.slice(0,m.start)),el('mark','chapter-highlight',m.chapter.text.slice(m.start,m.end)),document.createTextNode(m.chapter.text.slice(m.end)));p.append(body);const mark=p.querySelector('mark');if(mark)mark.scrollIntoView({block:'nearest'});}
  if(m.kind==='error'){status('تعذر إتمام البحث. '+(current===0?'أعد تحميل الصفحة.':'جرّب مرة أخرى.'));setBusy(current===0);console.warn(m.message)}
 };
@@ -170,7 +170,7 @@ async function cascade(id,query,candidates){
   $('meta').textContent='من كتب الرافعي';
  }catch(e){if(id===current)note.textContent=debugMode?('تعذّر الاتصال؛ هذه نتائج البحث في المؤلفات. ('+(e?.name||'Error')+' status='+(e?.status??'?')+' attempts='+diagAttempts+' bytes='+diagBytes+' owner='+(diagOwner?'yes':'no')+(e?.body?' body='+e.body:'')+')'):'هذه نتائج البحث في المؤلفات.'}
 }
-function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=waitingNote();$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
+function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=waitingNote();$('out').append(cascadeNote);$('meta').textContent='';status('الرافعي يقلّب أوراقه…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){
  if(!('serviceWorker' in navigator))return;
  try{const reg=await navigator.serviceWorker.register('./service-worker.js');reg.update().catch(()=>{});
