@@ -56,9 +56,9 @@ self.onmessage=async ({data:m})=>{
    const guide=m.kind==='refine'&&Number.isInteger(m.anchor)&&engine.data.chunks[m.anchor]&&!engine.data.chunks[m.anchor].excluded?m.anchor:null;
    const exclude=guide!==null?(m.exclude||[]).filter(x=>Number.isInteger(x)&&x>=0&&x<engine.N).slice(0,50):[];
    postMessage({id,kind:'progress',message:guide===null?'الرافعي يقلّب أوراقه…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
-   const ranked=retriever.rank(q,{limit:70,guideId:guide,exclude,debug:!!m.debug});
+   const ranked=retriever.rank(q,{limit:150,guideId:guide,exclude,debug:!!m.debug});
    const chosen=retriever.select(ranked);
-   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null}));
+   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null,channels:{semantic:c.stBlended||0,distilled:c.distilled||0,lexical:c.lexical||0,card:c.card||0,concept:c.concept||0}}));
    last={id,query:q,ranked};
    postMessage({id,kind:'results',mode:ranked.mode,analysis:ranked.analysis,candidates:rows,selected:chosen.map(c=>c.id),refined:guide!==null});return;
   }
