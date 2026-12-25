@@ -230,7 +230,9 @@ export default {
     const query = String(body.query || '').slice(0, 1200).trim();
     const candidates = Array.isArray(body.candidates) ? body.candidates : [];
     const ip = req.headers.get('cf-connecting-ip') || 'anon';
-    const owner = Boolean(env.OWNER_TOKEN) && req.headers.get('x-owner-token') === env.OWNER_TOKEN;
+    // Owner token arrives in the JSON body (page sends a simple
+    // text/plain request to avoid CORS preflight); header kept for tests.
+    const owner = Boolean(env.OWNER_TOKEN) && (body.owner === env.OWNER_TOKEN || req.headers.get('x-owner-token') === env.OWNER_TOKEN);
     return json(await ask(env, query, candidates, ip, owner));
   },
 };

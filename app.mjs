@@ -52,7 +52,11 @@ async function cascade(id,query,candidates){
   let d=null;
   for(let attempt=0;attempt<3&&!d;attempt++){
    try{
-    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'application/json',...(localStorage.getItem('rafii-owner')?{'x-owner-token':localStorage.getItem('rafii-owner')}:{})},body:JSON.stringify({query,candidates:pool}),signal:AbortSignal.timeout(60000)});
+    // Simple request (text/plain, no custom headers) to avoid CORS
+    // preflight, which fails on some device browsers/networks; the
+    // owner token rides in the JSON body instead of a header.
+    const owner=localStorage.getItem('rafii-owner')||undefined;
+    const r=await fetch(CASCADE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({query,candidates:pool,owner}),signal:AbortSignal.timeout(60000)});
     d=await r.json();
    }catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1500*(attempt+1)))}
   }
@@ -66,7 +70,7 @@ async function cascade(id,query,candidates){
   if(d.meaning){const info=el('div','nearby','فهم النص: '+d.meaning+(sourceName?'  •  أجاب عبر: '+sourceName:''));$('out').prepend(info)}
   else if(sourceName){const info=el('div','nearby','أجاب عبر: '+sourceName);$('out').prepend(info)}
   $('meta').textContent='اختيار بفهم المعنى • من كتب الرافعي';
- }catch{if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي.'}
+ }catch(e){if(id===current)note.textContent='تعذّر الاتصال بالنماذج اللغوية؛ هذه نتائج البحث المحلي. ('+(e?.name||'Error')+')'}
 }
 function ask(){const q=$('q').value.trim();if(busy||!q)return;current=++sequence;activeQuery=q;seen=[];setBusy(true);$('out').replaceChildren();cascadeNote=el('div','nearby','جارٍ صقل فهم المعنى بنموذج لغوي…');$('out').append(cascadeNote);$('meta').textContent='';status('جارٍ فهم قضية النص والبحث في المؤلفات…');worker.postMessage({kind:'rank',id:current,query:q,debug:debugMode})}
 async function prepareOffline(){

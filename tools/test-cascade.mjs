@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { ask } from '../cloudflare/worker.js';
+import worker, { ask } from '../cloudflare/worker.js';
 const cands = Array.from({ length: 12 }, (_, i) => ({ id: 100 + i, book: 'كتاب ' + (i % 4), chapter: 'فصل ' + i, text: 'نص المقطع رقم ' + i }));
 const kv = new Map();
 const LESSONS = { get: async (k, t) => { const v = kv.get(k); return v && t === 'json' ? JSON.parse(v) : v ?? null; }, put: async (k, v) => kv.set(k, v) };
@@ -102,4 +102,13 @@ assert.ok(aiCalls2 > callsBefore, 'owner question reaches hosted layer');
 assert.equal(kv2.get(`rate:${day}:7.7.7.12`), '60', 'owner question not counted');
 const rWrong = await ask({ AI: AIcount, LESSONS: LESSONS2 }, 'حسابات المثلثات والهندسة الفراغية المعقدة', cands, '7.7.7.12', false);
 assert.equal(rWrong.ok, false); assert.equal(rWrong.reason, 'rate-limit', 'non-owner still limited at cap');
+// owner token via JSON body (simple text/plain request, no preflight):
+// bypass at full limit; wrong body owner still limited
+kv2.set(`rate:${day}:7.7.7.13`, '60');
+const post = body => worker.fetch(new Request('https://ask-rafii-proxy.eghtirab.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'cf-connecting-ip': '7.7.7.13' }, body: JSON.stringify(body) }), { AI: AIcount, LESSONS: LESSONS2, OWNER_TOKEN: 's3cret-owner' }).then(r => r.json());
+const rBodyOwner = await post({ query: 'موضوع بعيد عن النجوم والكواكب والمجرات', candidates: cands, owner: 's3cret-owner' });
+assert.equal(rBodyOwner.ok, true, 'owner via body bypasses full rate limit');
+assert.equal(kv2.get(`rate:${day}:7.7.7.13`), '60', 'body-owner question not counted');
+const rBodyWrong = await post({ query: 'حسابات المثلثات والهندسة الفراغية المعقدة', candidates: cands, owner: 'wrong' });
+assert.equal(rBodyWrong.ok, false); assert.equal(rBodyWrong.reason, 'rate-limit', 'wrong body owner still limited at cap');
 console.log('test-cascade PASS');
