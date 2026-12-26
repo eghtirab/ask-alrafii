@@ -2,6 +2,7 @@
   "version": 1,
   "documents": 8594,
   "record_bytes": 24,
+  "full_corpus_sha256": "781f9b4ad5bae9a126d1d427f4bf1755bdb44dd1422da85a10406706ca38991e",
   "propositions_sha256": "48543d548ab2a03dc77a3a4481f0e8728532f6c2983bfc4edf5c633711e1cf32",
   "speech_acts": [
     "خبر وتقرير",
