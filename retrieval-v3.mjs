@@ -1,3 +1,5 @@
+import {combine} from "./facets.mjs";
+import facetIndex from "./facets-index.mjs";
 import {situation} from './phrase.mjs';
 // Offline two-stage Proposition-Level Semantic Retriever (v5) with:
 // - Structured Proposition Representation (PropositionIndex + analyzeProposition)
@@ -489,6 +491,12 @@ export class OfflineRetriever {
           rescued.add(c.id)
         }
       }
+      // Reserve a single place for unusually strong paired evidence.
+      const [lead,second]=combine(facetIndex,q);
+      if(lead && lead.score>=200 && lead.score>(second?.score||0) && !blocked.has(lead.id) && !this.engine.data.chunks[lead.id].excluded){
+        evidence[lead.id].motif=true;
+        rescued.add(lead.id);
+      }
       const initial=new Set(topPool);
       for(const i of rescued)if(!initial.has(i))topPool.push(i);
     }
@@ -565,7 +573,7 @@ export class OfflineRetriever {
       const reranked = Math.max(0.001, (0.96 * values[i] + 0.04 * near + bonus - hardPenalty) * mult);
       evidence[i].rawScore = reranked;
       // Rescue only for the final pool. Keep the original ranking penalty.
-      evidence[i].rescue = !!(evidence[i].leader && evidence[i].corrob && !honorificPen && (!cmp?.penalties.polemic || evidence[i].bridge>.95));
+      evidence[i].rescue = !!((evidence[i].motif && !honorificPen && !cmp?.penalties.polemic) || evidence[i].leader && evidence[i].corrob && !honorificPen && (!cmp?.penalties.polemic || evidence[i].bridge>.95));
       evidence[i].blocked = hardPenalty >= .15;
       if(nominate && !evidence[i].blocked) evidence[i].rawScore += .032*(evidence[i].fusion||0)+.012*(evidence[i].agree||0);
       evidence[i].score = reranked;

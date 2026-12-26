@@ -13,13 +13,13 @@ globalThis.postMessage=message=>{result=message};
 await import('../worker.mjs');
 await self.onmessage({data:{kind:'init',id:0}});
 assert.equal(result.kind,'ready');assert(result.student&&result.propositions&&result.phrases);
-const version=result.bridge?'634':'633';
-if(version==='633'&&fs.existsSync('bridge-v1.json'))throw Error('Bridge unavailable');
+assert(result.bridge);
+const version=fs.existsSync('facets-index.mjs')?'635':'634';
 const initial=requests.size;
 const cases=JSON.parse(fs.readFileSync('tools/blind-benchmark-100.json')).cases;
 const extra=file=>fs.readFileSync(file,'utf8').trim().split('\n').map(line=>{const [ids,query]=line.split('|');return {accepted:ids.split(',').map(Number),query}});
-const suites=[['fresh-'+version,extra('tools/fresh-14.txt')]];
-if(version==='634')suites.push(['v634',cases],['transfer-634',extra('tools/transfer-22.txt')]);
+const suites=[['sample-'+version,extra('tools/sample-36.txt')]];
+if(version==='635')suites.push(['fresh-635',extra('tools/fresh-14.txt')],['v635',cases],['transfer-635',extra('tools/transfer-22.txt')]);
 for(const [name,set] of suites){
  const report=[],times=[];
  for(const [i,c] of set.entries()){
