@@ -1,0 +1,7 @@
+{
+  "trainQueries": 7604,
+  "trainNegatives": 143239,
+  "validationQueries": 757,
+  "positiveAtMaxIncludingTies": 364,
+  "iterations": 13
+}

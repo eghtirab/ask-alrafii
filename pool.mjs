@@ -1,11 +1,5 @@
-// Multi-source candidate union (Ibrahim 2026-12-25): the blended local
-// score alone can bury a passage that one channel (student/proposition,
-// distilled paraphrases, lexical, meaning-cards, concepts) ranks first.
-// Union = blended-relevant set + each channel's champions, deduped,
-// then MMR-diversified to 50. Diversity only among relevant material:
-// blended candidates need >=45% of top score; channel champions need
-// >=55% of their channel's best. Top-5 blended never dropped.
-const CHANNELS = ['semantic', 'distilled', 'phrase', 'lexical', 'card', 'concept'];
+// Local multi-source nomination and selection (v6.34).
+const CHANNELS = ['bridge','semantic', 'distilled', 'phrase', 'lexical', 'card', 'concept'];
 export function selectPool(candidates, size = 50) {
   if (!candidates.length || size<=0) return [];
   const topScore = candidates[0].score || 1;
@@ -23,9 +17,9 @@ export function selectPool(candidates, size = 50) {
   for (const ch of CHANNELS) {
     if (!chanMax[ch]) continue;
     const order = candidates.map((c, i) => i)
-      .filter(i => (candidates[i].channels?.[ch] || 0) >= 0.55 * chanMax[ch])
+      .filter(i => (candidates[i].channels?.[ch] || 0) >= (ch==='bridge'?.26:.55) * chanMax[ch])
       .sort((a, b) => (candidates[b].channels[ch] || 0) - (candidates[a].channels[ch] || 0))
-      .slice(0, 12);
+      .slice(0, ch==='bridge'?20:12);
     for (const i of order) champions.add(i);
   }
   const wordsOf = t => new Set(String(t || '').replace(/[ً-ْ]/g, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2));
@@ -36,12 +30,32 @@ export function selectPool(candidates, size = 50) {
   const pickedIdxOrder=[];
   const take = i => { pickedIdxOrder.push(i); picked.push(candidates[i]); pickedIdx.add(i); };
   for (let i = 0; i < Math.min(5,size, candidates.length); i++) take(i);
+  for(let i=0;i<candidates.length&&picked.length<size;i++)if(candidates[i].rescue&&!pickedIdx.has(i))take(i);
+  // A compact consensus reserve includes highly ranked witnesses before diversity.
+  const takeNew=i=>{if(picked.length<size&&!pickedIdx.has(i))take(i)};
+  const indices=candidates.map((_,i)=>i);
+  const byAgreement=indices.filter(i=>!candidates[i].blocked&&candidates[i].agree>0).sort((a,b)=>candidates[b].agree-candidates[a].agree);
+  for(const key of ['distilled','phrase']){
+    const ordered=indices.filter(i=>!candidates[i].blocked&&candidates[i].channels?.[key]>0).sort((i,j)=>candidates[j].channels[key]-candidates[i].channels[key]);
+    for(const i of ordered.slice(0,4))if(candidates[i].score>=.25*topScore)takeNew(i)
+  }
+  const alternative=indices.filter(i=>candidates[i].alternative&&!candidates[i].blocked)
+    .sort((i,j)=>candidates[j].alternative-candidates[i].alternative);
+  // Protect witnesses shared by several sources, then alternate with the fused head.
+  for(const i of byAgreement.slice(0,16))takeNew(i);
+  // When the best blend lacks consensus, budget more places for alternative readings.
+  const weakConsensus=alternative.length>0 && (candidates[0].agree||0)<2;
+  const protectedCount=Math.floor((weakConsensus ? .5 : .8)*size);
+  for(const i of indices.slice(0,protectedCount))if(eligible.has(i)&&!candidates[i].blocked)takeNew(i);
+  for(const i of alternative.slice(0,16))takeNew(i);
+  // Give unused seats back to the eligible head before opportunistic channels.
+  for(const i of indices.slice(protectedCount,Math.floor(.8*size)))if(eligible.has(i)&&!candidates[i].blocked)takeNew(i);
   // Reserve independent nominations before MMR. Require real support and respect penalties.
-  for (const ch of ['distilled','phrase','semantic','lexical','card','concept']) {
+  for (const ch of ['distilled','bridge','phrase','semantic','lexical','card','concept']) {
     if(!chanMax[ch])continue;
-    const best=[...champions].filter(i=>!candidates[i].blocked && (candidates[i].channels?.[ch]||0)>=.65*chanMax[ch] && candidates[i].score>=.28*topScore)
+    const best=[...champions].filter(i=>!candidates[i].blocked && (candidates[i].channels?.[ch]||0)>=(ch==='bridge'?.24:ch==='distilled'?.38:.65)*chanMax[ch] && candidates[i].score>=(ch==='bridge'?.13:.28)*topScore)
       .sort((i,j)=>candidates[j].channels[ch]-candidates[i].channels[ch]||i-j);
-    for(const i of best.slice(0, ch==='distilled'||ch==='phrase'?6:3)){
+    for(const i of best.slice(0, ch==='bridge'?12:ch==='distilled'||ch==='phrase'?6:3)){
       if(picked.length<size&&!pickedIdx.has(i))take(i);
     }
   }

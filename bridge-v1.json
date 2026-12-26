@@ -1,0 +1,38 @@
+{
+  "weights": [
+    0,
+    0,
+    0,
+    0.31110555679070906,
+    0,
+    0.6601298117401051,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.02876463146918575
+  ],
+  "corpus": "781f9b4ad5bae9a126d1d427f4bf1755bdb44dd1422da85a10406706ca38991e",
+  "index": "2b04678c60eee60198887d1f83a8e041ad64d2e758267d661427adaa9310df6c",
+  "shards": [
+    {
+      "path": "bridge-part-0.bin",
+      "sha": "b6c15592f208095de8a8a193cd9429c5d7607525b2a0b98932c2489e050d0e7b"
+    },
+    {
+      "path": "bridge-part-1.bin",
+      "sha": "ec0ca0ec38cd2fd63fdbd275683733dd0e59bd49bd238e50bc041816936302db"
+    },
+    {
+      "path": "bridge-part-2.bin",
+      "sha": "107abb1347156c8b4a180233bff64de771048608b39e7743e98079ab6b5cf831"
+    },
+    {
+      "path": "bridge-part-3.bin",
+      "sha": "9eb5edf4023e7cd4e36bde41e83e32e26c4d33bb7925c18879809d511bc05912"
+    }
+  ]
+}

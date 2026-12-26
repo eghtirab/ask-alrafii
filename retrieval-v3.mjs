@@ -442,10 +442,13 @@ export class OfflineRetriever {
           if(confidence>=.55)phrase[i]=Math.max(phrase[i],confidence);
         }
       }
+      const signals=this.bridge?.score(q,this.engine.data.chunks);
+      const learned=rel(signals?.out),topic=rel(signals?.topic),interpretation=rel(signals?.interpretation);
+      const themes=rel(this.topics?.score(q));
       const active = evidence.filter(c=>!this.engine.data.chunks[c.id].excluded && !blocked.has(c.id));
-      for(const c of active) c.phrase = phrase?.[c.id] || 0;
+      for(const c of active){c.phrase=phrase?.[c.id]||0;c.bridge=learned?.[c.id]||0;c.themes=themes?.[c.id]||0;c.topic=topic?.[c.id]||0;c.interpretation=interpretation?.[c.id]||0}
       // Rank before applying any blended cutoff. Avoid tie floods for broad concepts.
-      for(const [key,weight] of [['distilled',1.25],['phrase',1.15],['stBlended',1],['lexical',.85],['card',.8],['concept',.65]]){
+      for(const [key,weight] of [['themes',.6],['bridge',1.65],['distilled',1.25],['phrase',1.15],['stBlended',1],['lexical',.85],['card',.8],['concept',.65]]){
         const list=[];
         for(const c of active){
           const x=c[key];
@@ -461,9 +464,29 @@ export class OfflineRetriever {
         }
         for(let j=0;j<Math.min(60,list.length);j++){
           const c=list[j];
-          if(c[key]<.5*list[0][key])break;
+          if(j<40&&['bridge','themes','distilled','stBlended','lexical','phrase'].includes(key)){
+            c.agree=(c.agree||0)+weight*14/(14+j);
+            c.votes=(c.votes||0)+1;
+          }
+          if(c[key]<(key==="bridge"?.26:.5)*list[0][key])continue;
+          if(j<3&&key==='bridge')c.leader=true;
+          if(j<12&&['lexical','phrase','distilled'].includes(key))c.corrob=true;
           c.fusion=(c.fusion||0)+weight*12/(12+j);
-          if(j<12) rescued.add(c.id);
+          if(j<(key==='bridge'?24:12)) rescued.add(c.id);
+        }
+      }
+      for(const c of active){
+        const length=this.engine.data.chunks[c.id].text.length;
+        c.agree=(c.agree||0)*Math.sqrt(c.votes||0)/Math.pow(Math.max(1,length/330),.36);
+      }
+      for(const c of active.sort((a,b)=>b.agree-a.agree).slice(0,45))if(c.votes>=2)rescued.add(c.id);
+      // Extend the review union with two complementary views, independent of raw score.
+      for(const key of ['topic','interpretation']){
+        const leaders=active.slice().sort((a,b)=>b[key]-a[key]||b.score-a.score);
+        for(const c of leaders.slice(0,12)){
+          if(c[key]<.20 || c.bridge<.10)continue;
+          c.alternative=Math.max(c.alternative||0,c[key]);
+          rescued.add(c.id)
         }
       }
       const initial=new Set(topPool);
@@ -541,8 +564,10 @@ export class OfflineRetriever {
 
       const reranked = Math.max(0.001, (0.96 * values[i] + 0.04 * near + bonus - hardPenalty) * mult);
       evidence[i].rawScore = reranked;
+      // Rescue only for the final pool. Keep the original ranking penalty.
+      evidence[i].rescue = !!(evidence[i].leader && evidence[i].corrob && !honorificPen && (!cmp?.penalties.polemic || evidence[i].bridge>.95));
       evidence[i].blocked = hardPenalty >= .15;
-      if(nominate && !evidence[i].blocked) evidence[i].rawScore += .032*(evidence[i].fusion||0);
+      if(nominate && !evidence[i].blocked) evidence[i].rawScore += .032*(evidence[i].fusion||0)+.012*(evidence[i].agree||0);
       evidence[i].score = reranked;
       evidence[i].rerankBonus = +bonus.toFixed(4);
 
@@ -591,6 +616,8 @@ export class OfflineRetriever {
     const shortlist=available.slice(0,limit);
     if(nominate && limit>=100 && rescued.size){
       const keep=new Set(available.slice(0,100).map(c=>c.id));
+      for(const c of available)if(keep.size<limit && c.rescue)keep.add(c.id);
+      for(const c of available)if(keep.size<limit && c.alternative && !c.blocked)keep.add(c.id);
       for(const c of available)if(keep.size<limit && rescued.has(c.id)&&!c.blocked)keep.add(c.id);
       for(const c of available){if(keep.size>=limit)break;keep.add(c.id)}
       shortlist.splice(0,shortlist.length,...available.filter(c=>keep.has(c.id)));

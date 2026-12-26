@@ -1,3 +1,5 @@
+import {loadBridge} from './bridge.mjs';
+import {Topics} from './topics.mjs';
 import {PhraseIndex} from './phrase.mjs';
 import {RafiiEngine} from './engine.mjs';
 import {RafiiStudent} from './student.mjs';
@@ -55,7 +57,13 @@ self.onmessage=async ({data:m})=>{
     if(globalThis.crypto?.subtle && await sha256Hex(bytes)!=='8ffb612c6666e9a270323a99ddc56ca6202457f0e72ec18bf34ad6e1d6b2becf')throw Error('Phrase checksum mismatch');
     retriever.phrases=new PhraseIndex(bytes,engine.N);
    }catch(e){console.warn(e)}
-   postMessage({id,phrases:!!retriever.phrases,kind:'ready',documents:data.documents,chapters:data.chapters.size,archived:data.archived,student:!!retriever.student,latent:!!engine.latent,cards:!!retriever.cards,propositions:!!retriever.props,distilled:!!retriever.distilled});return;
+   try{
+    const [bridge,topics]=await Promise.all([loadBridge(fetch,data),fetch('./topics.bin').then(r=>r.arrayBuffer())]);
+    if(await sha256Hex(topics)!=='fb6b4886623833658f487365a7b7308068fe01460ea6f32ab679b77e56b36db7')throw Error('Invalid topic index');
+    retriever.topics=new Topics(topics,engine.N);
+    retriever.bridge=bridge;
+   }catch(e){console.warn(e)}
+   postMessage({id,bridge:!!retriever.bridge,phrases:!!retriever.phrases,kind:'ready',documents:data.documents,chapters:data.chapters.size,archived:data.archived,student:!!retriever.student,latent:!!engine.latent,cards:!!retriever.cards,propositions:!!retriever.props,distilled:!!retriever.distilled});return;
   }
   if(!retriever)throw Error('Engine not initialized');
   if(m.kind==='rank'||m.kind==='refine'){
@@ -65,7 +73,7 @@ self.onmessage=async ({data:m})=>{
    postMessage({id,kind:'progress',message:guide===null?'الرافعي يقلّب أوراقه…':'جارٍ استكشاف مقاطع قريبة من الاقتباس المختار…'});
    const ranked=retriever.rank(q,{limit:150,nominate:true,guideId:guide,exclude,debug:!!m.debug});
    const chosen=retriever.select(ranked);
-   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null,blocked:c.blocked,channels:{phrase:c.phrase||0,semantic:c.stBlended||0,distilled:c.distilled||0,lexical:c.lexical||0,card:c.card||0,concept:c.concept||0}}));
+   const rows=ranked.candidates.map(c=>({id:c.id,score:c.score,chunk:engine.data.chunks[c.id],breakdown:c.breakdown||null,alternative:c.alternative,agree:c.agree,blocked:c.blocked,rescue:c.rescue,channels:{bridge:c.bridge||0,phrase:c.phrase||0,semantic:c.stBlended||0,distilled:c.distilled||0,lexical:c.lexical||0,card:c.card||0,concept:c.concept||0}}));
    last={id,query:q,ranked};
    postMessage({id,kind:'results',mode:ranked.mode,analysis:ranked.analysis,candidates:rows,selected:chosen.map(c=>c.id),refined:guide!==null});return;
   }
